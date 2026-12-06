@@ -2,7 +2,7 @@
 
 Owner: Member 1. Code: `nlu/`. Evaluation: `eval/eval_intents.py`, results in `eval/results/`.
 Tests: `tests/test_entities.py`, `tests/test_pipeline.py`, `tests/test_brief_examples.py` (75 checks, all
-passing on Windows / Python 3.13.2; `run_tests.bat` or `python -m pytest tests -q`).
+passing on Windows / Python 3.13.2; run with `python -m pytest tests -q`).
 
 ## 1. How a message is processed
 

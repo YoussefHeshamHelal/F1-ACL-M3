@@ -13,3 +13,6 @@ models/minilm/
 
 # run logs (results that matter are written to eval/results/)
 logs/
+
+# local Windows helper scripts (not part of the project; the README gives the equivalent commands)
+*.bat
