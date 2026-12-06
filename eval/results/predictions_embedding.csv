@@ -1,0 +1,71 @@
+id,category,question,gold,predicted,correct,followup,score,margin,reason
+T01,standard,How many races did Fernando Alonso win in 2006?,driver_performance,season_history,False,False,0.8702,0.0259,nearest examples
+T02,standard,What was Charles Leclerc's average finishing position in 2022?,driver_performance,driver_performance,True,False,0.9471,0.2061,nearest examples
+T03,standard,Total career podiums for Kimi Räikkönen?,driver_performance,driver_performance,True,False,0.8502,0.0596,nearest examples
+T04,standard,how many points did hulkenberg score between 2010 and 2015,driver_performance,driver_performance,True,False,0.9312,0.1631,nearest examples
+T05,standard,How many times did Fangio retire from races in 1953?,driver_performance,driver_performance,True,False,0.8331,0.0694,nearest examples
+T06,ambiguous,Has Hamilton ever won at Silverstone? How often?,driver_performance,driver_performance,True,False,0.8423,0.0527,nearest examples
+T07,ambiguous,How many wins did Schumacher get in 2004?,driver_performance,driver_performance,True,False,0.8441,0.021,nearest examples
+T08,standard,How many points did Ferrari collect in 2018?,constructor_season_stats,constructor_season_stats,True,False,0.9182,0.2322,nearest examples
+T09,standard,Number of race wins for redbull in 2023,constructor_season_stats,constructor_season_stats,True,False,0.9078,0.166,nearest examples
+T10,standard,Which team took the most podiums in 2016?,constructor_season_stats,constructor_season_stats,True,False,0.9053,0.1853,nearest examples
+T11,standard,How many one-two finishes did mercedes amg have in 2015?,constructor_season_stats,constructor_season_stats,True,False,0.8469,0.1224,nearest examples
+T12,standard,What was McLaren's best result in the 2017 season?,constructor_season_stats,constructor_season_stats,True,False,0.8438,0.1405,nearest examples
+T13,standard,How reliable was Williams between 2014 and 2021?,constructor_reliability,constructor_reliability,True,False,0.8723,0.0609,nearest examples
+T14,standard,What share of Haas entries ended with a classified finish from 2016 to 2020?,constructor_reliability,constructor_season_stats,False,False,0.7203,0.0269,nearest examples
+T15,standard,Which constructor had the most mechanical failures in 2015?,constructor_reliability,constructor_reliability,True,False,0.7176,0.1479,nearest examples
+T16,standard,How often did Renault cars break down in 2017?,constructor_reliability,constructor_reliability,True,False,0.8414,0.1296,nearest examples
+T17,standard,Rank the teams by how often they finished races in 2019.,constructor_reliability,constructor_season_stats,False,False,0.7716,0.0414,nearest examples
+T18,standard,"Who finished ahead more often, Norris or Ricciardo at McLaren?",head_to_head,head_to_head,True,False,0.7689,0.1208,nearest examples
+T19,standard,Compare Vettel and Webber when they were teammates,head_to_head,head_to_head,True,False,0.8676,0.2807,nearest examples
+T20,ambiguous,Did Rosberg beat Hamilton more often than not in 2016?,head_to_head,head_to_head,True,False,0.7842,0.0366,nearest examples
+T21,standard,Leclerc vs Sainz: who came out on top in their shared races?,head_to_head,head_to_head,True,False,0.8537,0.1006,nearest examples
+T22,standard,Head to head record between Alonso and Massa at Ferrari,head_to_head,head_to_head,True,False,0.7108,0.1612,nearest examples
+T23,standard,Who won the 2019 German Grand Prix?,race_result,race_result,True,False,0.9762,0.1633,nearest examples
+T24,standard,Who stood on the podium at Monaco in 2021?,race_result,race_result,True,False,0.757,0.0609,nearest examples
+T25,standard,Where did Lewis Hamilton finish in the 2020 Turkish GP?,race_result,race_result,True,False,0.9833,0.1308,nearest examples
+T26,standard,Give me the top five finishers of the 2012 Brazilian Grand Prix,race_result,race_result,True,False,0.8682,0.1554,nearest examples
+T27,standard,Which drivers retired from the 2018 Azerbaijan Grand Prix?,race_result,season_history,False,False,0.7928,0.0246,nearest examples
+T28,standard,Where is the Suzuka circuit located?,circuit_facts,circuit_facts,True,False,0.9524,0.3874,nearest examples
+T29,standard,How many Grands Prix have been held at Spa?,circuit_facts,circuit_facts,True,False,0.935,0.1783,nearest examples
+T30,standard,When was the first race at the Circuit of the Americas?,circuit_facts,race_result,False,False,0.8219,0.0411,nearest examples
+T31,standard,Which circuits in Italy have hosted Formula 1?,circuit_facts,circuit_facts,True,False,0.6646,0.1889,nearest examples
+T32,standard,Who has won the most times at Interlagos?,circuit_facts,circuit_facts,True,False,0.7504,0.0427,nearest examples
+T33,standard,Who took pole for the 2021 Italian Grand Prix?,qualifying_grid,qualifying_grid,True,False,0.9361,0.2355,nearest examples
+T34,ambiguous,How many pole positions did Senna get in 1988?,qualifying_grid,qualifying_grid,True,False,0.9318,0.131,nearest examples
+T35,standard,Which driver gained the most places from the grid at Monza in 2021?,qualifying_grid,ask_rephrase,False,False,0.7676,0.0091,"not confident (score 0.77, margin 0.01)"
+T36,standard,How many times did Bottas make it into Q3 in 2018?,qualifying_grid,qualifying_grid,True,False,0.9629,0.2463,nearest examples
+T37,standard,Where did Leclerc qualify for the 2019 Bahrain GP?,qualifying_grid,qualifying_grid,True,False,0.8961,0.0363,nearest examples
+T38,standard,What was the fastest pit stop at the 2023 Qatar Grand Prix?,pit_stops,pit_stops,True,False,0.9144,0.2453,nearest examples
+T39,ambiguous,How many pit stops did Verstappen make in the 2021 Abu Dhabi GP?,pit_stops,pit_stops,True,False,0.8917,0.1695,nearest examples
+T40,standard,Average number of stops per driver at the 2019 Hungarian Grand Prix,pit_stops,pit_stops,True,False,0.971,0.2562,nearest examples
+T41,standard,Which team had the quickest pit work in 2022?,pit_stops,pit_stops,True,False,0.8793,0.3052,nearest examples
+T42,standard,What was the longest pit stop in the 2020 British Grand Prix?,pit_stops,pit_stops,True,False,0.8739,0.2669,nearest examples
+T43,standard,Who led the championship on points in 2012?,season_history,season_history,True,False,0.7648,0.0526,nearest examples
+T44,standard,How many drivers raced in the 1995 season?,season_history,season_history,True,False,0.8822,0.1178,nearest examples
+T45,standard,Which drivers changed teams between 2020 and 2021?,season_history,season_history,True,False,0.9383,0.2466,nearest examples
+T46,standard,How many rounds were on the 2024 calendar?,season_history,out_of_scope,False,False,0.5638,0.0147,low similarity to every intent and nothing about F1
+T47,standard,Who won the most races in 2011?,season_history,out_of_scope,False,False,0.8715,0.0005,low similarity to every intent and nothing about F1
+T48,standard,Predict Norris at the 2024 Miami Grand Prix,podium_prediction,podium_prediction,True,False,0.9622,0.2272,nearest examples
+T49,standard,Will Leclerc finish on the podium at the 2022 Monaco GP if he starts from pole?,podium_prediction,podium_prediction,True,False,0.8041,0.1047,nearest examples
+T50,standard,What are Sainz's chances of a top-three finish in the 2023 Singapore Grand Prix?,podium_prediction,podium_prediction,True,False,0.8576,0.1546,nearest examples
+T51,standard,Could Piastri get a podium at Silverstone 2024 starting 3rd?,podium_prediction,podium_prediction,True,False,0.8961,0.1585,nearest examples
+T52,standard,Run the podium model for Russell at the 2022 Brazilian GP,podium_prediction,ask_rephrase,False,False,0.8192,0.0001,"not confident (score 0.82, margin 0.00)"
+T53,oos_non_f1,What's the capital of Australia?,out_of_scope,out_of_scope,True,False,0.6576,0.2409,similar to out-of-scope examples and the domain check agrees
+T54,oos_non_f1,Who won the 2022 football World Cup?,out_of_scope,season_history,False,False,0.652,0.1201,nearest examples
+T55,oos_non_f1,Give me a recipe for lasagna,out_of_scope,out_of_scope,True,False,0.4145,0.295,low similarity to every intent and nothing about F1
+T56,oos_non_f1,How do I reset my router?,out_of_scope,out_of_scope,True,False,0.1713,0.0259,low similarity to every intent and nothing about F1
+T57,oos_non_f1,Who won the 2023 Tour de France?,out_of_scope,out_of_scope,True,False,0.5471,0.04,low similarity to every intent and nothing about F1
+T58,oos_f1,What tyres did Hamilton use at the 2021 British GP?,out_of_scope,out_of_scope,True,False,1.0,0.3141,similar to out-of-scope examples and the domain check agrees
+T59,oos_f1,What was the weather like at the 2016 Brazilian Grand Prix?,out_of_scope,out_of_scope,True,False,0.8089,0.1142,similar to out-of-scope examples and the domain check agrees
+T60,oos_f1,How much does Verstappen earn per year?,out_of_scope,out_of_scope,True,False,0.9095,0.2347,similar to out-of-scope examples and the domain check agrees
+T61,oos_f1,Who won the sprint race in Brazil 2022?,out_of_scope,out_of_scope,True,False,0.7295,0.1088,similar to out-of-scope examples and the domain check agrees
+T62,oos_f1,What was Leclerc's lap time on lap 30 at Monza 2019?,out_of_scope,out_of_scope,True,False,0.7416,0.0671,similar to out-of-scope examples and the domain check agrees
+T63,oos_f1,Who is the team principal of Ferrari?,out_of_scope,out_of_scope,True,False,0.9468,0.3669,similar to out-of-scope examples and the domain check agrees
+T64,followup,And in 2020?,driver_performance,driver_performance,True,True,,,only entities / years: follow-up keeps the cached intent
+T65,followup,What about Norris?,driver_performance,driver_performance,True,True,,,only entities / years: follow-up keeps the cached intent
+T66,followup,2021?,driver_performance,driver_performance,True,True,,,only entities / years: follow-up keeps the cached intent
+T67,followup,How many points did he score in 2019?,driver_performance,driver_performance,True,False,0.9174,0.1095,nearest examples
+T68,followup,And the 2020 edition?,race_result,race_result,True,True,,,only entities / years: follow-up keeps the cached intent
+T69,followup,what about ferrari,constructor_season_stats,constructor_season_stats,True,True,,,only entities / years: follow-up keeps the cached intent
+T70,followup,And for the 2022 race?,qualifying_grid,qualifying_grid,True,True,,,only entities / years: follow-up keeps the cached intent

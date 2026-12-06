@@ -1,0 +1,12 @@
+gold \ predicted,driver_performance,constructor_season_stats,constructor_reliability,head_to_head,race_result,circuit_facts,qualifying_grid,pit_stops,season_history,podium_prediction,out_of_scope,ask_rephrase
+driver_performance,11,0,0,0,0,0,0,0,0,0,0,0
+constructor_season_stats,0,6,0,0,0,0,0,0,0,0,0,0
+constructor_reliability,0,0,5,0,0,0,0,0,0,0,0,0
+head_to_head,0,0,0,5,0,0,0,0,0,0,0,0
+race_result,0,0,0,0,6,0,0,0,0,0,0,0
+circuit_facts,0,0,0,0,0,5,0,0,0,0,0,0
+qualifying_grid,0,0,0,0,0,0,6,0,0,0,0,0
+pit_stops,0,0,0,0,0,0,0,5,0,0,0,0
+season_history,0,0,0,0,0,0,0,0,5,0,0,0
+podium_prediction,0,0,0,0,0,0,0,0,0,5,0,0
+out_of_scope,0,0,0,0,1,0,0,0,0,0,10,0

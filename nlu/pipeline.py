@@ -1,0 +1,110 @@
+"""Input preprocessing for one chat turn: intent -> entities -> clarification or ready-to-query slots.
+
+    session = NLUSession()                     # one per chat; keeps the entity cache
+    turn = session.process("How many wins did Schumacher get in 2004?")
+    turn.status   -> "clarify"   turn.message -> 'Did you mean Michael Schumacher (1991-2012), ...'
+    turn = session.process("Michael")
+    turn.status   -> "ready"     turn.intent -> "driver_performance"   turn.slots.params() -> {...}
+
+Statuses:
+  ready         intent and every required slot known: run the Cypher template / the prediction
+  clarify       ask the user (ambiguous or missing value); the next message is read as the answer
+  out_of_scope  the graph cannot answer; the entity cache is left unchanged
+  rephrase      the classifier is not confident; ask the user to rephrase
+"""
+from dataclasses import dataclass, field
+from typing import Optional
+
+from nlu.common import IntentResult
+from nlu.entities import Clarification, Slots, extract, resolve, resolve_reply
+from nlu.intents import REPHRASE
+from nlu.rule_classifier import RuleClassifier
+
+OUT_OF_SCOPE_MESSAGE = ("I don't have the knowledge to answer that. I can answer questions about Formula 1 "
+                        "results, drivers, teams, circuits, qualifying, pit stops and seasons from 1950 to 2024, "
+                        "and predict podium chances.")
+REPHRASE_MESSAGE = ("I'm not sure what you are asking. Could you rephrase it? For example: \"How many wins did "
+                    "Max Verstappen get in 2023?\" or \"Who won the 2019 German Grand Prix?\"")
+# A follow-up that names only a team or only a driver switches between the matching intents.
+TYPE_SWITCH = {("driver_performance", "team"): "constructor_season_stats",
+               ("constructor_season_stats", "driver"): "driver_performance"}
+
+
+@dataclass
+class Turn:
+    status: str
+    message: str = ""
+    intent: Optional[str] = None
+    slots: Optional[Slots] = None
+    clarification: Optional[Clarification] = None
+    classification: Optional[IntentResult] = None
+    followup: bool = False
+    masked: str = ""
+    notes: list = field(default_factory=list)
+
+
+@dataclass
+class _Pending:
+    text: str
+    intent: str
+    followup: bool
+    clarification: Clarification
+    forced: dict
+    classification: IntentResult
+
+
+class NLUSession:
+    def __init__(self, classifier=None):
+        self.classifier = classifier or RuleClassifier()      # deployed classifier (eval/results)
+        self.cache = None                                       # Slots of the last answered question
+        self.cached_intent = None
+        self.pending = None
+
+    def cache_display(self):
+        return {"intent": self.cached_intent, **(self.cache.display() if self.cache else {})}
+
+    def process(self, text):
+        if self.pending is not None:
+            answer = resolve_reply(text, self.pending.clarification)
+            pending, self.pending = self.pending, None
+            if answer is not None:
+                forced = {**pending.forced, **answer}
+                return self._resolve(pending.text, pending.intent, pending.followup, forced, pending.classification)
+        ext = extract(text)
+        result = self.classifier.classify(ext, self.cached_intent)
+        if result.label == "out_of_scope":
+            return Turn("out_of_scope", OUT_OF_SCOPE_MESSAGE, intent="out_of_scope", classification=result,
+                        masked=ext.masked)
+        if result.label == REPHRASE:
+            return Turn("rephrase", REPHRASE_MESSAGE, classification=result, masked=ext.masked)
+        intent = result.label
+        if result.followup:
+            kinds = {"team" if m.kind in ("constructor", "dual") else m.kind for m in ext.mentions}
+            for (cached, kind), new_intent in TYPE_SWITCH.items():
+                if intent == cached and kinds == {kind}:
+                    intent = new_intent
+        return self._resolve(text, intent, result.followup, {}, result, ext)
+
+    def _resolve(self, text, intent, followup, forced, classification, ext=None):
+        ext = ext or extract(text)
+        slots, clar = resolve(ext, intent, cache=self.cache, followup=followup, forced=forced)
+        if clar is not None:
+            self.pending = _Pending(text, intent, followup, clar, forced, classification)
+            return Turn("clarify", clar.question, intent=intent, slots=slots, clarification=clar,
+                        classification=classification, followup=followup, masked=ext.masked, notes=slots.notes)
+        self.cache = self._updated_cache(slots)
+        self.cached_intent = intent
+        return Turn("ready", intent=intent, slots=slots, classification=classification, followup=followup,
+                    masked=ext.masked, notes=slots.notes)
+
+    def _updated_cache(self, slots):
+        """Store the last identified entities; slots this turn did not name keep their cached value."""
+        if self.cache is None:
+            return slots
+        merged = Slots(**{f: getattr(self.cache, f) for f in Slots.ENTITY_FIELDS})
+        for f in Slots.ENTITY_FIELDS:
+            if getattr(slots, f) is not None:
+                setattr(merged, f, getattr(slots, f))
+        if slots.race is None and slots.season is not None:      # a new season makes the cached race stale
+            merged.race = None
+        return merged
