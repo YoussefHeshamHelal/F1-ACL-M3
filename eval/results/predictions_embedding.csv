@@ -6,7 +6,7 @@ T04,standard,how many points did hulkenberg score between 2010 and 2015,driver_p
 T05,standard,How many times did Fangio retire from races in 1953?,driver_performance,driver_performance,True,False,0.8331,0.0694,nearest examples
 T06,ambiguous,Has Hamilton ever won at Silverstone? How often?,driver_performance,driver_performance,True,False,0.8423,0.0527,nearest examples
 T07,ambiguous,How many wins did Schumacher get in 2004?,driver_performance,driver_performance,True,False,0.8441,0.021,nearest examples
-T08,standard,How many points did Ferrari collect in 2018?,constructor_season_stats,constructor_season_stats,True,False,0.9182,0.2322,nearest examples
+T08,standard,How many points did Ferrari collect in 2018?,constructor_season_stats,constructor_season_stats,True,False,0.9285,0.2424,nearest examples
 T09,standard,Number of race wins for redbull in 2023,constructor_season_stats,constructor_season_stats,True,False,0.9078,0.166,nearest examples
 T10,standard,Which team took the most podiums in 2016?,constructor_season_stats,constructor_season_stats,True,False,0.9053,0.1853,nearest examples
 T11,standard,How many one-two finishes did mercedes amg have in 2015?,constructor_season_stats,constructor_season_stats,True,False,0.8469,0.1224,nearest examples
@@ -41,7 +41,7 @@ T39,ambiguous,How many pit stops did Verstappen make in the 2021 Abu Dhabi GP?,p
 T40,standard,Average number of stops per driver at the 2019 Hungarian Grand Prix,pit_stops,pit_stops,True,False,0.971,0.2562,nearest examples
 T41,standard,Which team had the quickest pit work in 2022?,pit_stops,pit_stops,True,False,0.8793,0.3052,nearest examples
 T42,standard,What was the longest pit stop in the 2020 British Grand Prix?,pit_stops,pit_stops,True,False,0.8739,0.2669,nearest examples
-T43,standard,Who led the championship on points in 2012?,season_history,season_history,True,False,0.7648,0.0526,nearest examples
+T43,standard,Who led the championship on points in 2012?,season_history,season_history,True,False,0.7648,0.0607,nearest examples
 T44,standard,How many drivers raced in the 1995 season?,season_history,season_history,True,False,0.8822,0.1178,nearest examples
 T45,standard,Which drivers changed teams between 2020 and 2021?,season_history,season_history,True,False,0.9383,0.2466,nearest examples
 T46,standard,How many rounds were on the 2024 calendar?,season_history,out_of_scope,False,False,0.5638,0.0147,low similarity to every intent and nothing about F1
@@ -56,7 +56,7 @@ T54,oos_non_f1,Who won the 2022 football World Cup?,out_of_scope,season_history,
 T55,oos_non_f1,Give me a recipe for lasagna,out_of_scope,out_of_scope,True,False,0.4145,0.295,low similarity to every intent and nothing about F1
 T56,oos_non_f1,How do I reset my router?,out_of_scope,out_of_scope,True,False,0.1713,0.0259,low similarity to every intent and nothing about F1
 T57,oos_non_f1,Who won the 2023 Tour de France?,out_of_scope,out_of_scope,True,False,0.5471,0.04,low similarity to every intent and nothing about F1
-T58,oos_f1,What tyres did Hamilton use at the 2021 British GP?,out_of_scope,out_of_scope,True,False,1.0,0.3141,similar to out-of-scope examples and the domain check agrees
+T58,oos_f1,What tyres did Hamilton use at the 2021 British GP?,out_of_scope,ask_rephrase,False,False,0.6859,0.0155,"not confident (score 0.69, margin 0.02)"
 T59,oos_f1,What was the weather like at the 2016 Brazilian Grand Prix?,out_of_scope,out_of_scope,True,False,0.8089,0.1142,similar to out-of-scope examples and the domain check agrees
 T60,oos_f1,How much does Verstappen earn per year?,out_of_scope,out_of_scope,True,False,0.9095,0.2347,similar to out-of-scope examples and the domain check agrees
 T61,oos_f1,Who won the sprint race in Brazil 2022?,out_of_scope,out_of_scope,True,False,0.7295,0.1088,similar to out-of-scope examples and the domain check agrees

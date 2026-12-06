@@ -127,16 +127,16 @@
       "mean_latency_ms": 0.02
     },
     "embedding": {
-      "accuracy": 0.8571,
-      "correct": 60,
+      "accuracy": 0.8429,
+      "correct": 59,
       "items": 70,
-      "asked_to_rephrase": 2,
-      "accuracy_on_answered": 0.8824,
-      "macro_f1": 0.8631,
+      "asked_to_rephrase": 3,
+      "accuracy_on_answered": 0.8806,
+      "macro_f1": 0.8584,
       "accuracy_by_category": {
         "ambiguous": 1.0,
         "followup": 1.0,
-        "oos_f1": 1.0,
+        "oos_f1": 0.833,
         "oos_non_f1": 0.8,
         "standard": 0.809
       },
@@ -151,7 +151,7 @@
         "pit_stops": 1.0,
         "season_history": 0.6,
         "podium_prediction": 0.8,
-        "out_of_scope": 0.909
+        "out_of_scope": 0.818
       },
       "per_intent": {
         "driver_performance": {
@@ -215,17 +215,26 @@
           "support": 5
         },
         "out_of_scope": {
-          "precision": 0.833,
-          "recall": 0.909,
-          "f1": 0.87,
+          "precision": 0.818,
+          "recall": 0.818,
+          "f1": 0.818,
           "support": 11
         }
       },
-      "mean_latency_ms": 3.33
+      "mean_latency_ms": 3.18
     }
   },
   "deployed": "rule_based",
   "deployment_rule": "higher test accuracy; tie -> rule-based",
+  "phrasing_check": {
+    "max_overlap": 0.7,
+    "closest": [
+      "T25",
+      "where did [DRIVER] finish in the [YEAR] [RACE]",
+      "what place did [DRIVER] finish in the [YEAR] [RACE]"
+    ],
+    "limit": 0.75
+  },
   "environment": {
     "python": "3.13.2",
     "platform": "Windows-11-10.0.26300-SP0"
