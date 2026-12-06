@@ -35,6 +35,9 @@ EXAMPLES = {
         "how successful was [TEAM] in [YEAR]",
         "how many races did [TEAM] win from [YEAR] to [YEAR]",
         "points total of [TEAM] across [YEAR]",
+        # added after development round 1 (team rankings by wins were confused with race results)
+        "which constructor had the most race victories in [YEAR]",
+        "the team with the highest number of wins in [YEAR]",
     ],
     "constructor_reliability": [
         "how reliable were [TEAM] cars from [YEAR] to [YEAR]",
@@ -130,6 +133,11 @@ EXAMPLES = {
         "how many races were held in [YEAR]",
         "points leader at the end of [YEAR]",
         "who finished second in the [YEAR] championship",
+        # added after development round 1 (season points leaders and team switches were missed)
+        "which driver had the highest points total in [YEAR]",
+        "who collected the most points over the [YEAR] season",
+        "drivers who left their team after [YEAR]",
+        "which drivers joined a different constructor in [YEAR]",
     ],
     "podium_prediction": [
         "predict whether [DRIVER] finishes on the podium at the [YEAR] [RACE]",
