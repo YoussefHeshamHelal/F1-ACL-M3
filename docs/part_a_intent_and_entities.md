@@ -105,7 +105,8 @@ message, deterministic, and trained for sentence similarity.
 
 1. The **labelled test set** (70 questions, 5–11 per intent: 47 standard, 7 follow-ups, 5 ambiguous
    names, 11 out of scope) was written and **committed to git before any classifier code**
-   (commit `0b5f1f1`, SHA-256 checked by the evaluation script).
+   (commit "Add project setup, dataset, intent definitions and frozen intent test set"; its SHA-256 is
+   checked by the evaluation script).
 2. A separate **development set** (37 questions) was used for everything else.
 3. Rules fixed in advance: thresholds = best development accuracy (ties → more cautious); "ask to
    rephrase" counts as wrong; deploy the higher test accuracy, tie → rule-based.
@@ -171,7 +172,8 @@ directly from the entity types.
 * The same person wrote the test questions and the rules, so the rule-based score is likely optimistic
   for questions phrased very differently from anything anticipated.
 * A dry run of the evaluation code printed the rule-based test score once before the official run. The
-  rule-based classifier was frozen in git immediately (commit `3a437de`) and never changed after that.
+  rule-based classifier was frozen in git immediately (commit "Add entity extraction and both intent
+  classifiers (rule-based classifier frozen)") and never changed after that.
 * The test set was run twice; the reason and both results are above.
 
 ## 7. Limitations
