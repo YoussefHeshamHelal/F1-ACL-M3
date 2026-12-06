@@ -1,0 +1,21 @@
+# Python 3.11 - 3.13 (scikit-learn 1.9.1, shap 0.51.0 and streamlit need >= 3.11)
+
+# Pinned to the versions used by the Milestone 1 notebook, so the saved podium model
+# and its SHAP / LIME explainers behave exactly as in Milestone 1.
+numpy==2.1.3
+pandas==2.3.3
+scikit-learn==1.9.1
+shap==0.51.0
+lime==0.2.0.1
+matplotlib==3.10.0
+
+# Milestone 3
+onnxruntime==1.32.0       # runs the MiniLM sentence-embedding model (official ONNX export)
+tokenizers==0.23.3        # MiniLM tokenizer
+neo4j==6.4.1
+streamlit==1.68.0
+groq==1.7.0
+python-dotenv==1.2.1
+pyarrow
+Unidecode==1.4.0
+pytest

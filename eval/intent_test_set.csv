@@ -1,0 +1,71 @@
+id,prev_intent,question,intent,category,note
+T01,,How many races did Fernando Alonso win in 2006?,driver_performance,standard,
+T02,,What was Charles Leclerc's average finishing position in 2022?,driver_performance,standard,
+T03,,Total career podiums for Kimi Räikkönen?,driver_performance,standard,accented name
+T04,,how many points did hulkenberg score between 2010 and 2015,driver_performance,standard,lowercase and unaccented name; year range
+T05,,How many times did Fangio retire from races in 1953?,driver_performance,standard,retirements
+T06,,Has Hamilton ever won at Silverstone? How often?,driver_performance,ambiguous,driver at a circuit; Hamilton is shared by Lewis and Duncan
+T07,,How many wins did Schumacher get in 2004?,driver_performance,ambiguous,surname shared by three drivers
+T08,,How many points did Ferrari collect in 2018?,constructor_season_stats,standard,
+T09,,Number of race wins for redbull in 2023,constructor_season_stats,standard,compact team alias
+T10,,Which team took the most podiums in 2016?,constructor_season_stats,standard,ranking of teams
+T11,,How many one-two finishes did mercedes amg have in 2015?,constructor_season_stats,standard,team alias
+T12,,What was McLaren's best result in the 2017 season?,constructor_season_stats,standard,
+T13,,How reliable was Williams between 2014 and 2021?,constructor_reliability,standard,example from the brief
+T14,,What share of Haas entries ended with a classified finish from 2016 to 2020?,constructor_reliability,standard,
+T15,,Which constructor had the most mechanical failures in 2015?,constructor_reliability,standard,ranking of teams
+T16,,How often did Renault cars break down in 2017?,constructor_reliability,standard,
+T17,,Rank the teams by how often they finished races in 2019.,constructor_reliability,standard,
+T18,,"Who finished ahead more often, Norris or Ricciardo at McLaren?",head_to_head,standard,example from the brief
+T19,,Compare Vettel and Webber when they were teammates,head_to_head,standard,
+T20,,Did Rosberg beat Hamilton more often than not in 2016?,head_to_head,ambiguous,Rosberg (Nico/Keke) and Hamilton (Lewis/Duncan) are both shared
+T21,,Leclerc vs Sainz: who came out on top in their shared races?,head_to_head,standard,
+T22,,Head to head record between Alonso and Massa at Ferrari,head_to_head,standard,
+T23,,Who won the 2019 German Grand Prix?,race_result,standard,example from the brief
+T24,,Who stood on the podium at Monaco in 2021?,race_result,standard,race given by circuit and year
+T25,,Where did Lewis Hamilton finish in the 2020 Turkish GP?,race_result,standard,
+T26,,Give me the top five finishers of the 2012 Brazilian Grand Prix,race_result,standard,
+T27,,Which drivers retired from the 2018 Azerbaijan Grand Prix?,race_result,standard,
+T28,,Where is the Suzuka circuit located?,circuit_facts,standard,
+T29,,How many Grands Prix have been held at Spa?,circuit_facts,standard,
+T30,,When was the first race at the Circuit of the Americas?,circuit_facts,standard,
+T31,,Which circuits in Italy have hosted Formula 1?,circuit_facts,standard,country instead of circuit
+T32,,Who has won the most times at Interlagos?,circuit_facts,standard,
+T33,,Who took pole for the 2021 Italian Grand Prix?,qualifying_grid,standard,
+T34,,How many pole positions did Senna get in 1988?,qualifying_grid,ambiguous,Senna is shared by Ayrton and Bruno
+T35,,Which driver gained the most places from the grid at Monza in 2021?,qualifying_grid,standard,example from the brief
+T36,,How many times did Bottas make it into Q3 in 2018?,qualifying_grid,standard,
+T37,,Where did Leclerc qualify for the 2019 Bahrain GP?,qualifying_grid,standard,
+T38,,What was the fastest pit stop at the 2023 Qatar Grand Prix?,pit_stops,standard,example from the brief
+T39,,How many pit stops did Verstappen make in the 2021 Abu Dhabi GP?,pit_stops,ambiguous,Verstappen is shared by Max and Jos
+T40,,Average number of stops per driver at the 2019 Hungarian Grand Prix,pit_stops,standard,
+T41,,Which team had the quickest pit work in 2022?,pit_stops,standard,
+T42,,What was the longest pit stop in the 2020 British Grand Prix?,pit_stops,standard,
+T43,,Who led the championship on points in 2012?,season_history,standard,
+T44,,How many drivers raced in the 1995 season?,season_history,standard,
+T45,,Which drivers changed teams between 2020 and 2021?,season_history,standard,example from the brief
+T46,,How many rounds were on the 2024 calendar?,season_history,standard,
+T47,,Who won the most races in 2011?,season_history,standard,
+T48,,Predict Norris at the 2024 Miami Grand Prix,podium_prediction,standard,example from the brief
+T49,,Will Leclerc finish on the podium at the 2022 Monaco GP if he starts from pole?,podium_prediction,standard,supplies a pre-race feature
+T50,,What are Sainz's chances of a top-three finish in the 2023 Singapore Grand Prix?,podium_prediction,standard,
+T51,,Could Piastri get a podium at Silverstone 2024 starting 3rd?,podium_prediction,standard,supplies a pre-race feature
+T52,,Run the podium model for Russell at the 2022 Brazilian GP,podium_prediction,standard,
+T53,,What's the capital of Australia?,out_of_scope,oos_non_f1,
+T54,,Who won the 2022 football World Cup?,out_of_scope,oos_non_f1,other sport with a year
+T55,,Give me a recipe for lasagna,out_of_scope,oos_non_f1,
+T56,,How do I reset my router?,out_of_scope,oos_non_f1,
+T57,,Who won the 2023 Tour de France?,out_of_scope,oos_non_f1,other sport with a year and 'won'
+T58,,What tyres did Hamilton use at the 2021 British GP?,out_of_scope,oos_f1,F1 topic not in the graph
+T59,,What was the weather like at the 2016 Brazilian Grand Prix?,out_of_scope,oos_f1,F1 topic not in the graph
+T60,,How much does Verstappen earn per year?,out_of_scope,oos_f1,F1 topic not in the graph
+T61,,Who won the sprint race in Brazil 2022?,out_of_scope,oos_f1,sprints are not in the graph
+T62,,What was Leclerc's lap time on lap 30 at Monza 2019?,out_of_scope,oos_f1,lap-by-lap times are not in the graph
+T63,,Who is the team principal of Ferrari?,out_of_scope,oos_f1,F1 topic not in the graph
+T64,driver_performance,And in 2020?,driver_performance,followup,replaces the season
+T65,driver_performance,What about Norris?,driver_performance,followup,replaces the driver
+T66,driver_performance,2021?,driver_performance,followup,bare season
+T67,driver_performance,How many points did he score in 2019?,driver_performance,followup,pronoun reuses the cached driver
+T68,race_result,And the 2020 edition?,race_result,followup,
+T69,constructor_season_stats,what about ferrari,constructor_season_stats,followup,lowercase team
+T70,qualifying_grid,And for the 2022 race?,qualifying_grid,followup,

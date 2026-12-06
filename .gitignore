@@ -1,0 +1,15 @@
+# secrets: never commit
+config.txt
+.env
+
+# local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloaded model files (recreated by tools/download_minilm.py)
+models/minilm/
+
+# run logs (results that matter are written to eval/results/)
+logs/
