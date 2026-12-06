@@ -194,6 +194,22 @@ def evaluate(clf, rows, exts):
     return metrics, confusion(gold, preds), detail
 
 
+MAX_EXAMPLE_OVERLAP = 0.75     # token Jaccard; 0.75+ means identical or one word apart
+
+
+def example_overlap(rows, exts):
+    """Brief 1.a: labelled questions must be phrased differently from the classifier examples."""
+    from nlu.intent_examples import EXAMPLES
+    examples = [t for texts in EXAMPLES.values() for t in texts]
+    worst = []
+    for r, e in zip(rows, exts):
+        words = set(e.masked.split())
+        best = max(examples, key=lambda x: len(words & set(x.split())) / len(words | set(x.split())))
+        overlap = len(words & set(best.split())) / len(words | set(best.split()))
+        worst.append((round(overlap, 3), r["id"], e.masked, best))
+    return sorted(worst, reverse=True)
+
+
 def test():
     digest = sha256(TEST_FILE)
     if digest != FROZEN_TEST_SHA256:
@@ -204,6 +220,12 @@ def test():
     RESULTS.mkdir(parents=True, exist_ok=True)
     rows = read_set(TEST_FILE)
     exts = [extract(r["question"]) for r in rows]
+    overlap = example_overlap(rows, exts)
+    too_close = [o for o in overlap if o[0] >= MAX_EXAMPLE_OVERLAP]
+    if too_close:
+        raise SystemExit(f"TEST_QUESTIONS_TOO_CLOSE_TO_EXAMPLES: {too_close}")
+    print(f"phrasing check: highest overlap between a test question and an example = {overlap[0][0]} "
+          f"({overlap[0][1]}), limit {MAX_EXAMPLE_OVERLAP}")
     counts = Counter(r["intent"] for r in rows)
     assert len(rows) >= 50 and min(counts[l] for l in LABELS) >= 4, "brief: >= 50 questions, >= 4 per intent"
     results = {}
@@ -227,6 +249,7 @@ def test():
         "results": results,
         "deployed": deployed,
         "deployment_rule": "higher test accuracy; tie -> rule-based",
+        "phrasing_check": {"max_overlap": overlap[0][0], "closest": overlap[0][1:], "limit": MAX_EXAMPLE_OVERLAP},
         "environment": {"python": platform.python_version(), "platform": platform.platform()},
     }
     (RESULTS / "intent_eval_results.json").write_text(json.dumps(summary, indent=2))

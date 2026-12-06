@@ -2,7 +2,9 @@
 sees ([DRIVER], [TEAM], [CIRCUIT], [COUNTRY], [RACE], [YEAR]).
 
 They are embedded once when the classifier starts. They were written after the labelled test set
-was frozen and are deliberately phrased differently from it (brief 1.a).
+was frozen and are deliberately phrased differently from it (brief 1.a): eval/eval_intents.py refuses to
+run if any test question, masked the same way, is identical to an example or within one word of it
+(token overlap >= 0.75).
 """
 
 EXAMPLES = {
@@ -23,7 +25,7 @@ EXAMPLES = {
         "total number of retirements for [DRIVER]",
     ],
     "constructor_season_stats": [
-        "how many points did [TEAM] score in [YEAR]",
+        "what was the points tally of [TEAM] in [YEAR]",
         "number of victories for [TEAM] in [YEAR]",
         "how many podiums did [TEAM] get in [YEAR]",
         "which constructor scored the most points in [YEAR]",
@@ -109,7 +111,7 @@ EXAMPLES = {
     ],
     "pit_stops": [
         "quickest pit stop of the [YEAR] [RACE]",
-        "how many times did [DRIVER] pit in the [YEAR] [RACE]",
+        "number of visits to the pit lane by [DRIVER] during the [YEAR] [RACE]",
         "average stops per driver in the [YEAR] [RACE]",
         "which team had the fastest pit stops in [YEAR]",
         "slowest stop at the [YEAR] [RACE]",
@@ -167,7 +169,7 @@ EXAMPLES = {
         "translate hello into spanish",
         "what is two plus two",
         "best restaurants near me",
-        "what tyres did [DRIVER] use at the [YEAR] [RACE]",
+        "which tyre compounds were available at [CIRCUIT]",
         "was it raining during the [YEAR] [RACE]",
         "how much money does [DRIVER] make",
         "who won the sprint at [CIRCUIT] in [YEAR]",

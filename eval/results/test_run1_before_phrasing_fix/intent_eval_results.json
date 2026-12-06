@@ -1,0 +1,233 @@
+{
+  "test_set": {
+    "file": "eval\\intent_test_set.csv",
+    "sha256": "786702766dfcdaa400d519ea5e7884a60efd83e2db22b38ab5537de35389b691",
+    "items": 70,
+    "per_intent": {
+      "driver_performance": 11,
+      "constructor_season_stats": 6,
+      "constructor_reliability": 5,
+      "head_to_head": 5,
+      "race_result": 6,
+      "circuit_facts": 5,
+      "qualifying_grid": 6,
+      "pit_stops": 5,
+      "season_history": 5,
+      "podium_prediction": 5,
+      "out_of_scope": 11
+    },
+    "categories": {
+      "standard": 47,
+      "ambiguous": 5,
+      "oos_non_f1": 5,
+      "oos_f1": 6,
+      "followup": 7
+    }
+  },
+  "embedding_thresholds": {
+    "min_score": 0.55,
+    "margin": 0.02
+  },
+  "results": {
+    "rule_based": {
+      "accuracy": 0.9857,
+      "correct": 69,
+      "items": 70,
+      "asked_to_rephrase": 0,
+      "accuracy_on_answered": 0.9857,
+      "macro_f1": 0.9886,
+      "accuracy_by_category": {
+        "ambiguous": 1.0,
+        "followup": 1.0,
+        "oos_f1": 1.0,
+        "oos_non_f1": 0.8,
+        "standard": 1.0
+      },
+      "accuracy_by_intent": {
+        "driver_performance": 1.0,
+        "constructor_season_stats": 1.0,
+        "constructor_reliability": 1.0,
+        "head_to_head": 1.0,
+        "race_result": 1.0,
+        "circuit_facts": 1.0,
+        "qualifying_grid": 1.0,
+        "pit_stops": 1.0,
+        "season_history": 1.0,
+        "podium_prediction": 1.0,
+        "out_of_scope": 0.909
+      },
+      "per_intent": {
+        "driver_performance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "constructor_season_stats": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "constructor_reliability": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "head_to_head": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "race_result": {
+          "precision": 0.857,
+          "recall": 1.0,
+          "f1": 0.923,
+          "support": 6
+        },
+        "circuit_facts": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "qualifying_grid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "pit_stops": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "season_history": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "podium_prediction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.909,
+          "f1": 0.952,
+          "support": 11
+        }
+      },
+      "mean_latency_ms": 0.02
+    },
+    "embedding": {
+      "accuracy": 0.8571,
+      "correct": 60,
+      "items": 70,
+      "asked_to_rephrase": 2,
+      "accuracy_on_answered": 0.8824,
+      "macro_f1": 0.8631,
+      "accuracy_by_category": {
+        "ambiguous": 1.0,
+        "followup": 1.0,
+        "oos_f1": 1.0,
+        "oos_non_f1": 0.8,
+        "standard": 0.809
+      },
+      "accuracy_by_intent": {
+        "driver_performance": 0.909,
+        "constructor_season_stats": 1.0,
+        "constructor_reliability": 0.6,
+        "head_to_head": 1.0,
+        "race_result": 0.833,
+        "circuit_facts": 0.8,
+        "qualifying_grid": 0.833,
+        "pit_stops": 1.0,
+        "season_history": 0.6,
+        "podium_prediction": 0.8,
+        "out_of_scope": 0.909
+      },
+      "per_intent": {
+        "driver_performance": {
+          "precision": 1.0,
+          "recall": 0.909,
+          "f1": 0.952,
+          "support": 11
+        },
+        "constructor_season_stats": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857,
+          "support": 6
+        },
+        "constructor_reliability": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5
+        },
+        "head_to_head": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "race_result": {
+          "precision": 0.833,
+          "recall": 0.833,
+          "f1": 0.833,
+          "support": 6
+        },
+        "circuit_facts": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.889,
+          "support": 5
+        },
+        "qualifying_grid": {
+          "precision": 1.0,
+          "recall": 0.833,
+          "f1": 0.909,
+          "support": 6
+        },
+        "pit_stops": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "season_history": {
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.545,
+          "support": 5
+        },
+        "podium_prediction": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.889,
+          "support": 5
+        },
+        "out_of_scope": {
+          "precision": 0.833,
+          "recall": 0.909,
+          "f1": 0.87,
+          "support": 11
+        }
+      },
+      "mean_latency_ms": 3.33
+    }
+  },
+  "deployed": "rule_based",
+  "deployment_rule": "higher test accuracy; tie -> rule-based",
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

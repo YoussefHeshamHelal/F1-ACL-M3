@@ -25,9 +25,10 @@ OUT_OF_SCOPE_MESSAGE = ("I don't have the knowledge to answer that. I can answer
                         "and predict podium chances.")
 REPHRASE_MESSAGE = ("I'm not sure what you are asking. Could you rephrase it? For example: \"How many wins did "
                     "Max Verstappen get in 2023?\" or \"Who won the 2019 German Grand Prix?\"")
-# A follow-up that names only a team or only a driver switches between the matching intents.
-TYPE_SWITCH = {("driver_performance", "team"): "constructor_season_stats",
-               ("constructor_season_stats", "driver"): "driver_performance"}
+# A follow-up keeps the cached intent (brief 1.a). If it names only a team after a driver question (or only
+# a driver after a team question), the cached intent cannot use it, so the user is asked whether to switch.
+TYPE_SWITCH = {("driver_performance", "team"): ("constructor_season_stats", "a driver", "team results"),
+               ("constructor_season_stats", "driver"): ("driver_performance", "a team", "driver results")}
 
 
 @dataclass
@@ -64,6 +65,15 @@ class NLUSession:
         return {"intent": self.cached_intent, **(self.cache.display() if self.cache else {})}
 
     def process(self, text):
+        if self.pending is not None and self.pending.clarification.kind == "switch_intent":
+            pending, self.pending = self.pending, None
+            words = set(text.lower().replace("?", " ").replace("!", " ").replace(".", " ").split())
+            if words & {"yes", "y", "yeah", "yep", "sure", "ok", "okay", "please"}:
+                return self._resolve(pending.text, pending.clarification.suggestion["intent"], True, {},
+                                     pending.classification)
+            if words & {"no", "n", "nope", "nah"}:
+                return Turn("rephrase", "OK. What would you like to know instead?", intent=pending.intent,
+                            classification=pending.classification)
         if self.pending is not None:
             answer = resolve_reply(text, self.pending.clarification)
             pending, self.pending = self.pending, None
@@ -80,9 +90,15 @@ class NLUSession:
         intent = result.label
         if result.followup:
             kinds = {"team" if m.kind in ("constructor", "dual") else m.kind for m in ext.mentions}
-            for (cached, kind), new_intent in TYPE_SWITCH.items():
+            for (cached, kind), (new_intent, was, what) in TYPE_SWITCH.items():
                 if intent == cached and kinds == {kind}:
-                    intent = new_intent
+                    named = ext.mentions[0].text
+                    clar = Clarification("switch_intent", "intent",
+                                         f"Your last question was about {was}. Do you want the {what} for {named} "
+                                         f"instead? (yes / no)", suggestion={"intent": new_intent})
+                    self.pending = _Pending(text, intent, True, clar, {}, result)
+                    return Turn("clarify", clar.question, intent=intent, clarification=clar,
+                                classification=result, followup=True, masked=ext.masked)
         return self._resolve(text, intent, result.followup, {}, result, ext)
 
     def _resolve(self, text, intent, followup, forced, classification, ext=None):

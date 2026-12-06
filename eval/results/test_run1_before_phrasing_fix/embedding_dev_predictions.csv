@@ -1,0 +1,38 @@
+id,question,gold,predicted,score,margin,best,reason
+D01,How many points did Jenson Button finish 2009 with?,driver_performance,driver_performance,0.9213,0.1144,driver_performance,nearest examples
+D02,Count the career victories of Sebastian Vettel,driver_performance,driver_performance,0.7301,0.0219,driver_performance,nearest examples
+D03,What's Alonso's record at the Hungaroring?,driver_performance,driver_performance,0.761,0.0386,driver_performance,nearest examples
+D04,How many points did Williams score in 1996?,constructor_season_stats,constructor_season_stats,1.0,0.3285,constructor_season_stats,nearest examples
+D05,Which constructor won the most races in 2010?,constructor_season_stats,constructor_season_stats,0.948,0.1961,constructor_season_stats,nearest examples
+D06,Podium count for Aston Martin in 2023,constructor_season_stats,constructor_season_stats,0.8968,0.1212,constructor_season_stats,nearest examples
+D07,What percentage of Sauber starts were classified finishes between 2010 and 2015?,constructor_reliability,constructor_reliability,0.7606,0.0454,constructor_reliability,nearest examples
+D08,Which team suffered the fewest retirements in 2020?,constructor_reliability,constructor_reliability,0.7196,0.1483,constructor_reliability,nearest examples
+D09,How dependable were Toro Rosso cars from 2014 to 2019?,constructor_reliability,constructor_reliability,0.8862,0.1846,constructor_reliability,nearest examples
+D10,Who was stronger in their shared races: Button or Hamilton at McLaren?,head_to_head,head_to_head,0.7242,0.0917,head_to_head,nearest examples
+D11,Compare Ocon and Gasly as Alpine teammates,head_to_head,head_to_head,0.8262,0.2356,head_to_head,nearest examples
+D12,Bottas against Russell - who finished in front more often?,head_to_head,head_to_head,0.8899,0.216,head_to_head,nearest examples
+D13,Who came first in the 2008 Singapore Grand Prix?,race_result,race_result,0.9348,0.1493,race_result,nearest examples
+D14,Show me the results of the 2016 Spanish GP,race_result,race_result,0.9492,0.1499,race_result,nearest examples
+D15,What position did Massa end the 2008 Brazilian Grand Prix in?,race_result,race_result,0.9326,0.0746,race_result,nearest examples
+D16,In which country is the Hungaroring?,circuit_facts,circuit_facts,0.9457,0.3349,circuit_facts,nearest examples
+D17,How many times has Monza hosted a Grand Prix?,circuit_facts,circuit_facts,0.9444,0.2535,circuit_facts,nearest examples
+D18,List the tracks used in Spain,circuit_facts,circuit_facts,0.5974,0.2131,circuit_facts,nearest examples
+D19,Who started from pole at the 2010 Abu Dhabi GP?,qualifying_grid,qualifying_grid,0.9136,0.2031,qualifying_grid,nearest examples
+D20,How many Q3 appearances did Albon have in 2022?,qualifying_grid,qualifying_grid,0.9197,0.2044,qualifying_grid,nearest examples
+D21,Who made up the most positions at the 2016 Brazilian Grand Prix?,qualifying_grid,qualifying_grid,0.8697,0.0709,qualifying_grid,nearest examples
+D22,Quickest stop in the 2019 Brazilian Grand Prix?,pit_stops,pit_stops,0.9329,0.1965,pit_stops,nearest examples
+D23,How many times did Ocon pit in the 2021 Hungarian Grand Prix?,pit_stops,pit_stops,1.0,0.2611,pit_stops,nearest examples
+D24,What was the average pit-stop duration for Ferrari in 2018?,pit_stops,pit_stops,0.9325,0.3455,pit_stops,nearest examples
+D25,Who had the most Grand Prix points in 2005?,season_history,constructor_season_stats,0.8463,0.0393,constructor_season_stats,nearest examples
+D26,How many Grands Prix were run in 1977?,season_history,season_history,0.9186,0.1054,season_history,nearest examples
+D27,Who switched teams between 2018 and 2019?,season_history,out_of_scope,0.7223,0.0194,constructor_reliability,low similarity to every intent and nothing about F1
+D28,Will Hamilton make the podium at the 2021 Brazilian Grand Prix?,podium_prediction,podium_prediction,0.9829,0.1874,podium_prediction,nearest examples
+D29,Estimate the podium probability for Alonso at the 2023 Monaco GP,podium_prediction,podium_prediction,0.8836,0.1004,podium_prediction,nearest examples
+D30,Is Perez likely to finish top 3 at the 2022 Saudi Arabian GP?,podium_prediction,podium_prediction,0.9873,0.2564,podium_prediction,nearest examples
+D31,What is the best programming language?,out_of_scope,out_of_scope,0.2488,0.0572,out_of_scope,low similarity to every intent and nothing about F1
+D32,Who won the NBA finals in 2016?,out_of_scope,out_of_scope,0.4947,0.0225,out_of_scope,low similarity to every intent and nothing about F1
+D33,Which tyre compound did Ferrari start on at Monza 2019?,out_of_scope,out_of_scope,0.6354,0.1353,out_of_scope,similar to out-of-scope examples and the domain check agrees
+D34,What engine does McLaren use?,out_of_scope,out_of_scope,1.0,0.316,out_of_scope,similar to out-of-scope examples and the domain check agrees
+D35,And in 2018?,driver_performance,driver_performance,,,,only entities / years: follow-up keeps the cached intent
+D36,What about 2021?,race_result,race_result,,,,only entities / years: follow-up keeps the cached intent
+D37,And in 2015?,head_to_head,head_to_head,,,,only entities / years: follow-up keeps the cached intent

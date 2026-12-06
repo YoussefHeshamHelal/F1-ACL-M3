@@ -51,12 +51,30 @@ def test_renamed_team_answer_yes():
     assert t.status == "ready" and G.constructors[t.slots.constructor]["name"] == "Lotus F1"
 
 
-def test_followup_with_a_team_switches_to_team_stats():
+def test_followup_keeps_cached_intent_and_asks_before_switching_to_a_team():
     s = NLUSession()
     s.process("How many points did Fernando Alonso score in 2019?")
     t = s.process("what about ferrari")
+    assert t.status == "clarify" and t.intent == "driver_performance"      # cached intent kept (brief 1.a)
+    t = s.process("yes")
     assert t.intent == "constructor_season_stats" and G.constructors[t.slots.constructor]["name"] == "Ferrari"
     assert t.slots.season.start == 2019
+
+
+def test_followup_switch_declined():
+    s = NLUSession()
+    s.process("How many points did Fernando Alonso score in 2019?")
+    assert s.process("what about ferrari").status == "clarify"
+    t = s.process("no")
+    assert t.status == "rephrase" and s.cache_display()["driver"] == "Fernando Alonso"
+
+
+def test_followup_same_kind_keeps_intent_without_asking():
+    s = NLUSession()
+    s.process("How many points did Ferrari collect in 2018?")
+    t = s.process("what about mclaren")
+    assert t.status == "ready" and t.intent == "constructor_season_stats"
+    assert G.constructors[t.slots.constructor]["name"] == "McLaren" and t.slots.season.start == 2018
 
 
 def test_new_question_instead_of_an_answer():
