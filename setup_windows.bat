@@ -60,11 +60,14 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Installing LIME from the bundled package (its source build is broken on Windows) ...
+.venv\Scripts\python -m pip install --force-reinstall --no-deps wheels\lime-0.2.0.1-py3-none-any.whl >> "%LOG%" 2>&1
+
 echo Downloading the MiniLM model ...
 .venv\Scripts\python tools\download_minilm.py >> "%LOG%" 2>&1
 
 echo Checking the installation ...
-.venv\Scripts\python -c "import sys, numpy, pandas, sklearn, shap, lime, onnxruntime, tokenizers, neo4j, streamlit, groq, dotenv, unidecode; print('python', sys.version.split()[0], '| sklearn', sklearn.__version__, '| shap', shap.__version__); print('IMPORTS_OK')" >> "%LOG%" 2>&1
+.venv\Scripts\python -c "import sys, numpy, pandas, sklearn, shap, lime.lime_tabular, onnxruntime, tokenizers, neo4j, streamlit, groq, dotenv, unidecode; print('python', sys.version.split()[0], '| sklearn', sklearn.__version__, '| shap', shap.__version__); print('IMPORTS_OK')" >> "%LOG%" 2>&1
 
 echo ==== setup finished %date% %time% ==== >> "%LOG%"
 echo SETUP_DONE >> "%LOG%"
