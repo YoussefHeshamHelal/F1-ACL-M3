@@ -1,0 +1,19 @@
+{
+  "min_score": 0.55,
+  "margin": 0.02,
+  "dev_accuracy": 0.9459,
+  "rule_based_dev_accuracy": 1.0,
+  "dev_items": 37,
+  "embedder_check": {
+    "dimension": 384,
+    "norms": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "similar_pair": 0.9423,
+    "unrelated_pair": 0.1005,
+    "ok": true
+  },
+  "selection_rule": "highest dev accuracy; ties -> higher min_score, then higher margin"
+}
