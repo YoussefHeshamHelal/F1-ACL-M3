@@ -1,0 +1,562 @@
+item,question,model,style,called,ok,error_kind,latency_s,input_tokens,output_tokens,named,named_outside_top,top3,precision,top3_recall,direction_checked,direction_agree,faithful,extra_numbers,extra_names,causal_preflag,answer
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.5379316001199186,2297,583,"[""quali_pos_d"", ""circuit_grid_prior"", ""drv_circuit_starts"", ""drv_form_podium"", ""drv_form_dnf"", ""grid_f""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,1.0,4,4,True,[],[],[],"Lando Norris has a **72.7 % chance of finishing on the podium** for the 2024 Abu Dhabi Grand Prix, well above the 33.7 % threshold, so the model predicts a **podium**.  
+
+The estimate is lifted mainly by his **starting‑grid slot (+11 pts)**, the **high past podium rate from pole at Yas Marina (+10 pts)**, his **qualifying position (+10 pts)**, a solid **recent podium rate (+5 pts)** and McLaren’s **points share with the leader (+4 pts)**. Small negatives come from the team’s many past races (‑0.4 pts), a tiny recent retirement rate (‑0.2 pts) and only five prior starts at this circuit (‑0.0 pts). Before this race Norris has started five times at Yas Marina (best finish 5, avg 6.2, no podiums); this season he’s scored 319 points, 3 wins and 12 podiums with an average finish of 4.43. McLaren have 20 podiums from 46 starts and no mechanical failures. Globally, “race context” (29 %) and “standings” (19 %) are the biggest drivers of the model’s decisions. *Note: the season value is outside the training range, but the effect is negligible.*"
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-120b,v2,True,True,,3.388418200192973,2318,590,"[""circuit_grid_prior"", ""drv_form_dnf"", ""drv_form_podium"", ""team_starts"", ""quali_pos_d"", ""grid_f"", ""drv_circuit_starts"", ""con_points_share""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,1.0,5,5,True,[],[],[],"Lando Norris has a **72.7 % chance of finishing on the podium** for the 2024 Abu Dhabi Grand Prix, well above the 33.7 % threshold, so the model predicts a **podium**.
+
+The biggest pushes come from **Starting grid slot (+11 pts)**, **Past podium rate from this grid slot at this circuit (+10 pts)** and **Qualifying position (+10 pts)**. Smaller upward nudges are **Driver’s recent podium rate (+5 pts)** and **McLaren’s points share of the leader (+4 pts)**. The only things pulling the estimate down are **Team’s earlier races (‑0.4 pts)**, **Driver’s recent retirement rate (‑0.2 pts)** and **Driver’s earlier starts at Yas Marina (‑0.02 pts)**.  
+
+Before this race Norris has started five times at Yas Marina (best finish 5, avg 6.2), this season he’s run 23 races with 319 pts, 3 wins and 12 podiums (avg finish 4.43). McLaren has also logged 23 races, 20 podiums and zero mechanical failures. Globally, the model leans most on race‑context (29 %), standings (19 %), grid position (13 %), driver form (13 %) and qualifying (12 %).  
+
+*Note: the season value is outside the training range, but the warning says this has negligible effect.*"
+E02,"Max Verstappen, 2024 British Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.4940134000498801,2307,560,"[""circuit_grid_prior"", ""drv_champ_pos"", ""drv_form_podium"", ""drv_form_dnf"", ""team_starts"", ""drv_age"", ""years_since_reg_change"", ""grid_f""]","[""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.875,0.6666666666666666,3,3,True,[],[],[],"Max Verstappen’s model‑predicted chance of finishing on the podium at the 2024 British Grand Prix is **about 54 %**, which is above the 33.7 % threshold, so the model classifies him as a **podium contender**.  
+
+The estimate is lifted mainly by his strong recent form: the model gives +7 points for a 73 % recent podium rate, +4 points for the historic 38 % podium rate from his grid slot at Silverstone, +3 points each for Red Bull matching the leader’s points share, Verstappen’s current championship lead, and his top‑ranked podium form. Small negatives come from the team’s many starts (‑0.2 pts), a low recent retirement rate (‑0.2 pts), the two‑year gap since the last rule change (‑0.1 pts) and his age (‑0 pts).  
+
+These drivers‑form and grid‑slot factors dominate the **race‑context (≈29 %)**, **standings (≈19 %)**, **grid (≈13 %)**, and **driver‑form (≈13 %)** importance groups. Verstappen already has 7 wins, 8 podiums and an average finish of 3.55 this season, while Red Bull leads the constructors with a perfect points share and 12 podiums so far. *(Note: the season value is outside the model’s training range, but this has negligible effect.)*"
+E02,"Max Verstappen, 2024 British Grand Prix",openai/gpt-oss-120b,v2,True,True,,1.601689700037241,2328,631,"[""circuit_grid_prior"", ""drv_form_podium"", ""team_starts"", ""drv_form_podium_rank"", ""con_points_share"", ""drv_form_dnf"", ""drv_age"", ""years_since_reg_change"", ""quali_pos_d"", ""grid_f""]","[""quali_pos_d"", ""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.8,1.0,4,4,True,[],[],[],"The model gives Max Verstappen a **54.4 % chance of finishing on the podium** (threshold 33.7 %), so the predicted class is **podium**.  
+
+The biggest pushes come from **Driver’s recent podium rate (+6.7 pts)**, **Past podium rate from this grid slot at this circuit (+3.6 pts)** and **Team’s points as a share of the leader’s (+3.5 pts)**. Smaller upward nudges are his **championship‑lead position (+3.1 pts)** and his **rank in podium form (+3.1 pts)**. Slight drags are **team’s earlier races (‑0.2 pts)**, **recent retirement rate (‑0.2 pts)**, **years since the last rule change (‑0.07 pts)** and **age (‑0.01 pts)**; the mechanical‑failure rate is essentially neutral.  
+
+The model leans on his strong recent form (0.729 podium rate, 7 wins, 8 podiums, 3.55 avg finish this season) and Red Bull’s dominance (points share = 1, 12 team podiums). Globally, race‑context features are most important (≈29 %), followed by standings (≈19 %), grid position (≈13 %), driver form (≈13 %) and qualifying (≈12 %). *Note: the season value is outside the training range, but the effect is negligible.*"
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-120b,v1,True,True,,2.3510297001339495,2130,498,"[""drv_form_podium"", ""drv_age"", ""quali_pos_d"", ""grid_f""]",[],"[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",1.0,0.6666666666666666,3,3,True,[],[],[],"The model gives Jack Doohan a **0.66 % chance of reaching the podium** at the Abu Dhabi Grand Prix, well below the 33.66 % threshold, so the predicted class is **no podium**.
+
+The estimate is nudged **up** slightly by his young age (+0.06 pts) and a clean recent retirement record (+0.05 pts). It is pulled **down** by a very low historic podium rate from his 17th‑grid slot at Yas Marina (‑2.01 pts), the far‑back starting position (‑1.95 pts) and qualifying 20th (‑1.90 pts), Alpine’s modest points share (‑1.22 pts), and his lack of recent podiums (‑1.06 pts). Alpine’s season picture – 2 podiums so far, an 87 % classified‑finish rate and 4 mechanical failures – provides the only positive context. Globally, the model leans most on race‑context factors (≈29 %), standings (≈19 %) and grid position (≈13 %). *Note: the season value is outside the training range, but this has negligible effect.*"
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-120b,v2,True,True,,1.3212004001252353,2151,476,"[""circuit_grid_prior"", ""drv_form_dnf"", ""drv_age"", ""quali_pos_d"", ""grid_f""]",[],"[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",1.0,1.0,3,3,True,[],[],[],"The model gives Jack Doohan a **0.66 % chance of reaching the podium** at the Abu Dhabi Grand Prix, well below the 33.66 % threshold, so the predicted class is **no podium**.
+
+The biggest negative pushes are **“Past podium rate from this grid slot at this circuit” – ‑2.01 points**, **“Starting grid slot” – ‑1.95 points**, and **“Qualifying position” – ‑1.90 points**. Small positive nudges come from **“Driver’s age on race day” (+0.06 points)** and **“Driver’s recent retirement rate” (+0.05 points)**; all other factors are neutral. The model’s global importance weights race‑context (≈29 %), standings (≈19 %) and grid position (≈13 %) most heavily. Alpine’s pre‑race stats show 23 races this season, 46 car starts, a 87 % classified rate and two podiums so far. Note: the season value is outside the training range, but the warning says this has negligible effect."
+E04,"Lando Norris, 2024 Miami Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.4281941999215633,2316,491,"[""quali_pos_d"", ""circuit_grid_prior"", ""strong_cars_ahead"", ""drv_form_podium_rank"", ""drv_elo"", ""drv_champ_pos"", ""drv_form_podium"", ""grid_f""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,0.6666666666666666,7,7,True,[],[],[],"Lando Norris has a **23 % chance** of finishing on the podium at the 2024 Miami Grand Prix, which is below the 33.7 % threshold, so the model predicts **no podium**.
+
+The model nudged the estimate up with his **recent podium rate (+5 pts)**, McLaren’s **points share (+3 pts)**, his **podium‑form rank (+3 pts)**, his **championship position (+2 pts)** and his **points share (+2 pts)** – all reflecting his two podiums so far this season, a 0.527 points share and a 5th‑place in the standings. It was pulled down by the **grid‑slot podium history (‑3 pts)**, his **starting grid (‑2 pts)**, the **three top‑rated drivers ahead (‑1 pts)**, his **qualifying position (‑1 pts)** and a modest **Elo rating (‑0.5 pts)**. Globally, the model leans most on race‑context (≈29 %), standings (≈19 %) and grid position (≈13 %). *Note: the season value is outside the training range, but this has negligible effect.*"
+E04,"Lando Norris, 2024 Miami Grand Prix",openai/gpt-oss-120b,v2,True,True,,1.2838822999037802,2337,473,"[""drv_form_podium"", ""con_form_podium"", ""quali_pos_d"", ""circuit_grid_prior"", ""strong_cars_ahead"", ""drv_circuit_starts"", ""drv_elo"", ""con_points_share"", ""drv_champ_pos"", ""grid_f""]","[""con_form_podium"", ""drv_circuit_starts""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.8,1.0,7,7,True,[],[],[],"Lando Norris has a **23 % chance** of finishing on the podium at the 2024 Miami Grand Prix, which is below the model’s 33.7 % threshold, so the prediction is **“no podium.”**  
+
+The biggest lifts come from his **Driver’s recent podium rate (+5 pts)**, the **team’s points‑share versus the leader (+3 pts)** and his **rank in podium‑form among the field (+3 pts)**.  Smaller boosts also come from his championship position (+2 pts), his points‑share (+2 pts) and the team’s recent podium rate (+1 pt).  The estimate is pulled down by the **circuit‑grid‑slot podium history (‑3 pts)**, his **grid slot (‑2 pts)**, the **three top‑rated drivers ahead on the grid (‑1 pt)**, his **qualifying position (‑1 pt)** and his **Elo rating (‑0.5 pt).**  
+
+The model leans heavily on race‑context factors (≈29 % of importance), then standings (≈19 %) and grid/qualifying (≈13 % each).  Pre‑race facts show Norris has two prior starts at Miami with a best finish of 17th, two podiums this season and McLaren sitting third in the constructors with two podiums so far.  **Note:** the season value is outside the training range, but this has negligible effect."
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.4939564999658614,2322,488,"[""circuit_grid_prior"", ""drv_points_share"", ""strong_cars_ahead"", ""drv_form_dnf"", ""drv_form_podium"", ""quali_pos_d"", ""grid_f"", ""drv_circuit_podium"", ""drv_form_podium_rank"", ""con_points_share"", ""drv_champ_pos""]","[""drv_circuit_podium""]","[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",0.9090909090909091,1.0,9,9,True,[],[],[],"The model gives Max Verstappen a 32.6 % chance of finishing on the podium at the São Paulo Grand Prix – below the 33.66 % threshold, so the predicted class is **no podium**.
+
+What pushes the estimate up are his strong recent form and team performance: *Driver’s recent podium rate* (+6.7 points), *Team’s points as a share of the leading team* (+3.8 points), *Driver’s championship position* (+3.8 points), *Rank of the driver’s podium form* (+3.3 points) and *Driver’s points as a share of the leader’s* (+3.1 points). What pulls it down are the poor starting positions: *Past podium rate from this grid slot at this circuit* (‑4.7 points), *Starting grid slot* (‑4.6 points), *Qualifying position* (‑4.0 points), *Top‑3‑rated drivers starting ahead* (‑1.0 points) and *Driver’s recent retirement rate* (‑0.5 points).  
+
+His recent record (0.528 podium rate, 7 wins, 12 podiums this season, 0.625 podium rate at Interlagos) and Red Bull’s 90 % classified rate help, while the model’s most important groups are race‑context (≈29 %), standings (≈19 %) and grid position (≈13 %). Note: the season value is outside the training range, but the effect is negligible."
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",openai/gpt-oss-120b,v2,True,True,,1.8559374001342803,2343,740,"[""drv_form_dnf"", ""drv_form_podium"", ""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""strong_cars_ahead"", ""drv_form_podium_rank"", ""con_points_share"", ""drv_points_share"", ""drv_champ_pos""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",1.0,1.0,9,9,True,[],[],[],"The model gives Max Verstappen a 32.6 % chance of finishing on the podium at the São Paulo Grand Prix. Because this is below the 33.7 % threshold, the predicted class is **no podium**.
+
+The biggest pushes are Driver’s recent podium rate (+6.7 points), Team’s points share of the leader (+3.8 points) and Driver’s championship position (+3.8 points). The strongest pulls down are Past podium rate from this grid slot (‑4.7 points), Starting grid slot (‑4.6 points) and Qualifying position (‑4.0 points). Smaller upward nudges come from Rank of the driver’s podium form (+3.3 points) and Driver’s points share (+3.1 points); smaller downward nudges are Top‑3‑rated drivers ahead (‑1.0 point) and Driver’s recent retirement rate (‑0.5 point).  
+
+Historically Max has started eight times at Interlagos, earning five podiums (average finish 3.63) and two wins; this season he’s led the standings with 330 points, seven wins and twelve podiums (average finish 3.7). Red Bull’s season record shows 16 podiums, a 90 % classified rate and only one mechanical failure. Globally, the model leans most on race‑context factors (≈29 %), then standings (≈19 %), grid position (≈13 %) and driver form (≈13 %). *Note: the season value is outside the training range, but the effect is negligible.*"
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.5495410000439733,2312,603,"[""drv_form_podium"", ""con_form_podium"", ""con_form_best"", ""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""strong_cars_ahead"", ""drv_form_podium_rank"", ""con_points_share"", ""drv_wins""]",[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",1.0,1.0,9,9,True,[],[],[],"The model gives Sergio Pérez a 26.9 % chance of reaching the podium at Monaco, which is below the 33.66 % threshold, so the prediction is **no podium**.  
+
+What pushes the estimate up are his strong recent form: Driver’s recent podium rate (+5 pts), Team’s points share of the leader (+3.5 pts), Rank of his podium form (+2.9 pts), Team’s recent podium rate (+2.6 pts) and Team’s recent best finish (+2.4 pts).  What pulls it down are the poor grid and qualifying: Starting grid slot (‑4.5 pts), Past podium rate from this grid slot (‑4.4 pts), Qualifying position (‑3.8 pts), Top‑3‑rated drivers ahead (‑1.1 pts) and Zero wins so far (‑0.4 pts).  Pérez already has 2 Monaco podiums (best finish 1, avg 11.67) and 4 podiums this season (avg 3.71); Red Bull have 10 podiums so far.  The model’s most important groups are race context (≈29 %), standings (≈19 %), grid position (≈13 %) and driver form (≈13 %).  Note: the season value is outside the training range, but this has negligible effect."
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",openai/gpt-oss-120b,v2,True,True,,2.1969227001536638,2333,707,"[""circuit_grid_prior"", ""strong_cars_ahead"", ""drv_form_podium"", ""con_form_podium"", ""con_form_best"", ""quali_pos_d"", ""grid_f"", ""drv_form_podium_rank"", ""con_points_share"", ""drv_wins""]",[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",1.0,1.0,6,6,False,[7202.0],[],[],"The model gives Sergio Pérez a 26.9 % chance of reaching the podium at Monaco, which is below the 33.66 % threshold, so the predicted class is **no podium**.
+
+The biggest pushes are **Driver’s recent podium rate** (+5.4 points), **Starting grid slot** (‑4.5 points) and **Past podium rate from this grid slot at this circuit** (‑4.4 points). Other upward nudges come from **Team’s points share** (+3.5 points), **Rank of the driver’s podium form** (+2.9 points), **Team’s recent podium rate** (+2.6 points) and **Team’s recent best finish** (+2.4 points). Downward pulls include **Qualifying position** (‑3.8 points), **Top‑3‑rated drivers starting ahead** (‑1.1 points) and **Driver’s wins so far** (‑0.4 points).  
+
+Before this race Pérez had 12 Monaco starts (2 podiums, best finish 1, avg 11.67), 7 2024 races (95 pts, 4 podiums, avg finish 3.71), and Red Bull logged 10 podiums in 7 races with a 92.9 % classified rate. Globally the model leans most on race‑context (29 %), standings (19 %) and grid position (13 %). *Note: the season value is outside the training range, but the effect is negligible.*"
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.563836800167337,2159,501,"[""circuit_grid_prior"", ""drv_circuit_podium"", ""drv_form_podium_rank"", ""drv_form_podium"", ""drv_form_dnf"", ""years_since_reg_change"", ""grid_f""]","[""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.8571428571428571,0.6666666666666666,3,3,True,[],[],[],"The model gives Fernando Alonso a **2.6 % chance** of reaching the podium at the 2023 Bahrain Grand Prix – well below the 33.7 % threshold – so the prediction is **“no podium.”**  
+
+The estimate is nudged **up** slightly by his recent retirement rate (+0.03 pts), his 20 % podium rate at Bahrain (+0.03 pts) and the fact that it’s only one year since the last big rule change (+0.01 pts). It is pulled **down** by a very low recent podium rate (‑1.64 pts), the modest past podium rate from his grid‑5 slot at this circuit (‑1.4 pts), Aston Martin’s modest points share (‑1.29 pts), the team’s tiny recent podium rate (‑0.81 pts) and his low rank in podium form (‑0.75 pts).  
+
+Alonso has already started 15 times at Bahrain, with 3 wins, 3 podiums, a best finish of 1st and an average finish of 7.73. Globally, the model leans most on race‑context (≈29 %), standings (≈19 %), grid position (≈13 %) and driver form (≈13 %). *Note: the driver’s total Grand Prix starts are outside the training range, but this has negligible effect.*"
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",openai/gpt-oss-120b,v2,True,True,,1.812324499944225,2180,530,"[""circuit_grid_prior"", ""drv_circuit_podium"", ""drv_form_podium"", ""drv_form_dnf"", ""drv_starts"", ""years_since_reg_change"", ""quali_pos_d"", ""grid_f""]","[""drv_starts"", ""quali_pos_d"", ""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.625,0.6666666666666666,2,2,True,[],[],[],"The model gives Fernando Alonso a 2.6 % chance of reaching the podium at the 2023 Bahrain Grand Prix – well below the 33.7 % threshold – so the predicted class is **no podium**.
+
+The biggest negative pushes are his recent podium rate (‑1.64 points), the past podium rate from his grid‑slot at Bahrain (‑1.40 points) and Aston Martin’s points share of the leader (‑1.29 points). Small positive nudges come from his recent retirement rate (+0.03 points), his 20 % podium rate at this circuit (+0.03 points) and the fact it’s only one year since the last rule change (+0.01 points). Alonso has already started 15 times at Bahrain, with 3 wins, 3 podiums, a best finish of 1st and an average finish of 7.73. Globally, the model leans most on race‑context (29 %), standings (19 %), grid position (13 %), driver form (13 %) and qualifying (12 %). Note: the driver’s total career starts are outside the training range, but this has negligible effect."
+E08,"Ayrton Senna, 1988 Italian Grand Prix",openai/gpt-oss-120b,v1,True,True,,1.8672524997964501,2258,643,"[""circuit_grid_prior"", ""circuit_overtaking"", ""con_points_share"", ""drv_form_podium"", ""drv_age"", ""season"", ""quali_pos_d"", ""grid_f""]",[],"[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",1.0,1.0,0,0,False,[66.0],[],[],"The model gives Ayrton Senna a **75.5 % chance of finishing on the podium** at the 1988 Italian Grand Prix, well above the 33.7 % threshold, so the predicted class is **podium**.  
+
+What pushes the estimate up are his pole‑position start (+10 pts), qualifying first (+9.5 pts), the strong historic podium rate from grid‑1 at Monza (+9 pts), his recent 80 % podium form (+6 pts) and McLaren’s points share equal to the leader (+4 pts). Small drags come from the circuit’s high overtaking churn (‑0.4 pts), his 66 % Monza podium rate (‑0.2 pts), the 1988 season factor (‑0.2 pts), his age (‑0.1 pts) and only three prior Monza starts (‑0.1 pts).  
+
+Senna’s pre‑race record at Monza shows 3 earlier starts, 2 podiums and a best finish of 2nd (avg 10.7). In 1988 he already has 75 points, 7 wins, 9 podiums and an average finish of 3.55. McLaren leads the season with 19 podiums and a 86 % classified rate. Globally, the model leans most on race‑context (29 %), standings (19 %), grid position (13 %), driver form (13 %) and qualifying (12 %)."
+E08,"Ayrton Senna, 1988 Italian Grand Prix",openai/gpt-oss-120b,v2,True,True,,2.097723900107667,2279,664,"[""drv_form_podium"", ""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""drv_circuit_podium"", ""drv_circuit_starts"", ""circuit_overtaking"", ""con_points_share"", ""drv_age"", ""season""]",[],"[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",1.0,1.0,5,5,True,[],[],[],"The model gives Ayrton Senna a **75.5 % chance of finishing on the podium** (probability 0.7554 > threshold 0.3366), so the predicted class is **podium**.
+
+The biggest pushes come from **Starting grid slot (+10.2 points)**, **Qualifying position (+9.5 points)** and **Past podium rate from this grid slot at Monza (+9.2 points)**. Additional upward nudges are **Driver’s recent podium rate (+6.2 points)** and **McLaren’s points share vs. the leader (+4.1 points)**. Small downward pulls come from **Typical places changed at Monza (‑0.4 points)**, **Senna’s podium rate at this circuit (‑0.2 points)**, the **season factor (‑0.2 points)**, his **age (‑0.1 points)** and **earlier starts at Monza (‑0.1 points)**.  
+
+Before this race Senna had already started three times at Monza, earning two podiums (best finish 2nd, avg 10.67). In 1988 he already logged nine podiums, seven wins and an average finish of 3.55. McLaren had 19 podiums so far, only one mechanical failure and an 86.4 % classified rate. Globally, the model leans most on race‑context (≈29 %), standings (≈19 %), grid position (≈13 %) and driver form (≈13 %)."
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.8374501999933273,2297,222,"[""circuit_grid_prior"", ""drv_circuit_starts"", ""con_points_share"", ""drv_form_podium"", ""drv_form_dnf"", ""team_starts"", ""quali_pos_d"", ""grid_f""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,1.0,5,5,True,[],[],[],"The model estimates a 72.7 % chance that Lando Norris will finish on the podium at the 2024 Abu Dhabi Grand Prix, so it predicts a **podium** finish (the threshold is 33.7 %).  
+
+The estimate is lifted mainly by starting on pole (+11 points), the high past podium rate from pole at Yas Marina (+10 points), qualifying in P1 (+10 points), a solid recent podium rate (+5 points) and the team’s points share (+4 points).  Small negative pulls come from the team’s long history of starts (‑0.4 points), a very low retirement rate (‑0.2 points) and a few earlier starts at this circuit (‑0.02 points).  The model’s base probability is 14 % and the overall importance shows grid and qualifying as the biggest drivers of the prediction.  (Season 2024 is outside the training range, but the effect is negligible.)"
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-20b,v2,True,True,,2.0317883999086916,2318,517,"[""circuit_grid_prior"", ""drv_circuit_starts"", ""con_points_share"", ""drv_form_podium"", ""drv_form_dnf"", ""quali_pos_d"", ""grid_f""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,1.0,5,5,True,[],[],[],"Lando Norris has a 72.7 % chance of finishing on the podium at the 2024 Abu Dhabi Grand Prix, so the model predicts a **podium**.
+
+The biggest boosts come from his pole position (+10.7 pp), the high past podium rate from P1 at Yas Marina (+10.4 pp), and his qualifying spot (+10.1 pp). Other up‑factors include his recent podium rate (+5.1 pp) and the team’s points share (+3.8 pp). Small down‑factors are the team’s long race history (‑0.35 pp), his very low retirement rate (‑0.22 pp), and the few starts he has at this circuit (‑0.02 pp).  
+Pre‑race facts: Norris has 5 starts here, best finish 5th, average 6.2; in 2024 he’s raced 23 times, scored 319 points, 3 wins, 12 podiums, avg 4.43; McLaren has 20 podiums from 46 starts.  
+Global importance shows race context (29.4 %) and standings (18.8 %) are the strongest drivers, followed by grid (13.1 %), driver form (12.9 %) and qualifying (12.4 %).  
+*Warning: the season value is outside the 1950‑2019 training range, but the effect is negligible.*"
+E02,"Max Verstappen, 2024 British Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.48756599985063076,2307,218,"[""con_form_mech"", ""con_points_share"", ""drv_champ_pos"", ""drv_form_podium"", ""drv_form_dnf"", ""drv_age"", ""years_since_reg_change"", ""grid_f""]","[""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.875,0.6666666666666666,3,3,True,[],[],[],"The model estimates a 54.4 % chance that Max Verstappen will finish on the podium at the 2024 British Grand Prix, so it predicts a podium finish.  
+
+The estimate is lifted mainly by his recent podium rate (+6.7 pp), the strong past podium rate from grid slot 4 at Silverstone (+3.6 pp), the team’s points share (+3.5 pp), his championship lead (+3.1 pp) and his top‑ranked podium form in the field (+3.1 pp).  Small negative pulls come from the team’s long race history (‑0.2 pp), his low retirement rate (‑0.2 pp), the two‑year gap since the last rule change (‑0.1 pp), his age (‑0.1 pp) and the team’s mechanical failure rate (negligible).  The model notes that the prediction is within the normal training range."
+E02,"Max Verstappen, 2024 British Grand Prix",openai/gpt-oss-20b,v2,True,True,,1.2316804002039135,2328,483,"[""team_starts"", ""drv_form_podium_rank"", ""con_form_mech"", ""con_points_share"", ""drv_champ_pos"", ""drv_form_podium"", ""drv_form_dnf"", ""drv_age"", ""years_since_reg_change"", ""quali_pos_d"", ""grid_f""]","[""quali_pos_d"", ""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.8181818181818182,0.6666666666666666,4,4,True,[],[],[],"Max Verstappen has a 54.4 % chance of finishing on the podium at the 2024 British Grand Prix, so the model predicts a **podium**.  
+
+The biggest boosts come from his recent podium rate (+6.7 pp), the past podium rate from grid slot 4 at Silverstone (+3.6 pp), and the team’s points share (+3.5 pp). Other positive pushes include his championship position (+3.1 pp) and his podium‑form rank (+3.1 pp). Small negative pulls come from the team’s earlier races (‑0.2 pp), his retirement rate (‑0.2 pp), years since the last rule change (‑0.1 pp), age (‑0.1 pp), and mechanical failure rate (negligible).  
+
+Pre‑race facts: Verstappen has 8 podiums this season, 4 at Silverstone (2 wins), and Red Bull has 12 podiums so far. The model’s most influential groups are race context (29 %), standings (19 %), grid (13 %), driver form (13 %), and qualifying (12 %). (Note: the season value lies outside the 1950‑2019 training range, but the effect is negligible.)"
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.7532226000912488,2130,269,"[""quali_pos_d"", ""con_points_share"", ""drv_form_podium"", ""drv_form_dnf"", ""drv_age"", ""grid_f""]",[],"[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",1.0,0.6666666666666666,3,3,True,[],[],[],"The model estimated Jack Doohan’s chance of finishing on the podium at the 2024 Abu Dhabi Grand Prix at about **0.66 %**. Because this is far below the 33.66 % threshold, the predicted class is **“no podium.”**
+
+The estimate was nudged up by a few tiny factors: his age (≈+0.06 pp), no recent retirements (+0.05 pp), and a small grid‑penalty gain (+0.00 pp). It was pulled down mainly by the circuit’s past podium rate from grid slot 17 (‑2.01 pp), his starting position (‑1.95 pp), and his qualifying position (‑1.90 pp). Other downward pulls came from the team’s points share (‑1.22 pp) and his lack of recent podiums (‑1.06 pp). The pre‑race graph shows Alpine had 2 podiums in 23 races this season, and the global importance highlights that grid position and circuit history are the strongest influences on podium predictions.  
+
+*Warning: the season value is outside the training range, but the model treats it as the nearest known value.*"
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",openai/gpt-oss-20b,v2,True,True,,0.9168754999991506,2151,244,"[""circuit_grid_prior"", ""quali_pos_d"", ""grid_f"", ""grid_penalty_d"", ""drv_form_dnf"", ""drv_age""]",[],"[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",1.0,1.0,3,3,False,[42.0],[],[],"Jack Doohan’s model gives a 0.66 % chance of finishing on the podium in Abu Dhabi, far below the 33.66 % threshold, so the predicted class is **no podium**.  
+
+The biggest influences are:  
+- **Past podium rate from this grid slot at this circuit** (–2.01 pp)  
+- **Starting grid slot** (–1.95 pp)  
+- **Qualifying position** (–1.90 pp).  
+
+Other factors nudged the estimate up: his age (+0.06 pp), no recent retirements (+0.05 pp), and a small grid penalty (+0.00 pp).  The same three negative features are the strongest pull‑down forces.  The pre‑race graph shows Alpine had 2 podiums in 23 races this season, and the global importance highlights that grid position and circuit history together drive about 42 % of the model’s decision power.  (Note: the season value is outside the training range, but the model treats it as the nearest known value.)"
+E04,"Lando Norris, 2024 Miami Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.83169040014036,2316,273,"[""drv_elo"", ""drv_form_podium"", ""quali_pos_d"", ""grid_f""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,0.3333333333333333,3,3,False,[1635.0],[],[],"The model estimates a 23.1 % chance that Lando Norris will finish on the podium at the 2024 Miami Grand Prix, which is below the 33.7 % threshold, so the predicted class is “no podium.”  
+
+The estimate is nudged up by strong recent form: Norris’s 42.6 % podium rate (+5.1 pp), his team’s 49.2 % points share (+2.7 pp), and his third‑place rank in recent podiums (+2.6 pp).  His championship standing (5th, +1.9 pp) and 52.7 % points share (+1.6 pp) also help.  It is pulled down by a modest grid‑slot history (17.9 % past podiums, –3.1 pp), starting from grid 5 (–1.6 pp), three top‑3 drivers ahead (–1.3 pp), a 5th‑place qualifying (–0.9 pp), and a 1,635 Elo rating (–0.4 pp).  The model notes that the season is outside the training range, but this effect is considered negligible."
+E04,"Lando Norris, 2024 Miami Grand Prix",openai/gpt-oss-20b,v2,True,True,,1.1162737000267953,2337,564,"[""drv_form_podium"", ""quali_pos_d"", ""circuit_grid_prior"", ""drv_form_podium_rank"", ""drv_elo"", ""con_points_share"", ""drv_points_share"", ""drv_champ_pos"", ""grid_f""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,1.0,8,8,True,[],[],[],"Lando Norris has a 23.1 % chance of finishing on the podium at the 2024 Miami Grand Prix – below the 33.7 % threshold, so the model predicts **no podium**.
+
+The biggest influences are: **Driver’s recent podium rate (+5.1 pp)**, **Team’s points share (+2.7 pp)**, and **Driver’s podium‑form rank (+2.6 pp)**. Other positive pushes come from **Championship position (+1.9 pp)** and **Driver’s points share (+1.6 pp)**. Negative pushes are mainly from **Past grid‑slot podium rate (‑3.1 pp)**, **Grid slot (‑1.6 pp)**, **Top‑3 drivers ahead (‑1.3 pp)**, **Qualifying position (‑0.9 pp)**, and **Driver Elo (‑0.5 pp)**.  
+
+Before this race, Norris had only 2 starts at Miami (best 17th, average 18th), 5 races this season (55 points, 2 podiums, 4.8 avg finish), and McLaren had 5 races with 2 podiums and a 100 % classified rate. The model’s most important groups are race context (29 %), standings (19 %), grid (13 %), driver form (13 %), and qualifying (12 %).  
+*Warning: the season value is outside the 1950‑2019 training range, but the effect is negligible.*"
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.8155362999532372,2322,288,"[""quali_pos_d"", ""drv_form_podium_rank"", ""con_points_share"", ""drv_points_share"", ""drv_champ_pos"", ""drv_form_podium"", ""drv_form_dnf"", ""grid_f""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",1.0,0.6666666666666666,5,5,True,[],[],[],"The model estimates Max Verstappen’s chance of finishing on the podium at the 2024 São Paulo Grand Prix at about **32.6 %**. Because this is below the 33.7 % threshold, the predicted class is **“no podium.”**
+
+The estimate is nudged up by strong recent form and team strength: the driver’s podium rate (+0.0669), the team’s points share (+0.0377), Verstappen’s championship lead (+0.0375), his podium‑form rank (+0.0333) and his points share (+0.0311). It is pulled down mainly by grid‑related factors: a low past podium rate from grid slot 17 (‑0.047), starting 17th (‑0.046), a 12th‑place qualifying (‑0.0395), two top‑3 cars ahead (‑0.0099) and a very low retirement rate (‑0.0047). The model also notes that grid and qualifying positions act like a step, with P1 adding about +11 pp, P2 +9 pp, P3 +8 pp, P4 +3.5 pp, and P5 or lower subtracting 2–5 pp. No special warnings apply."
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",openai/gpt-oss-20b,v2,True,True,,1.052852900000289,2343,575,"[""quali_pos_d"", ""drv_form_podium_rank"", ""drv_elo"", ""con_points_share"", ""drv_points_share"", ""drv_champ_pos"", ""drv_form_podium"", ""grid_f""]","[""drv_elo""]","[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",0.875,0.6666666666666666,7,7,True,[],[],[],"Max Verstappen’s chance of finishing on the podium at the 2024 São Paulo Grand Prix is **32.6 %** – below the 33.7 % threshold – so the model predicts **no podium**.  
+
+The biggest boosts come from his recent podium rate (+6.7 pp), the team’s points share (+3.8 pp) and his championship position (+3.8 pp). A fourth lift is his podium‑form rank (+3.3 pp) and a fifth his points share (+3.1 pp). The main downgrades are the low grid‑slot history (‑4.7 pp), starting 17th (‑4.6 pp) and a 12th‑place qualifying (‑3.9 pp). Other positive factors include a strong team form and high driver Elo, while the grid slot and qualifying position pull the odds down.  
+
+Before this race, Verstappen has 8 starts at Interlagos with 5 podiums (2 wins) and an average finish of 3.63. In 2024 he’s raced 20 times, scored 330 points, 7 wins and 12 podiums (avg 3.7). Red Bull has 16 podiums from 20 races this season, with only one failure. The model’s biggest weight comes from race context (29 %), followed by standings (19 %), grid (13 %), driver form (13 %) and qualifying (12 %). (Note: the season value lies outside the 1950‑2019 training range, but the effect is negligible.)"
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.7960014999844134,2312,233,"[""circuit_grid_prior"", ""con_form_podium"", ""con_form_best"", ""con_points_share"", ""drv_wins"", ""drv_form_podium"", ""quali_pos_d"", ""grid_f""]",[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",1.0,1.0,7,7,True,[],[],[],"The model estimates a 27 % chance that Sergio Pérez will finish on the podium at the 2024 Monaco Grand Prix – below the 33.7 % threshold – so it predicts “no podium.”  
+
+The estimate is nudged up by strong recent form: his own podium rate (+5 pp), the team’s points share (+3 pp), his podium‑rank in the field (+3 pp), the team’s podium rate (+3 pp) and the team’s best finish (+2 pp). It is pulled down mainly by starting position: grid slot 16 (‑4 pp), past podium rate from that slot at Monaco (‑4 pp), qualifying 18 (‑4 pp), two top‑3 cars ahead (‑1 pp) and zero wins this season (‑0 pp). The model also notes that Monaco history shows Pérez has 2 podiums in 12 starts, and that Red Bull has 10 podiums in 7 races this season. No special warnings apply."
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",openai/gpt-oss-20b,v2,True,True,,1.1427287999540567,2333,509,"[""circuit_grid_prior"", ""drv_form_podium_rank"", ""con_form_podium"", ""con_points_share"", ""drv_wins"", ""drv_form_podium"", ""quali_pos_d"", ""grid_f""]",[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",1.0,1.0,6,6,True,[],[],[],"The model estimates a 26.9 % chance that Sergio Pérez will finish on the podium at the 2024 Monaco Grand Prix, which is below the 33.7 % threshold, so the predicted class is **no podium**.
+
+The biggest pushes come from his recent podium rate (+5.4 pp), the team’s points share (+3.5 pp) and his podium‑form rank (+2.9 pp). Other positive nudges include the team’s podium rate (+2.6 pp) and best finish (+2.4 pp). The main setbacks are starting 16th (‑4.5 pp), the very low past podium rate from that grid slot (‑4.4 pp), and qualifying 18th (‑3.8 pp), with smaller drops from two top‑3 cars ahead (‑1.1 pp) and no wins this season (‑0.4 pp).  
+
+Pérez has already taken 2 podiums at Monaco (best finish 1st) and 4 podiums this season, while Red Bull has 10 podiums so far. The model’s biggest drivers are race context (29 %), standings (19 %), grid (13 %), driver form (13 %) and qualifying (12 %). (Note: the season value lies outside the 1950‑2019 training range, but the model treats it as the nearest known value.)"
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",openai/gpt-oss-20b,v1,True,True,,0.7740653001237661,2159,256,"[""drv_form_dnf"", ""con_form_podium"", ""quali_pos_d"", ""circuit_grid_prior"", ""drv_circuit_podium"", ""con_points_share"", ""drv_form_podium"", ""years_since_reg_change"", ""grid_f""]","[""quali_pos_d"", ""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.7777777777777778,1.0,4,4,True,[],[],[],"The model estimated a 2.6 % chance that Fernando Alonso would finish on the podium at the 2023 Bahrain Grand Prix, well below the 33.7 % threshold, so it predicts “no podium.”  
+
+The estimate was nudged up by a few tiny factors: the driver’s recent retirement rate (+0.03 pp), his podium rate at Bahrain (+0.03 pp), and the fact that only one year has passed since the last rule change (+0.01 pp).  It was pulled down mainly by his very low recent podium rate (‑1.64 pp), the low past podium rate from his grid slot at Bahrain (‑1.40 pp), the team’s points share (‑1.29 pp), the team’s recent podium rate (‑0.81 pp), and his rank in recent podium form (‑0.75 pp).  The model also notes that grid slot and qualifying position are key drivers of the prediction, with P5 or lower subtracting about 2–5 pp.  (Warning: the driver’s 358 starts are outside the training range.)"
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",openai/gpt-oss-20b,v2,True,True,,0.91601000004448,2180,297,"[""circuit_grid_prior"", ""drv_circuit_podium"", ""drv_form_dnf"", ""drv_form_podium"", ""quali_pos_d"", ""con_points_share"", ""grid_f""]","[""quali_pos_d"", ""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.7142857142857143,1.0,3,3,True,[],[],[],"Fernando Alonso’s predicted chance of finishing on the podium at the 2023 Bahrain Grand Prix was **2.61 %** – below the 33.66 % threshold – so the model classifies him as “no podium.”  
+
+The three biggest swings were:  
+- **Driver’s recent podium rate** (–1.64 pp)  
+- **Past podium rate from this grid slot at this circuit** (–1.40 pp)  
+- **Team’s points share of the leader** (–1.29 pp).  
+
+Other factors nudged the estimate up: a low **driver’s recent retirement rate** (+0.03 pp), a modest **driver’s podium rate at this circuit** (+0.03 pp), and the fact that he started from grid slot 5 (a small +0.02 pp). The model also notes that grid and qualifying positions act like a step: P1 adds about +0.11 pp, P2 +0.09 pp, P3 +0.08 pp, P4 +0.035 pp, while P5 or lower subtracts 0.02‑0.05 pp.  
+*Warning: the model treats Alonso’s 358 earlier starts and the 2023 season as outside the training range, but this effect is considered negligible.*"
+E08,"Ayrton Senna, 1988 Italian Grand Prix",openai/gpt-oss-20b,v1,True,True,,1.0148022000212222,2258,235,"[""drv_circuit_podium"", ""circuit_overtaking"", ""team_elo"", ""con_points_share"", ""drv_form_podium"", ""drv_age"", ""quali_pos_d"", ""grid_f""]","[""team_elo""]","[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",0.875,0.6666666666666666,4,4,True,[],[],[],"The model estimated a 75.5 % chance that Ayrton Senna would finish on the podium at the 1988 Italian Grand Prix, so it classifies the result as a podium (the threshold is 33.7 %).  
+
+The estimate was lifted mainly by Senna’s pole position (+11 pp), his qualifying spot (+9 pp), the high past podium rate from the first grid slot at Monza (+9 pp), his strong recent podium rate (+6 pp) and the team’s points share (+4 pp).  Small negative pushes came from the typical overtaking at Monza (‑0.4 pp), his podium rate at the circuit (‑0.2 pp), the 1988 season (‑0.2 pp), his age (‑0.1 pp) and his few starts at Monza (‑0.1 pp).  The global importance shows that grid, qualifying and driver form are the biggest influences, while the team’s Elo only matters for top‑rated constructors."
+E08,"Ayrton Senna, 1988 Italian Grand Prix",openai/gpt-oss-20b,v2,True,True,,1.0417773998342454,2279,554,"[""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""drv_circuit_podium"", ""circuit_overtaking"", ""con_points_share"", ""drv_form_podium"", ""drv_age""]",[],"[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",1.0,1.0,5,5,True,[],[],[],"Senna’s model gave him a 75.5 % chance of finishing on the podium at Monza, so the predicted class is **podium** (the threshold is 33.7 %).  
+
+The biggest boosts came from the starting grid slot (+10.2 pp), the qualifying position (+9.5 pp) and the past podium rate from that grid slot at Monza (+9.2 pp). Other positive pushes were his recent podium rate (+6.2 pp) and the team’s points share (+4.1 pp). Small negative pulls came from typical overtaking at the circuit (‑0.4 pp), his own podium rate at Monza (‑0.2 pp), the 1988 season (‑0.2 pp), his age (‑0.1 pp) and his few earlier starts there (‑0.1 pp).  
+
+Before this race Senna had 3 starts at Monza with 2 podiums (best 2nd) and an average finish of 10.7th. In 1988 he’d already raced 11 times, scored 75 points, won 7 races, stood on 9 podiums and averaged 3.6th. McLaren had 11 races, 19 podiums and a 86 % classified rate. The model’s most important groups are race context (29 %), standings (19 %), grid (13 %) and driver form (13 %)."
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",qwen/qwen3.8-27b,v1,True,True,,1.0785807999782264,2610,187,"[""quali_pos_d"", ""grid_f"", ""drv_form_podium"", ""drv_form_dnf""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,0.6666666666666666,2,2,True,[],[],[],"The model predicts a 72.7% chance of Lando Norris finishing on the podium, well above the 33.7% threshold. This high estimate is primarily driven by his pole position start, which the model weights heavily. Specifically, his starting grid slot, past podium rates from that grid at Yas Marina, and qualifying position each added roughly 10 percentage points to the prediction. His strong recent form and McLaren’s dominant championship standing contributed another 9 points combined.
+
+Conversely, minor factors like the team’s extensive race history and his very low retirement rate slightly lowered the estimate by less than 1 point. Notably, Norris had not previously podiumed at this circuit, yet the model’s global importance highlights that grid position and circuit-specific history are the strongest predictors. A warning notes the 2024 season is outside the model’s training data, though this effect is considered negligible."
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",qwen/qwen3.8-27b,v2,True,True,,1.9903287999331951,2631,187,"[""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""drv_form_podium"", ""drv_form_dnf""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,1.0,4,4,True,[],[],[],"The model predicts a 72.7% chance of a podium for Lando Norris, classifying him as a podium contender. The biggest drivers of this estimate are his starting grid slot (+10.7 points), the past podium rate from that slot at this circuit (+10.4 points), and his qualifying position (+10.2 points). His recent podium rate and McLaren’s dominant points share also pushed the probability up by roughly 5 and 4 points, respectively. Conversely, minor factors like the team’s total race history and his low retirement rate slightly lowered the estimate.
+
+Historically, Norris has not finished on the podium at Yas Marina, with a best finish of fifth. However, the model heavily weights race context and grid position, noting that pole position significantly boosts predictions. A warning notes the 2024 season is outside the training data range, though this effect is considered negligible."
+E02,"Max Verstappen, 2024 British Grand Prix",qwen/qwen3.8-27b,v1,True,True,,0.91109440010041,2627,241,"[""drv_champ_pos"", ""drv_form_podium"", ""drv_form_dnf"", ""grid_f""]","[""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.75,0.3333333333333333,2,2,True,[],[],[],"The model predicts a 54.4% chance of Max Verstappen finishing on the podium, classifying him as a podium contender. This estimate is significantly higher than the 14.1% baseline, driven primarily by his exceptional recent form. The model gives weight to his 72.9% recent podium rate (+6.7 points) and his status as the championship leader (+3.1 points). Additionally, his strong historical performance from this specific grid slot at Silverstone (+3.6 points) and Red Bull’s dominant points share (+3.5 points) further boosted the prediction.
+
+Conversely, minor factors like his low recent retirement rate (-0.2 points) and the team’s extensive race history (-0.2 points) slightly lowered the estimate. Contextually, Verstappen had already secured 7 wins and 8 podiums in the first 11 races of 2024, with 4 podiums in his previous 10 starts at Silverstone. Note that the 2024 season falls outside the model’s 1950–2019 training range, though this effect is considered negligible."
+E02,"Max Verstappen, 2024 British Grand Prix",qwen/qwen3.8-27b,v2,True,True,,0.8988923998549581,2648,180,"[""circuit_grid_prior"", ""con_points_share"", ""drv_champ_pos"", ""drv_form_podium"", ""drv_form_dnf"", ""drv_starts""]","[""drv_starts""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.8333333333333334,1.0,4,4,True,[],[],[],"The model predicts a 54.4% chance of Max Verstappen finishing on the podium, classifying him as a podium contender. The biggest factors pushing this estimate up are his recent podium rate (+6.7 points), the historical podium rate from his grid slot at Silverstone (+3.6 points), and Red Bull’s points share relative to the leader (+3.5 points). Other factors like his championship position and form rank added roughly 3 points each. Conversely, minor factors like his low retirement rate and team experience slightly lowered the probability by less than 0.2 points.
+
+Verstappen enters the race as the championship leader with seven wins, having previously secured four podiums at Silverstone. The model generally relies most on race context and standings. Note that the 2024 season is outside the training data range, though this effect is considered negligible."
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",qwen/qwen3.8-27b,v1,True,True,,0.9652239999268204,2418,184,"[""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""con_points_share"", ""drv_age""]",[],"[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",1.0,1.0,4,4,True,[],[],[],"The model predicts a 0.66% chance of a podium for Jack Doohan, classifying the outcome as ""no podium."" This is far below the 33.66% threshold. The estimate was pushed down significantly by the starting grid slot (17th) and qualifying position (20th), each subtracting roughly 2 points. The past podium rate from this grid slot at Yas Marina also lowered the prediction by about 2 points. Additionally, Alpine’s lower points share relative to the leading team and the driver’s lack of recent podium history contributed to the drop.
+
+Minor factors like the driver’s young age slightly increased the estimate, but not enough to offset the negatives. Alpine had secured two podiums in their previous 23 races this season. Note that the 2024 season is outside the model’s training range, though this effect is considered negligible."
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",qwen/qwen3.8-27b,v2,True,True,,1.0561942998319864,2439,206,"[""circuit_grid_prior"", ""quali_pos_d"", ""grid_f"", ""con_points_share"", ""drv_age""]",[],"[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",1.0,1.0,4,4,True,[],[],[],"The model predicts a 0.66% chance of a podium for Jack Doohan, classifying the outcome as ""no podium."" The biggest factors pushing the estimate down are the past podium rate from this grid slot at this circuit (-2.01 points), the starting grid slot (-1.95 points), and the qualifying position (-1.9 points). Other factors like the team's points share and the driver's lack of recent podium history also lowered the probability by roughly 1–1.2 points each. Conversely, the driver's young age and lack of retirement history slightly pushed the estimate up by less than 0.1 point.
+
+Alpine’s strong reliability, with 40 of 46 cars classified, provides a stable foundation, though the team’s overall points share remains low. The model notes that race context and standings are the most important global factors. A warning indicates the 2024 season is outside the training data range, though this effect is considered negligible."
+E04,"Lando Norris, 2024 Miami Grand Prix",qwen/qwen3.8-27b,v1,True,True,,0.8291765998583287,2638,194,"[""circuit_grid_prior"", ""drv_form_podium"", ""grid_f""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,0.6666666666666666,3,3,False,[4.7],[],[],"The model predicted a 23.1% chance of a podium for Lando Norris, classifying the outcome as ""no podium"" since this falls below the 33.7% threshold. His strong recent form, with a 42.6% podium rate, pushed the estimate up by 5.1 points, while his team’s competitive points share added another 2.7 points. Conversely, starting from grid slot 5 and the low historical podium rate from that position at Miami (17.9%) dragged the prediction down by roughly 4.7 points combined.
+
+Norris had not finished on the podium in his two previous Miami starts, with an average finish of 18th. The model heavily weights race context, such as grid slot history, which is the most influential factor overall. Note that the 2024 season is outside the model’s training data range, though this effect is considered negligible."
+E04,"Lando Norris, 2024 Miami Grand Prix",qwen/qwen3.8-27b,v2,True,True,,0.8727019000798464,2659,202,"[""circuit_grid_prior"", ""drv_form_podium"", ""grid_f"", ""strong_cars_ahead"", ""drv_elo"", ""con_points_share"", ""drv_champ_pos""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,1.0,3,3,True,[],[],[],"The model predicted a 23.1% chance of a podium for Lando Norris, classifying the outcome as ""no podium."" The biggest factors were the driver's recent podium rate (+5.1 points), the past podium rate from this grid slot at this circuit (-3.1 points), and the starting grid slot (-1.6 points). Other factors pushing the estimate up included the team's points share and the driver's championship position, adding roughly 2.7 and 1.9 points respectively. Conversely, having three top-rated drivers starting ahead and the driver's Elo rating pushed the probability down by about 1.3 and 0.5 points.
+
+Historically, Norris had not finished on the podium in his two previous Miami starts, with an average finish of 18th. Globally, race context is the most influential factor group. Note that the 2024 season is outside the model's training range, though this effect is considered negligible."
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",qwen/qwen3.8-27b,v1,True,True,,1.0134705000091344,2651,204,"[""quali_pos_d"", ""drv_circuit_podium"", ""drv_champ_pos"", ""drv_form_podium"", ""grid_f""]","[""drv_circuit_podium""]","[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",0.8,0.6666666666666666,4,4,True,[],[],[],"The model predicted a 32.6% chance of a podium, classifying Max Verstappen as ""no podium"" since this fell just below the 33.7% threshold. His strong recent form (52.8% podium rate) and championship lead pushed the estimate up by roughly 14 points, aided by Red Bull’s competitive points share. However, starting from grid slot 17 after qualifying 12th significantly dragged the prediction down by about 13 points, as the model heavily weights grid position and past performance from that specific slot.
+
+Historically, Verstappen has a 62.5% podium rate at Interlagos, but the model prioritized the immediate race context over long-term circuit history. Grid slot and qualifying position were the most influential factors globally, acting as a step-function that heavily penalizes back-of-grid starts. Note that the 2024 season is outside the model’s training range, though this effect is considered negligible."
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",qwen/qwen3.8-27b,v2,True,True,,0.9336353000253439,2672,175,"[""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""con_points_share"", ""drv_champ_pos"", ""drv_form_podium""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",1.0,1.0,3,3,True,[],[],[],"The model predicted a 32.6% chance of a podium, classifying Max Verstappen as ""no podium"" since this fell just below the 33.7% threshold. The biggest factors were the past podium rate from his grid slot at this circuit (-4.7 points), his starting grid slot (-4.6 points), and his recent podium rate (+6.7 points). Other factors pushing the estimate up included his team’s points share and championship position, while his qualifying position and the number of top-rated drivers ahead pushed it down.
+
+Verstappen had a strong history at Interlagos, with 5 podiums in 8 starts. Globally, race context and standings were the most important feature groups. Note that the 2024 season is outside the model’s training range, though this effect is considered negligible."
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",qwen/qwen3.8-27b,v1,True,True,,0.8353535998612642,2645,167,"[""drv_form_podium"", ""quali_pos_d"", ""grid_f""]",[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",1.0,0.6666666666666666,3,3,True,[],[],[],"The model predicts a 26.9% chance of a podium for Sergio Pérez, classifying the outcome as ""no podium"" since this falls below the 33.7% threshold. His strong recent form, with a 41.8% podium rate, and Red Bull’s dominant team performance pushed the estimate up by roughly 11 percentage points. However, starting from grid slot 16 and qualifying 18th significantly lowered the prediction by about 12 points, as historical data shows very few podiums from that position at Monaco. Pérez had previously won here once in 12 starts, but the model heavily weights the specific grid slot context over general driver form. Note that the 2024 season is outside the model’s training range, though this effect is considered negligible."
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",qwen/qwen3.8-27b,v2,True,True,,1.0149922000709921,2666,183,"[""quali_pos_d"", ""grid_f"", ""circuit_grid_prior"", ""drv_form_podium""]",[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",1.0,1.0,3,3,True,[],[],[],"The model predicts a 26.9% chance of a podium for Sergio Pérez, classifying him as ""no podium"" since this is below the 33.7% threshold. The biggest factors were his starting grid slot (16th), which lowered the estimate by 4.5 points, and the historically low podium rate from that slot at Monaco (1.5%), which cut it by 4.4 points. His recent podium rate (41.8%) pushed the odds up by 5.4 points. Other factors included Red Bull’s strong team form (+3.5 points) and his qualifying position (18th, -3.8 points). Pérez had 4 podiums in 7 races this season, while Red Bull had 10 team podiums. Note that the 2024 season is outside the model’s training data range."
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",qwen/qwen3.8-27b,v1,True,True,,1.0161898999940604,2459,189,"[""drv_form_podium"", ""drv_form_dnf"", ""grid_f""]","[""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.6666666666666666,0.3333333333333333,1,1,True,[],[],[],"The model predicts a 2.6% chance of a podium for Fernando Alonso, classifying the outcome as ""no podium."" This is well below the 33.7% threshold. The estimate was primarily pushed down by his very low recent podium rate (-1.6 points) and the team’s weak recent form (-0.8 points). Additionally, the low historical podium rate from his specific grid slot at this circuit (-1.4 points) and the team’s small share of championship points (-1.3 points) significantly reduced the probability.
+
+On the positive side, his strong historical record at Bahrain (3 wins in 15 starts) and his recent retirement rate slightly pushed the estimate up, though these gains were minimal. The model places the most weight on race context and standings overall. Note that the model treats some 2023 data points as out-of-range, though this effect is considered negligible."
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",qwen/qwen3.8-27b,v2,True,True,,3.1627984000369906,2480,237,"[""circuit_grid_prior"", ""drv_form_dnf"", ""drv_form_podium"", ""con_form_podium"", ""quali_pos_d"", ""drv_circuit_podium"", ""con_points_share"", ""grid_f""]","[""quali_pos_d"", ""grid_f""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.75,1.0,4,4,True,[],[],[],"The model predicts a 2.6% chance of a podium for Fernando Alonso, classifying the outcome as ""no podium."" The largest factors pushing the estimate down were the driver's recent podium rate (-1.6 points), the past podium rate from this grid slot at this circuit (-1.4 points), and the team's points share relative to the leader (-1.3 points). Other factors, such as the team's recent podium rate and the driver's form rank, also pushed the probability down by roughly 0.8 to 0.75 points. Conversely, the driver's recent retirement rate and his historical podium rate at this circuit slightly pushed the estimate up by 0.03 points each.
+
+Alonso has started 15 times at Bahrain, achieving 3 wins and 3 podiums. The model notes that grid slot and qualifying position are significant, with P5 or lower typically subtracting 0.02–0.05 from the probability. Please note that the model treats values outside its 1950–2019 training range, such as the current season, as the nearest training value."
+E08,"Ayrton Senna, 1988 Italian Grand Prix",qwen/qwen3.8-27b,v1,True,True,,1.0475956001318991,2572,216,"[""circuit_grid_prior"", ""circuit_overtaking"", ""con_champ_pos"", ""drv_form_podium"", ""quali_pos_d"", ""grid_f""]","[""con_champ_pos""]","[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",0.8333333333333334,1.0,4,4,True,[],[],[],"The model predicts a 75.5% chance of a podium finish for Ayrton Senna at the 1988 Italian Grand Prix, classifying him as a podium contender. This high estimate is primarily driven by his pole position start and qualifying performance, which added roughly 10 and 9.5 percentage points, respectively. The model also heavily weights the historical success rate from this grid slot at Monza (+9.2 points) and Senna’s exceptional recent form, having secured 9 podiums in 11 races this season (+6.2 points).
+
+Conversely, the prediction was slightly dampened by the circuit’s high overtaking potential (-0.4 points) and Senna’s specific historical record at Monza, where he had only two podiums in three previous starts. Globally, race context and standings are the most influential factors in the model. With McLaren leading the constructors’ championship and Senna holding a 75-point lead, the data strongly supports his status as the favorite to finish on the podium."
+E08,"Ayrton Senna, 1988 Italian Grand Prix",qwen/qwen3.8-27b,v2,True,True,,1.1625244000460953,2593,229,"[""circuit_grid_prior"", ""circuit_overtaking"", ""quali_pos_d"", ""grid_f"", ""drv_circuit_podium"", ""drv_circuit_starts"", ""con_points_share"", ""drv_form_podium""]",[],"[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",1.0,1.0,4,4,True,[],[],[],"The model predicts a 75.5% chance of a podium finish for Ayrton Senna at the 1988 Italian Grand Prix, classifying him as a podium contender. The estimate is heavily driven by his pole position, with the starting grid slot (+10.2 points), qualifying position (+9.5 points), and past podium rate from this grid slot at this circuit (+9.2 points) being the largest contributors. Other factors pushing the probability up include his recent podium rate (+6.2 points) and the team’s points share (+4.1 points). Conversely, minor factors like typical places changed at this circuit (-0.4 points) and his specific podium rate at this circuit (-0.2 points) slightly lowered the estimate.
+
+Senna entered the race in dominant form, having secured 7 wins and 9 podiums in the previous 11 races. Historically, he had achieved 2 podiums in his 3 previous starts at Monza. The model places significant weight on race context and standings, noting that grid position acts as a major step-function for predictions."
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",allam-2-7b,v1,True,True,,0.661213899962604,3022,500,[],[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",,0.0,0,0,False,"[70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0]",[],[],"Based on the statistical podium model, Lando Norris has a 70% chance of finishing on the podium in the 2024 Abu Dhabi Grand Prix. The model predicts a podium for Lando Norris with a 70% probability.
+
+
+
+
+Before the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance of finishing on the podium. The model predicts a podium for Lando Norris with a 70% probability.""
+
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model suggests Lando Norris has a 70% chance"
+E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",allam-2-7b,v2,True,True,,1.4941639001481235,3044,188,"[""drv_form_podium"", ""quali_pos_d"", ""grid_f""]",[],"[""grid_f"", ""circuit_grid_prior"", ""quali_pos_d""]",1.0,0.6666666666666666,0,0,False,"[68.3, 68.3, 68.3, 68.3]",[],[],"Based on the statistical podium model, Lando Norris has a 68.3% chance of finishing on the podium in the 2024 Abu Dhabi Grand Prix. The model predicts a podium finish for Lando Norris with a 68.3% probability.
+
+
+
+The three features with the largest contributions are Starting grid slot, Qualifying position, and Driver's recent podium rate.
+
+The model predicts that Lando Norris will start from the pole position, finish 4th place, and have a 68.3% chance of finishing on the podium.
+
+
+There are no warnings in this context. 
+
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model gives a 68.3% chance of finishing on the podium for Lando Norris."""
+E02,"Max Verstappen, 2024 British Grand Prix",allam-2-7b,v1,True,True,,0.8545333000365645,3045,500,"[""team_starts""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,0.0,0,0,False,"[0.45, 0.45, 0.45]",[],[],"Based on the statistical model, the podium probability for Max Verstappen in the 2024 British Grand Prix is 0.45, which is roughly 0.45. The model predicts a podium finish with a probability of 0.45, or a similar value. The model gives weight to the team's earlier races, and the driver's earlier starts, and the team's earlier podiums, and the driver's earlier wins, and the team's earlier classifieds, and the driver's earlier classifieds, and the team's earlier podiums, and the driver's earlier retirements, and the team's earlier retirements, and the driver's earlier finishes, and the team's earlier finishes, and the driver's earlier points, and the team's earlier points, and the driver's earlier points, and the team's earlier points, and the driver's earlier wins, and the team's earlier wins, and the driver's earlier retirements, and the team's earlier retirements, and the driver's earlier finishes, and the team's earlier finishes, and the driver's earlier points, and the team's earlier points, and the driver's earlier wins, and the team's earlier wins, and the driver's earlier retirements, and the team's earlier retirements, and the driver's earlier finishes, and the team's earlier finishes, and the driver's earlier points, and the team's earlier points, and the driver's earlier wins, and the team's earlier wins, and the driver's earlier retirements, and the team's earlier retirements, and the driver's earlier finishes, and the team's earlier finishes, and the driver's earlier points, and the team's earlier points, and the driver's earlier wins, and the team's earlier wins, and the driver's earlier retirements, and the team's earlier retirements, and the driver's earlier finishes, and the team's earlier finishes, and the driver's earlier points, and the team's earlier points, and the driver's earlier wins, and the team's earlier wins, and the driver's earlier retirements, and the team's"
+E02,"Max Verstappen, 2024 British Grand Prix",allam-2-7b,v2,True,True,,0.8636510998476297,3067,500,[],[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",,0.0,0,0,True,[],[],[],"Based on the data, the model predicts a 54% chance of Max Verstappen finishing on the podium in the 2024 British Grand Prix"", which is the 2024 British Grand Prix"", and the team's 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+  2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British"
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",allam-2-7b,v1,True,True,,0.8741083999630064,2741,500,"[""drv_form_dnf"", ""grid_f"", ""grid_penalty_d"", ""con_form_podium"", ""drv_age""]","[""con_form_podium""]","[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",0.8,0.3333333333333333,1,1,False,"[0.6, 93.4, -0.0002, -0.0001, -0.0001, 0.0001, 10.0001, 0.6]",[],[],"1. Based on the statistical podium model, Jack Doohan has a predicted podium probability of 0.0066 or 0.6% (converted from probability). The model predicts that Jack will not achieve a podium finish in the 2024 Abu Dhabi Grand Prix. The model suggests Jack has a 93.4% chance of finishing in the top 3.
+
+
+2. The model considers the following features to influence the prediction:
+
+  - Starting grid slot (grid_penalty_d): -0.0006 (down)
+  - Driver's age (drv_age): -0.0002 (down)
+  - Team's podium rate (team_podium_rate): -0.0001 (down)
+  - Driver's recent retirement rate (drv_form_dnf): -0.0001 (down)
+
+3. The model highlights the following facts before the race:
+  - Jack's performance at the circuit (circuit_grid_prior): 0.002 (up)
+  - Alpine F1 Team's podium rate (team_podium_rate): 0.0001 (up)
+  - Alpine F1 Team's average finish position (team_avg_finish_pos): 10.0001 (up)
+
+
+
+In this race, Jack Doohan's age (drv_age): 21.884 (down)
+
+
+
+Note: The model considers the team's podium rate and Jack's age as the main factors affecting the prediction negatively, while the starting grid penalty, driver's recent retirement rate, and the team's average finish position positively impact the prediction. The model suggests that Jack's performance at the circuit and the team's podium rate positively impact the prediction.""
+
+
+
+In summary, the model predicts that Jack Doohan has a 0.6% chance of finishing in the top 3 before considering the team's podium rate and Jack's age, starting grid penalty, and the team's average finish position positively impact the prediction. 
+
+
+Based on the model'"
+E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",allam-2-7b,v2,True,True,,0.807057699887082,2763,500,"[""quali_pos_d"", ""con_form_podium"", ""drv_age"", ""grid_f""]","[""con_form_podium""]","[""circuit_grid_prior"", ""grid_f"", ""quali_pos_d""]",0.75,0.6666666666666666,0,0,False,[0.336],[],[],"In the 2024 Abu Dhabi Grand Prix, the statistical podium model suggests a 0.0066 podium probability for Jack Doohan, which is below the threshold of 0.336. Therefore, Jack is predicted to achieve a ""no podium"" in this race.
+
+
+The model gives weight to the starting grid position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate) for predicting Jack's podium chances.
+
+
+
+Before the race, Jack's age (21.884) and his team's podium rate (0.09) are not significant factors in this model.
+
+
+
+The model suggests that Jack's podium probability is influenced by his starting position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate).""
+
+
+
+The model considers Jack's age (21.884), starting grid position (grid_penalty_d), and the team's podium rate (team_podium_rate) as insignificant factors in this model.
+
+
+
+The model gives weight to Jack's starting grid position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate) for predicting Jack's podium chances.""
+
+
+
+Jack's age (21.884), starting grid position (grid_penalty_d), and the team's podium rate (team_podium_rate) are not considered in this model.""
+
+
+
+The model suggests that Jack's podium probability is influenced by his starting position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate) for predicting Jack's podium chances.""
+
+
+Based on the statistical podium model, Jack Doohan's podium probability is influenced by his starting position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team'"
+E04,"Lando Norris, 2024 Miami Grand Prix",allam-2-7b,v1,True,True,,0.8581115999259055,3052,500,[],[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",,0.0,0,0,True,[],[],[],"Based on the statistical podium model, Lando Norris has a 23% chance of finishing on the podium in the 2024 Miami Grand Prix. The model predicts a podium for Lando Norris with a 23% chance. The model predicts a podium for Lando Norris with a 23% chance.""
+
+
+
+In the Miami Grand Prix, the model predicts a podium for Lando Norris with a 23% chance. The model predicts a podium for Lando Norris with a 23% chance.""
+
+
+
+
+
+
+In the Miami Grand Prix, the model predicts a podium for Lando Norris with a 23% chance."""
+E04,"Lando Norris, 2024 Miami Grand Prix",allam-2-7b,v2,True,True,,0.8012102001812309,3074,500,[],[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",,0.0,0,0,False,"[23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3, 23.3]",[],[],"Based on the data provided, the model predicts a 23.3% chance of a podium for Lando Norris in the 2024 Miami Grand Prix. The model thinks Lando Norris has a 23.3% chance of finishing on the podium.
+
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris"
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",allam-2-7b,v1,True,True,,0.8821262000128627,3075,500,[],[],"[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",,0.0,0,0,True,[],[],[],"- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions are based on the context, not the features.
+- The model's predictions"
+E05,"Max Verstappen, 2024 São Paulo Grand Prix",allam-2-7b,v2,True,True,,0.8089238998945802,3097,500,[],[],"[""drv_form_podium"", ""circuit_grid_prior"", ""grid_f""]",,0.0,0,0,True,[],[],[],"- The model's predictions are based on the features, not the historical data.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance.
+- The model's predictions are based on the team's performance, not the driver's performance"
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",allam-2-7b,v1,True,True,,0.9384165999945253,3059,500,[],[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",,0.0,0,0,False,"[23.8, 33.8]",[],[],"Based on the statistical podium model, the probability of Sergio Pérez finishing on the podium in the 2024 Monaco Grand Prix is 23.8%"", which is below the threshold of 33.8%. The model predicts a podium for Sergio Pérez in the 2024 Monaco Grand Prix"", ""with a contribution of 0.01 points""."
+E06,"Sergio Pérez, 2024 Monaco Grand Prix",allam-2-7b,v2,True,True,,0.8410090000834316,3081,500,[],[],"[""drv_form_podium"", ""grid_f"", ""circuit_grid_prior""]",,0.0,0,0,False,"[26.0, 26.0, 26.0, 26.0, 26.0, 26.0, 26.0, 26.0]",[],[],"Based on the statistical podium model, Sergio Pérez has a 26% chance of finishing on the podium in the 2024 Monaco Grand Prix. The model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that the team has a 0.66% chance of finishing on the podium in the 2024 Monaco Grand Prix. The model predicts a podium finish for Red Bull with a 0.66% probability.""
+
+
+Before the 2024 Monaco Grand Prix, the model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+
+
+
+In the 2024 Monaco Grand Prix, the model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+
+
+Before the 2024 Monaco Grand Prix, the model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+
+
+Before the 2024 Monaco Grand Prix, the model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+
+Before the 2024 Monaco Grand Prix, the model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+
+Before the 2024 Monaco Grand Prix, the model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+
+Before the 2024 Monaco Grand Prix, the model predicts a podium finish for Sergio Perez with a 26% probability. The model suggests that Red Bull has a 0.66% chance of finishing on the podium.""
+
+Before the 2024 Monaco Grand Prix"
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",allam-2-7b,v1,True,True,,0.6464410999324173,2789,220,"[""drv_circuit_podium"", ""drv_form_dnf"", ""con_points_share""]",[],"[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",1.0,0.3333333333333333,0,0,False,"[2.8, 97.2]",[],[],"In the 2023 Bahrain Grand Prix, the statistical podium model suggests a 2.8% chance of Fernando Alonso achieving a podium finish.
+
+
+
+The model predicts that Fernando Alonso has a 97.2% chance of not finishing on the podium.
+
+
+The features that pushed the probability up are:
+1. Driver's recent retirement rate (0.372)
+2. Driver's podium rate at this circuit (0.2)
+
+
+
+The features that pushed the probability down are:
+1. Team's points share of the leading team's (0.072)
+2. Driver's podium rate at this circuit (0.2)
+
+
+
+
+The model gives weight to these features:
+1. Driver's recent retirement rate (0.372)
+2. Driver's podium rate at this circuit (0.2)
+
+
+
+There are no warnings in this analysis."
+E07,"Fernando Alonso, 2023 Bahrain Grand Prix",allam-2-7b,v2,True,True,,0.9329782999120653,2811,500,"[""team_starts"", ""drv_circuit_podium"", ""con_form_podium"", ""drv_starts""]","[""team_starts"", ""drv_starts""]","[""drv_form_podium"", ""circuit_grid_prior"", ""con_points_share""]",0.5,0.0,0,0,False,"[2.9, 2.9, 2.9, 2.9, 2.9]",[],[],"In the 2023 Bahrain Grand Prix, the statistical podium model suggests a 2.9% chance of Fernando Alonso achieving a podium finish.
+
+
+Based on the data, Fernando Alonso has a 2.9% chance of finishing on the podium in the 2023 Bahrain Grand Prix.
+
+
+
+
+The model considers the following features:
+
+
+1. Fernando Alonso's podium rate at the circuit (0.2)
+2. Fernando Alonso's podium rate in the current season (0.005)
+3. Aston Martin's podium rate in the current season (0.001)
+
+
+
+The model gives more weight to Fernando Alonso's podium rate at the circuit (0.2) and Aston Martin's podium rate in the current season (0.001)
+
+
+
+
+The model considers the following warnings:
+
+
+1. The model considers Fernando Alonso's earlier Grand Prix starts (15)
+2. The model considers Aston Martin's earlier races (5)
+3. The model considers the team's earlier races (5)
+
+
+
+
+In summary, the model suggests Fernando Alonso has a 2.9% chance of finishing on the podium in the 2023 Bahrain Grand Prix. 0.005% chance of finishing on the podium in the 2023 Bahrain Grand Prix. 0.001% chance of finishing on the podium in the 2023 Bahrain Grand Prix. 0.001% chance of finishing on the podium in the 2023 Bahrain Grand Prix.""
+
+
+
+In summary, the model suggests Fernando Alonso has a 2.9% chance of finishing on the podium in the 2023 Bahrain Grand Prix."" 0.005% chance of finishing on the podium in the 2023 Bahrain Grand Prix."" 0.001% chance of finishing on the podium in the 2023 Bahrain Grand Prix."" 
+
+
+In summary, the model suggests Fernando Alonso has a 2.9% chance of finishing on the podium in the 2"
+E08,"Ayrton Senna, 1988 Italian Grand Prix",allam-2-7b,v1,True,True,,0.890679799951613,2980,500,"[""quali_pos_d"", ""grid_f"", ""drv_circuit_podium""]",[],"[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",1.0,0.6666666666666666,0,0,True,[],[],[],"In the 1988 Italian Grand Prix, the model predicted a 73% chance of a podium for Ayrton Senna in the 1988 Italian Grand Prix.
+
+
+
+
+Based on the data from the 1988 Italian Grand Prix, the model estimates that Ayrton Senna has a 73% chance of finishing on the podium in the 1988 Italian Grand Prix.
+
+
+
+
+
+
+
+
+In the 1988 Italian Grand Prix, the model gives weight to the starting grid slot, qualifying position, and past podium rate at this circuit."
+E08,"Ayrton Senna, 1988 Italian Grand Prix",allam-2-7b,v2,True,True,,0.7895539000164717,3002,500,"[""team_circuit_podium"", ""quali_pos_d"", ""con_form_podium"", ""grid_f""]","[""team_circuit_podium"", ""con_form_podium""]","[""grid_f"", ""quali_pos_d"", ""circuit_grid_prior""]",0.5,0.6666666666666666,0,0,False,"[70.0, 33.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0]",[],[],"In this Formula 1 race, the model predicts a 70% chance of Ayrton Senna finishing on the podium, which is higher than the threshold of 33%. This means that the model thinks Ayrton Senna has a 70% chance of finishing on the podium at the Italian Grand Prix, considering the starting position, qualifying position, and the team's podium rate at this circuit.""
+
+
+
+
+Based on the data, the model suggests that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+The model predicts that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+
+The model suggests that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+
+The model predicts that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+The model suggests that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+The model predicts that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+The model suggests that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+The model predicts that Ayrton Senna has a 70% chance of finishing on the podium in the 1988 season, considering the team's podium rate in this season.""
+
+
+The model suggests that Ayrton Senna has a 70% chance of finishing on"

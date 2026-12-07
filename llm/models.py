@@ -34,10 +34,14 @@ MODELS = {
 
 MODEL_IDS = list(MODELS)
 
-# The pair shown side by side when the chat opens, and the model that writes the podium explanation.
-# Chosen from the first evaluation run (docs/part_c_llm_layer.md); the user can change the pair in the app.
+# Chosen from the evaluation (docs/part_c_llm_layer.md, section 9):
+# * the pair shown side by side when the chat opens: the best model overall (gpt-oss-120b: every zero-shot
+#   answer correct and faithful) and the best model of another family (qwen3.8-27b); the user can change both;
+# * the explanation model: the best on explanation fidelity with no added facts and no causal wording
+#   (qwen3.8-27b with explanation prompt v2: all top-3 contributions named in 8 of 8 cases, nothing added).
+#   Groq lists it as a preview model; if it is withdrawn, the explanation falls back to Part B's text.
 DEFAULT_PAIR = ("openai/gpt-oss-120b", "qwen/qwen3.8-27b")
-EXPLANATION_MODEL = "openai/gpt-oss-120b"
+EXPLANATION_MODEL = "qwen/qwen3.8-27b"
 
 TEMPERATURE = 0.0     # the same prompt should give the same answer as far as the service allows
 SEED = 42

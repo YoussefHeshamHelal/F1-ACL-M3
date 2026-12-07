@@ -140,9 +140,9 @@ def pipeline_refusals():
 
 # =============================================================================================== calls
 def task_messages(item, style, version):
-    """For an explanation item `style` is the explanation prompt version (v1 = the saved Part B prompt)."""
+    """For an explanation item `style` is the explanation prompt version (v1, the first run's, or v2)."""
     if item["part"] == "explain":
-        prompt = item["prompt"] if style == "v1" else build_explanation_prompt(item["context"], style)
+        prompt = build_explanation_prompt(item["context"], style)     # v1 is exactly the saved Part B prompt
         return to_messages(prompt), explanation_max_tokens
     return to_messages(build_prompt(item["context"], style, version)), None
 

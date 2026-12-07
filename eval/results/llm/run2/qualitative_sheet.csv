@@ -1,0 +1,388 @@
+sheet_item,intent,item,question,answer_code,answer,fluency_rater1,fluency_rater2,causal_rater1,causal_rater2
+1,driver_performance,QA02,How many wins did Hamilton have at Silverstone before 2020?,A,Lewis Hamilton recorded 6 wins at Silverstone Circuit before 2020. These figures are based on Grand Prix results from 1950 to 2024 and exclude sprint races.,,,,
+1,driver_performance,QA02,How many wins did Hamilton have at Silverstone before 2020?,B,"Lewis Hamilton had 6 wins at Silverstone before 2020.  
+These figures cover Grand Prix results from 1950‑2024, excluding sprint races and any entries that did not qualify or withdrew before the start.",,,,
+1,driver_performance,QA02,How many wins did Hamilton have at Silverstone before 2020?,C,"Before 2020, Lewis Hamilton had 6 wins at Silverstone in the Formula 1 knowledge graph results. These figures cover Grand Prix races from 1950 to 2024, excluding sprint races, and consider starts that resulted in qualifying or not withdrawing before the start.",,,,
+1,driver_performance,QA02,How many wins did Hamilton have at Silverstone before 2020?,D,Lewis Hamilton recorded 6 wins at Silverstone before 2020. These figures cover Grand Prix results (excluding sprint races) from the knowledge graph.,,,,
+2,driver_performance,QA03,How many podiums did Leclerc get in 2022?,A,"In 2022, Charles Leclerc achieved 1 podium in the knowledge graph results. These results only cover Formula 1 races from 1950 to the present, excluding sprint races and entries that did not qualify, did not pre-qualify, or withdrew before the start.",,,,
+2,driver_performance,QA03,How many podiums did Leclerc get in 2022?,B,Charles Leclerc secured 11 podiums during the 2022 season. These figures cover Grand Prix results only and do not include sprint races.,,,,
+2,driver_performance,QA03,How many podiums did Leclerc get in 2022?,C,Charles Leclerc recorded **11 podiums** in the 2022 season. These figures cover Grand Prix results only (sprint races are not included).,,,,
+2,driver_performance,QA03,How many podiums did Leclerc get in 2022?,D,"Charles Leclerc finished on the podium 11 times in 2022.  
+The figures cover Grand Prix results only, excluding sprint races and any entries that did not start.",,,,
+3,driver_performance,QA04,Points scored by Max Verstappen in 2021,A,"Max Verstappen scored 388.5 points in the 2021 season.  
+The figures are based on Grand Prix points only, excluding sprint race points and any results that did not count toward the championship.",,,,
+3,driver_performance,QA04,Points scored by Max Verstappen in 2021,B,"In 2021, Max Verstappen started 22 races, scored 388.5 points, achieved 10 wins, 18 podiums, and 10 pole positions. His average finish was 4.14, and his best finish was 1st. The knowledge graph results do not provide information on sprint races or the total number of races he participated in. The data covers Formula 1 races from 1950 to 2024, excluding Indianapolis 500 from 1950-1960, and only includes Grand Prix points.",,,,
+3,driver_performance,QA04,Points scored by Max Verstappen in 2021,C,Max Verstappen scored 388.5 points in the 2021 season. These figures cover Grand Prix results only and do not include sprint race points.,,,,
+3,driver_performance,QA04,Points scored by Max Verstappen in 2021,D,Max Verstappen scored 388.5 points in the 2021 season. These figures cover only Grand Prix points and do not include sprint race points.,,,,
+4,driver_performance,QA05,And in 2020?,A,"Max Verstappen scored **214.0** points in 2020, with **2** wins, **11** podiums, **1** pole, **5** not‑classified results, an average finish of **7.12** and a best finish of **1** out of **17** races started.  
+These figures cover Grand Prix results from 1950‑2024 (sprint races are not included).",,,,
+4,driver_performance,QA05,And in 2020?,B,"In 2020, Max Verstappen started 17 races and scored 214.0 points, securing 2 wins and 11 podiums. He also achieved 1 pole position and had 5 not classified results, with an average finish of 7.12 and a best finish of 1. These figures cover Grand Prix points only and exclude sprint races.",,,,
+4,driver_performance,QA05,And in 2020?,C,Max Verstappen scored 214.0 points in the 2020 season. These figures cover only Grand Prix points and do not include any sprint race points.,,,,
+4,driver_performance,QA05,And in 2020?,D,"In 2020, Max Verstappen started 17 races, scored 214 points, won 2 races, and had 11 podium finishes. The knowledge graph results do not provide information on sprint races or the exact number of starts, points, wins, and podiums before 1991. The data covers Formula 1 races from 1950 to 2024, excluding Indianapolis 500 from 1950 to 1960, and only includes Grand Prix points.",,,,
+5,constructor_season_stats,QA12,Ferrari points in 2022,A,"Ferrari scored 519.0 points in the 2022 season, achieving 4 wins, 20 podiums, and 1 one‑two finish, with a best finish of 1st place. They entered 22 races that year. These figures cover Grand Prix results from 1950‑2024, excluding sprint races and any entries that did not qualify or withdrew before the start.",,,,
+5,constructor_season_stats,QA12,Ferrari points in 2022,B,Ferrari scored 519.0 points across 22 races in the 2022 season. These figures cover Grand Prix results only and do not include sprint races.,,,,
+5,constructor_season_stats,QA12,Ferrari points in 2022,C,"Ferrari scored 519 points in the 2022 Formula 1 season, with 4 wins, 20 podiums, and 1 one-two finish. Their best finish was 1st place. The knowledge graph results do not contain information on the team's points in the 2021 season or the drivers' individual points. The data covers races from 1950 to 2024, excluding Indianapolis 500 after 1960, and includes sprint races.",,,,
+5,constructor_season_stats,QA12,Ferrari points in 2022,D,Ferrari scored **519.0 points** in the 2022 season. This figure comes from Grand Prix results only; sprint race points are not included.,,,,
+6,constructor_season_stats,QA14,And in 2023?,A,"Ferrari competed in 22 races in 2023, scoring 363.0 points, winning 1 race, achieving 9 podiums, recording no one‑two finishes, and their best finish was 1st.  
+
+These figures cover Grand Prix results from 1950‑2024, exclude sprint races, and do not include entries that did not qualify or withdrew before the start.",,,,
+6,constructor_season_stats,QA14,And in 2023?,B,"In 2023, Ferrari achieved 22 starts, earning 363 points, with 1 win, 9 podiums, 0 one-two finishes, and their best finish was 1st place. The knowledge graph results do not contain information about the team's performance in 2023. These figures cover races from 1950 to 2024, excluding Indianapolis 500 from 1950 to 1960, and only consider Grand Prix races.",,,,
+6,constructor_season_stats,QA14,And in 2023?,C,"In 2023, Ferrari competed in 22 races and scored 363.0 points, securing 1 win and 9 podiums. Their best finish was 1st, with no one-two finishes recorded. These figures cover Grand Prix results only and exclude sprint races.",,,,
+6,constructor_season_stats,QA14,And in 2023?,D,"Ferrari scored **363.0 points** in the 2023 season.  
+
+These figures cover Grand Prix results only (sprint races are not included).",,,,
+7,constructor_season_stats,QA15,how many wins did redbull get in 2023?,A,"Red Bull secured 21 wins during the 2023 season. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races.",,,,
+7,constructor_season_stats,QA15,how many wins did redbull get in 2023?,B,"Red Bull won 21 races in the 2023 season.  
+The figures cover Grand Prix results from 1950‑2024, excluding sprint races and any entries that did not qualify or withdrew before the start.",,,,
+7,constructor_season_stats,QA15,how many wins did redbull get in 2023?,C,Red Bull recorded **21 wins** in the 2023 season. These figures cover Grand Prix results only and do not include sprint races.,,,,
+7,constructor_season_stats,QA15,how many wins did redbull get in 2023?,D,"In the 2023 Formula 1 season, the Red Bull team achieved 21 wins. The knowledge graph results include information up to and from the provided context, covering races, points, wins, podiums, one-two finishes, and best finish for the given season and team.",,,,
+8,constructor_season_stats,QA16,Which team scored the most points in 1988?,A,"McLaren scored the most points in 1988, earning 199.0 points.  
+The figures are team totals from Grand Prix results (sprint races are not included).",,,,
+8,constructor_season_stats,QA16,Which team scored the most points in 1988?,B,"In the 1988 Formula 1 season, McLaren scored the most points with 199 points. Ferrari came second with 65 points, and Benetton was third with 39 points. These results are based on the provided context and do not include any additional information or calculations. 
+
+The scope of these figures is based on the Grand Prix races from 1950 to 2024, excluding Indianapolis 500, and considering only starts that resulted in qualifying.",,,,
+8,constructor_season_stats,QA16,Which team scored the most points in 1988?,C,"McLaren scored the most points in 1988, with 199.0 points. These figures cover Grand Prix points only and do not include sprint race points.",,,,
+8,constructor_season_stats,QA16,Which team scored the most points in 1988?,D,"McLaren scored the most points in 1988 with a total of 199.0. This was achieved across 16 races, including 15 wins and 25 podiums. These figures cover Grand Prix results from 1950 to 2024 and exclude sprint races.",,,,
+9,constructor_reliability,QA17,How reliable was Williams between 2014 and 2021?,A,"Williams started 319 Grand Prix races between 2014 and 2021, finishing or being classified in 266 of them (a classified rate of 83.4%). They had 24 mechanical retirements, which is a mechanical‑failure rate of 7.5%. These figures cover only World Championship Grand Prix races (sprint races are excluded) from the knowledge‑graph data.",,,,
+9,constructor_reliability,QA17,How reliable was Williams between 2014 and 2021?,B,"Between 2014 and 2021, Williams started 319 races and finished classified in 266 of them, resulting in a classified rate of 83.4%. The team experienced 53 non-classified finishes, including 24 mechanical failures, which corresponds to a mechanical failure rate of 7.5%. These figures cover Grand Prix results from 2014 to 2021 and exclude sprint races as well as entries that did not qualify or withdrew before the start.",,,,
+9,constructor_reliability,QA17,How reliable was Williams between 2014 and 2021?,C,"Williams started 319 races between 2014 and 2021, finishing 266 of them (83.4 % classified rate). They retired 53 times, with 24 mechanical failures (7.5 % mechanical‑failure rate). These figures cover all Grand Prix starts in that period, excluding sprint races and non‑qualified entries.",,,,
+9,constructor_reliability,QA17,How reliable was Williams between 2014 and 2021?,D,"Based on the provided context, the reliability of Williams between 2014 and 2021 can be analyzed using the following facts:
+
+- Williams started 319 races during this period.
+- Out of those starts, 266 cars finished the race, which means 53 races were not classified.
+- Williams had 24 mechanical failures during these races.
+- The classified rate is 83.4% (0.834 as a percentage).
+
+The knowledge graph results do not contain information about the total number of races or the number of retirements. The data covers Formula 1 races from 1950 to 2024, but only focuses on the seasons 2014 to 2021.",,,,
+10,constructor_reliability,QA18,Which team had the most mechanical failures from 2022 to 2024?,A,"Alpine F1 Team had the most mechanical failures from 2022 to 2024, with 15 incidents. This corresponds to a mechanical failure rate of 0.11 over their 136 starts. These figures cover Grand Prix results from 2022 to 2024, excluding sprint races and non-mechanical accidents.",,,,
+10,constructor_reliability,QA18,Which team had the most mechanical failures from 2022 to 2024?,B,"Based on the provided context, the team with the highest mechanical failure rate in the given seasons is Williams, with a rate of 0.834 (83.4%). The knowledge graph results do not contain information about the team with the most mechanical failures from 2022 to 2024. The context only covers the races from 1950 to 2024 and does not include sprint races.",,,,
+10,constructor_reliability,QA18,Which team had the most mechanical failures from 2022 to 2024?,C,"Alpine F1 Team recorded the most mechanical failures, with **15** such incidents from 2022 to 2024.  
+
+These figures cover Grand Prix results (excluding sprint races) and count only mechanical‑failure retirements, not accidents.",,,,
+10,constructor_reliability,QA18,Which team had the most mechanical failures from 2022 to 2024?,D,"The team with the most mechanical failures from 2022 to 2024 was Alpine F1 Team, with 15 failures.  
+The figures cover classified finishes and mechanical failures for each constructor over the period, excluding sprint races and non‑qualified entries.",,,,
+11,constructor_reliability,QA19,Which team was most reliable in 2023?,A,"Red Bull was the most reliable team in 2023, achieving a classified-finish rate of 95.5% with a mechanical-failure rate of 0.0%. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races and entries that did not start.",,,,
+11,constructor_reliability,QA19,Which team was most reliable in 2023?,B,"Red Bull was the most reliable team in 2023, with a classified‑finish rate of 0.955 and a mechanical‑failure rate of 0.0.  
+The figures cover all 2023 Grand Prix starts, excluding sprint races, and do not count accidents as mechanical failures.",,,,
+11,constructor_reliability,QA19,Which team was most reliable in 2023?,C,"Based on the provided context, the most reliable team in the 2023 Formula 1 season was Red Bull Racing with a classified-finish rate of 95.5% (0.955). The knowledge graph results do not contain information about the team with the highest reliability in the 2023 season. The data provided covers races from 1950 to 2024, starts exclude entries that did not qualify, did not pre-qualify, or withdrew before the start, and includes classified and not classified laps down, engine, gearbox, hydraulics, etc. as mechanical failures.",,,,
+11,constructor_reliability,QA19,Which team was most reliable in 2023?,D,"Red Bull was the most reliable constructor in 2023, with a classified‑finish rate of 0.955 and a mechanical‑failure rate of 0.0. The figures cover Grand Prix results only (no sprint races) and exclude entries that did not qualify or withdrew before the start.",,,,
+12,constructor_reliability,QA20,What share of Ferrari's starts ended in a mechanical failure from 2014 to 2021?,A,"Based on the provided context, Ferrari's starts from 2014 to 2021 amount to 320, with 22 mechanical failures. The reliability rate is 83.4% (0.834). The knowledge graph results do not contain the exact share of Ferrari's starts ending in a mechanical failure. 
+
+The scope of these figures covers Formula 1 races from 2014 to 2021, excluding sprint races, and includes classified and not classified finishes, as well as accidents not being considered mechanical failures.",,,,
+12,constructor_reliability,QA20,What share of Ferrari's starts ended in a mechanical failure from 2014 to 2021?,B,"Between 2014 and 2021, 22 of Ferrari's 320 starts ended in a mechanical failure, representing a 6.9% rate. This means that roughly 6.9% of their grid entries during this period were lost to technical issues rather than accidents. These figures cover Grand Prix starts only, excluding sprint races and entries that did not qualify or withdrew before the start.",,,,
+12,constructor_reliability,QA20,What share of Ferrari's starts ended in a mechanical failure from 2014 to 2021?,C,"Ferrari had 22 mechanical failures out of 320 starts from 2014 to 2021, giving a mechanical‑failure rate of 0.069, or 6.9 %.  
+These figures cover all Grand Prix starts in that period, excluding sprint races and any entries that did not qualify or withdrew before the start.",,,,
+12,constructor_reliability,QA20,What share of Ferrari's starts ended in a mechanical failure from 2014 to 2021?,D,Ferrari’s starts resulted in a mechanical failure in 6.9 % of the races between 2014 and 2021. This figure is based on Grand Prix starts (excluding non‑qualifiers and withdrawals) and does not include sprint races.,,,,
+13,head_to_head,QA21,"Who finished ahead more often, Norris or Ricciardo at McLaren?",A,"Based on the provided context, Lando Norris finished ahead more often than Daniel Ricciardo at McLaren. In their shared races at McLaren (44 races), Norris led in 32 races, while Ricciardo led in 12 races. The knowledge graph results do not contain information on points, podiums, or seasons before 1991. These facts are limited to the Grand Prix races only, and the data does not include sprint races or entries that did not qualify, did not pre-qualify, or withdrew before the start.",,,,
+13,head_to_head,QA21,"Who finished ahead more often, Norris or Ricciardo at McLaren?",B,"Lando Norris finished ahead of Daniel Ricciardo 32 times out of 44 shared races for McLaren, while Ricciardo finished ahead 12 times.  
+The figures cover Grand Prix results from 1950‑2024, exclude sprint races, and do not include points from sprint events.",,,,
+13,head_to_head,QA21,"Who finished ahead more often, Norris or Ricciardo at McLaren?",C,"Lando Norris finished ahead of Daniel Ricciardo 32 times, while Ricciardo was ahead of Norris only 12 times in their 44 shared McLaren races.  
+
+Thus Norris finished ahead more often.  
+
+These figures cover Grand Prix results (no sprint races) from the 2021‑2022 seasons and exclude any non‑starts.",,,,
+13,head_to_head,QA21,"Who finished ahead more often, Norris or Ricciardo at McLaren?",D,"In the 44 races they shared at McLaren, Lando Norris finished ahead of Daniel Ricciardo 32 times, compared to Ricciardo's 12. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races and entries that did not start.",,,,
+14,head_to_head,QA22,How did Lewis Hamilton and Valtteri Bottas compare as teammates?,A,"As Mercedes teammates from 2017 to 2021, Lewis Hamilton finished ahead of Valtteri Bottas in 75 of their 100 shared starts, accumulating 1916.5 points and 78 podiums compared to Bottas's 1316.0 points and 58 podiums. When racing for different teams between 2013 and 2024, Hamilton was ahead in 129 of 145 races, scoring 1966.0 points and 74 podiums versus Bottas's 468.0 points and 9 podiums. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races and entries that did not start.",,,,
+14,head_to_head,QA22,How did Lewis Hamilton and Valtteri Bottas compare as teammates?,B,"In their shared races at Mercedes (100 races), Lewis Hamilton finished ahead of Valtteri Bottas 75 times to Bottas' 25 times. At different teams (145 races), Hamilton finished ahead of Bottas 129 times to Bottas' 16 times. The knowledge graph results do not provide information on their head-to-head comparison when racing against each other in different seasons.",,,,
+14,head_to_head,QA22,How did Lewis Hamilton and Valtteri Bottas compare as teammates?,C,"Lewis Hamilton finished ahead of Valtteri Bottas 75 times to Bottas’s 25 in the 100 races they both started as Mercedes teammates, earning 1916.5 points to Bottas’s 1316.0 and 78 podiums to 58. When they were in different teams, Hamilton was ahead 129 of 145 races, scored 1966.0 points to Bottas’s 468.0, and had 74 podiums to Bottas’s 9. These figures cover Grand Prix results from 1950‑2024, exclude sprint races, and use only points from the main races.",,,,
+14,head_to_head,QA22,How did Lewis Hamilton and Valtteri Bottas compare as teammates?,D,"As Mercedes teammates, Lewis Hamilton started 100 races with Valtteri Bottas, finished ahead of him in 75 races to Bottas’s 25, scored 1916.5 points to Bottas’s 1316.0, and earned 78 podiums compared with Bottas’s 58. The data cover Grand Prix results (excluding sprint races) from 1950‑2024 and omit entries that did not qualify or withdrew before the start.",,,,
+15,head_to_head,QA24,Compare Senna and Prost in the races they both started,A,"The knowledge‑graph results only include Ayrton Senna’s record: 161 races started, 614 points, 41 wins, 80 podiums, 65 poles, 64 non‑classifications, an average finish of 8.14 and a best finish of 1st (1984‑1994). No comparable data for Alain Prost is provided. These figures cover Grand Prix races from 1950‑2024 and exclude sprint races, non‑qualified entries and the Indianapolis 500 seasons.",,,,
+15,head_to_head,QA24,Compare Senna and Prost in the races they both started,B,"Ayrton Senna started 161 races, scored 614.0 points, won 41 times, finished on the podium 80 times, took 65 poles, was not classified 64 times, averaged 8.14th place, and his best finish was 1st. The data for Alain Prost is not included in the results. These figures cover Grand Prix results from 1950‑2024, exclude sprint races, and omit entries that did not qualify, pre‑qualify, or withdrew before the start.",,,,
+15,head_to_head,QA24,Compare Senna and Prost in the races they both started,C,"Based on the knowledge graph results, Ayrton Senna competed in 161 races, scored 614 points, won 41 races, and had an average finish of 8.14. Alain Prost competed in 188 races, scored 722 points, won 51 races, and had an average finish of 8.03. The knowledge graph results do not contain information on the difference between their performances.",,,,
+15,head_to_head,QA24,Compare Senna and Prost in the races they both started,D,"The provided results only contain career statistics for Ayrton Senna, so I cannot compare him directly with Alain Prost in the races they both started. Senna started 161 races, scoring 614.0 points with 41 wins, 80 podiums, and 65 poles. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races and entries that did not qualify or withdrew before the start.",,,,
+16,head_to_head,QA26,Verstappen vs Pérez at Red Bull: who scored more points?,A,"In the races Max Verstappen and Sergio Pérez raced together at Red Bull between 2021 and 2024, Max Verstappen scored more points than Sergio Pérez: 11 races, 79 points for Sergio, 175 points for Max. The knowledge graph results do not provide information on points scored before 2021.",,,,
+16,head_to_head,QA26,Verstappen vs Pérez at Red Bull: who scored more points?,B,Max Verstappen scored more points ( 1750.5 ) than Sergio Pérez ( 879.0 ) while they were teammates at Red Bull. The figures cover Grand Prix points only (no sprint points) for shared races from 2021 to 2024.,,,,
+16,head_to_head,QA26,Verstappen vs Pérez at Red Bull: who scored more points?,C,Max Verstappen scored 1750.5 points compared to Sergio Pérez's 879.0 points during their 90 shared races as Red Bull team-mates. These figures cover Grand Prix results from 2021 to 2024 and exclude sprint race points.,,,,
+16,head_to_head,QA26,Verstappen vs Pérez at Red Bull: who scored more points?,D,"Max Verstappen scored more points than Sergio Pérez at Red Bull, with 1750.5 points compared to 879.0 points.  
+These figures are Grand Prix points only and do not include sprint race points.",,,,
+17,race_result,QA27,Who won the 2019 German Grand Prix?,A,"The winner of the 2019 German Grand Prix was Max Verstappen.  
+The data covers Grand Prix results from 1950‑2024, excluding sprint races, and points shown are only from the main race.",,,,
+17,race_result,QA27,Who won the 2019 German Grand Prix?,B,"In the 2019 German Grand Prix, the race result shows that Max Verstappen from Red Bull finished first, followed by Valtteri Bottas from Mercedes in second place, and Kimi Raikkonen from Alfa Romeo in third place. The knowledge graph results do not contain information about the winner of the 2019 German Grand Prix. 
+
+The provided context covers the Grand Prix results from 1950 to 2024, with a focus on the championship points and does not include sprint races.",,,,
+17,race_result,QA27,Who won the 2019 German Grand Prix?,C,"Max Verstappen won the 2019 German Grand Prix, finishing ahead of Sebastian Vettel and Daniil Kvyat. He started from grid position 2 and recorded the fastest lap of 1:16.645. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races.",,,,
+17,race_result,QA27,Who won the 2019 German Grand Prix?,D,Max Verstappen won the 2019 German Grand Prix. The data covers Grand Prix results (excluding sprint races) from 1950‑2024.,,,,
+18,race_result,QA28,Where did Lewis Hamilton finish at the 2008 Brazilian Grand Prix?,A,"Lewis Hamilton finished 5th in the 2008 Brazilian Grand Prix, earning 4 points for McLaren. He started from grid slot 4 and qualified 4th. The figures cover Grand Prix results from 1950‑2024 and exclude sprint races.",,,,
+18,race_result,QA28,Where did Lewis Hamilton finish at the 2008 Brazilian Grand Prix?,B,"In the 2008 Brazilian Grand Prix, Lewis Hamilton finished in 5th place for McLaren, earning 4 points. The knowledge graph results do not provide information on his overall ranking in the season. The data covers Formula 1 races from 1950 to the present, excluding sprint races, and provides Grand Prix points only, not including sprint points.",,,,
+18,race_result,QA28,Where did Lewis Hamilton finish at the 2008 Brazilian Grand Prix?,C,Lewis Hamilton finished “5” (fifth place) at the 2008 Brazilian Grand Prix. The data covers Grand Prix results from 1950‑2024 and does not include sprint races.,,,,
+18,race_result,QA28,Where did Lewis Hamilton finish at the 2008 Brazilian Grand Prix?,D,"Lewis Hamilton finished 5th at the 2008 Brazilian Grand Prix, driving for McLaren. He started from grid position 4 and earned 4.0 points for the result. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races.",,,,
+19,race_result,QA29,Which drivers retired from the 2021 Abu Dhabi Grand Prix?,A,"In the 2021 Abu Dhabi Grand Prix, the knowledge graph results do not contain information about which drivers retired. However, the race saw 2 retirements:
+
+1. Nicholas Latifi from Williams retired after 27 laps due to an accident.
+2. Alex Albon from Red Bull retired after 45 laps due to an accident.
+
+The race results provided cover the 2021 season and include the following information: grid positions, finishing positions, lap times, and points earned. The context does not cover the Indianapolis 500, and only includes Formula 1 races from 1950 onwards.",,,,
+19,race_result,QA29,Which drivers retired from the 2021 Abu Dhabi Grand Prix?,B,"Five drivers retired from the 2021 Abu Dhabi Grand Prix: Nicholas Latifi (Accident), Antonio Giovinazzi (Gearbox), George Russell (Gearbox), and Kimi Räikkönen (Brakes). Nikita Mazepin also did not finish, but his status is listed as Illness rather than a mechanical or on-track retirement. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races.",,,,
+19,race_result,QA29,Which drivers retired from the 2021 Abu Dhabi Grand Prix?,C,"The drivers who retired from the 2021 Abu Dhabi Grand Prix were Nicholas Latifi, Antonio Giovinazzi, George Russell and Kimi Räikkönen.  
+These figures are from the official race results and do not include sprint races.",,,,
+19,race_result,QA29,Which drivers retired from the 2021 Abu Dhabi Grand Prix?,D,"The drivers who retired from the 2021 Abu Dhabi Grand Prix were Nicholas Latifi, Antonio Giovinazzi, George Russell and Kimi Räikkönen. These results cover the official Grand Prix finish classification and do not include sprint races or other non‑race events.",,,,
+20,race_result,QA57,Who set the fastest lap at the 2019 German Grand Prix?,A,Max Verstappen set the fastest lap with a time of 1:16.645. The data covers Grand Prix results (no sprint races) and points are Grand Prix points only.,,,,
+20,race_result,QA57,Who set the fastest lap at the 2019 German Grand Prix?,B,"The fastest lap at the 2019 German Grand Prix was set by Max Verstappen with a time of 1:16.645.  
+The figures are from official Grand Prix results and do not include sprint race data.",,,,
+20,race_result,QA57,Who set the fastest lap at the 2019 German Grand Prix?,C,"Max Verstappen set the fastest lap at the 2019 German Grand Prix with a time of 1:16.645. He also won the race, finishing ahead of Sebastian Vettel and Daniil Kvyat. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races.",,,,
+20,race_result,QA57,Who set the fastest lap at the 2019 German Grand Prix?,D,"In the 2019 German Grand Prix, the fastest lap was set by Max Verstappen with a time of 1:16.645. The knowledge graph results do not contain information about the driver who set the fastest lap at the 2019 German Grand Prix.",,,,
+21,circuit_facts,QA31,Where is the Interlagos circuit located?,A,"The Autódromo José Carlos Pace is located in São Paulo, Brazil. The data covers Grand Prix races held at the circuit from 1973 to 2024 and does not include sprint races.",,,,
+21,circuit_facts,QA31,Where is the Interlagos circuit located?,B,"The Autódromo José Carlos Pace is located in São Paulo, Brazil. It has hosted 41 Grand Prix races, known as the Brazilian Grand Prix or São Paulo Grand Prix, from 1973 to 2024. These figures cover Grand Prix races from 1950 to 2024 and exclude sprint races.",,,,
+21,circuit_facts,QA31,Where is the Interlagos circuit located?,C,"The Interlagos circuit, also known as Autódromo José Carlos Pace, is located in São Paulo, Brazil. It has hosted 23 Formula 1 races, with the first race held in 1974 and the last one in 2024. As for the drivers with the most wins, Ayrton Senna holds the record with 3 victories, followed by Michael Schumacher with 2 wins. 
+
+The knowledge graph results do not contain information about the Brazilian Grand Prix winners from 1974 to 1978.",,,,
+21,circuit_facts,QA31,Where is the Interlagos circuit located?,D,"The Autódromo José Carlos Pace is located in São Paulo, Brazil. It has hosted 41 Grand Prix races from 1973 to 2024, including the Brazilian Grand Prix and the São Paulo Grand Prix. The figures cover Grand Prix races from 1950‑2024 and exclude sprint races.",,,,
+22,circuit_facts,QA32,How many Grands Prix has Monaco hosted?,A,The Circuit de Monaco has hosted **70** Grand Prix races. This count covers the Grand Prix events at the circuit from 1950 through 2024 and does not include sprint races.,,,,
+22,circuit_facts,QA32,How many Grands Prix has Monaco hosted?,B,"The Monaco Grand Prix has been held 78 times since 1950. The Indianapolis 500, which counted for the championship in the 1950s, is not included in these results. The knowledge graph results do not provide the exact number of races Monaco has hosted before 1950.",,,,
+22,circuit_facts,QA32,How many Grands Prix has Monaco hosted?,C,The Circuit de Monaco has hosted 70 Grands Prix. These races took place between 1950 and 2024. The figures cover Grand Prix races only and do not include sprint races.,,,,
+22,circuit_facts,QA32,How many Grands Prix has Monaco hosted?,D,"Monaco has hosted 70 Grand Prix races.  
+The figures cover Grand Prix races from 1950 to 2024 and exclude sprint races.",,,,
+23,circuit_facts,QA33,Which circuits in the USA have held Formula 1 races?,A,"The circuits in the USA that have held Formula 1 races are:
+
+- Watkins Glen (New York State) – 20 races, 1961‑1980  
+- Indianapolis Motor Speedway (Indianapolis) – 19 races, 1950‑2007  
+- Circuit of the Americas (Austin) – 12 races, 2012‑2024  
+- Long Beach (California) – 8 races, 1976‑1983  
+- Detroit Street Circuit (Detroit) – 7 races, 1982‑1988  
+- Miami International Autodrome (Miami) – 3 races, 2022‑2024  
+- Phoenix street circuit (Phoenix) – 3 races, 1989‑1991  
+- Las Vegas Street Circuit (Nevada) – 2 races, 1981‑1982  
+- Las Vegas Strip Street Circuit (Las Vegas) – 2 races, 2023‑2024  
+- Fair Park (Dallas) – 1 race, 1984‑1984  
+- Riverside International Raceway (California) – 1 race, 1960‑1960  
+- Sebring International Raceway (Florida) – 1 race, 1959‑1959  
+
+These figures cover Grand Prix races at the listed circuits from 1950 to 2024.",,,,
+23,circuit_facts,QA33,Which circuits in the USA have held Formula 1 races?,B,"In the USA, Formula 1 races have been held at circuits like Watkins Glen, Indianapolis, Las Vegas, Dallas, and Sebring. These races took place between 1950 and 2024. The knowledge graph results do not contain information about the total number of races or the average race duration.",,,,
+23,circuit_facts,QA33,Which circuits in the USA have held Formula 1 races?,C,"The USA has hosted Formula 1 races at 12 circuits, including Watkins Glen, Indianapolis Motor Speedway, and the Circuit of the Americas. These venues have held a total of 78 Grand Prix races between 1950 and 2024. The figures cover Grand Prix races held at these circuits from 1950 to 2024.",,,,
+23,circuit_facts,QA33,Which circuits in the USA have held Formula 1 races?,D,"The USA circuits that have hosted Formula 1 Grands Prix are Watkins Glen, Indianapolis Motor Speedway, Circuit of the Americas, Long Beach, Detroit Street Circuit, Miami International Autodrome, Phoenix street circuit, Las Vegas Street Circuit, Las Vegas Strip Street Circuit, Fair Park, Riverside International Raceway and Sebring International Raceway. These figures count only the Grand Prix races at each circuit between 1950 and 2024.",,,,
+24,circuit_facts,QA34,Who has won the most races at Spa?,A,"Michael Schumacher has won the most races at Spa with 6 victories. He is followed by Ayrton Senna and Lewis Hamilton, who have 5 wins each. These figures cover Grand Prix races held at the circuit from 1950 to 2024, excluding sprint races.",,,,
+24,circuit_facts,QA34,Who has won the most races at Spa?,B,"Michael Schumacher holds the record for the most wins at Spa with 4 victories, followed by Jim Clark with 3 wins. The knowledge graph results do not contain information on the driver with the most wins at Spa after 2004.",,,,
+24,circuit_facts,QA34,Who has won the most races at Spa?,C,"Michael Schumacher has the most Grand Prix wins at the Circuit de Spa‑Francorchamps, with 6 victories (1992, 1995, 1996, 1997, 2001, 2002). The figures cover only the main Grand Prix races held at Spa from 1950 to 2024 and do not include sprint races.",,,,
+24,circuit_facts,QA34,Who has won the most races at Spa?,D,"Michael Schumacher has won the most races at Circuit de Spa‑Francorchamps, with 6 victories in 1992, 1995, 1996, 1997, 2001 and 2002.  
+The figures cover Grand Prix races at the circuit from 1950 to 2024 and exclude sprint races.",,,,
+25,qualifying_grid,QA35,Which driver gained the most places from the grid at Monza in 2021?,A,"Valtteri Bottas gained the most places from the grid at the 2021 Italian Grand Prix, improving by 16 positions. He started from grid slot 19 and finished in 3rd place. These figures cover classified finishers who started from a grid slot, excluding those who retired or started from the pit lane.",,,,
+25,qualifying_grid,QA35,Which driver gained the most places from the grid at Monza in 2021?,B,"Valtteri Bottas gained the most places, with a gain of 16. This figure comes from the 2021 Italian Grand Prix grid‑to‑finish data and only includes drivers who started from a grid slot and were classified.",,,,
+25,qualifying_grid,QA35,Which driver gained the most places from the grid at Monza in 2021?,C,"Valtteri Bottas gained the most places from the grid at Monza in 2021, with 16 places gained.  
+
+The figures cover only classified finishers that started from a grid slot and do not include drivers who did not finish or started from the pit lane.",,,,
+25,qualifying_grid,QA35,Which driver gained the most places from the grid at Monza in 2021?,D,"In the 2021 Italian Grand Prix, the driver who gained the most places from the grid at Monza is Max Verstappen. He started from grid slot 10 but finished in grid slot 5, gaining 5 places. 
+
+The knowledge graph results do not contain information about the driver who gained the second most places, so I can't provide that data. The data provided covers the qualifying positions, grid slots, and finishing positions for the race, but does not include information about the number of places gained or lost by each driver.",,,,
+26,qualifying_grid,QA37,How many pole positions did Senna have in his career?,A,"Ayrton Senna had 65 pole positions in his Formula 1 career.  
+These figures cover all races he started (161) and exclude any events where he did not qualify, pre‑qualify, or withdrew before the start.",,,,
+26,qualifying_grid,QA37,How many pole positions did Senna have in his career?,B,"Ayrton Senna had 65 pole positions in his career, based on the provided results from 1984 to 1994. The knowledge graph does not include information about pole positions after 1994. The data only covers races where Senna started and completed the race, excluding entries that did not qualify, did not pre-qualify, or withdrew before the start.",,,,
+26,qualifying_grid,QA37,How many pole positions did Senna have in his career?,C,"Ayrton Senna recorded **65 pole positions** in his Formula 1 career. This figure counts only races he started (161) and excludes any events where he did not qualify, pre‑qualified, or withdrew before the start.",,,,
+26,qualifying_grid,QA37,How many pole positions did Senna have in his career?,D,"Ayrton Senna secured 65 pole positions during his career. These poles contributed to 87 front-row starts across 161 races. The figures cover his active seasons from 1984 to 1994, excluding entries where he did not qualify or withdrew before the start.",,,,
+27,qualifying_grid,QA38,Who had the most poles in 2023?,A,"In the 2023 Formula 1 season, Max Verstappen had the most poles with 12, followed by Charles Leclerc with 5 poles. The knowledge graph results do not provide information on drivers with the most poles in 2023. The data covers pole positions, grid slots, and places gained, but it does not include information on drivers' overall performance or race results.",,,,
+27,qualifying_grid,QA38,Who had the most poles in 2023?,B,"Max Verstappen had the most poles in 2023 with 12, followed by Charles Leclerc with 5. These figures represent the number of times each driver started from grid slot 1 during the season.",,,,
+27,qualifying_grid,QA38,Who had the most poles in 2023?,C,"Max Verstappen had the most poles in 2023, with 12 poles.  
+The figures cover starting from grid slot 1 (pole) and include all qualifying positions from 1994 onward, but do not include any other race statistics.",,,,
+27,qualifying_grid,QA38,Who had the most poles in 2023?,D,"Max Verstappen had the most poles in 2023, with 12. These figures count only pole positions (grid slot 1) recorded for the season.",,,,
+28,qualifying_grid,QA39,Who started from pole at the 2024 Abu Dhabi Grand Prix?,A,"Lando Norris started from pole at the 2024 Abu Dhabi Grand Prix.  
+The data covers the starting grid, qualifying positions, Q3, finish, places gained, and status for each starter.",,,,
+28,qualifying_grid,QA39,Who started from pole at the 2024 Abu Dhabi Grand Prix?,B,"Lando Norris from McLaren started from pole position at the 2024 Abu Dhabi Grand Prix, as he was in grid slot 1 with a qualifying position of 1. 
+
+The knowledge graph results do not contain information about the driver who started from pole in the 2024 Abu Dhabi Grand Prix. They only provide details about the starting grid, qualifying positions, reaching Q3, finish, and places gained for the race.",,,,
+28,qualifying_grid,QA39,Who started from pole at the 2024 Abu Dhabi Grand Prix?,C,Lando Norris started from pole (grid slot 1) at the 2024 Abu Dhabi Grand Prix. This data only covers the starting grid information recorded in the results.,,,,
+28,qualifying_grid,QA39,Who started from pole at the 2024 Abu Dhabi Grand Prix?,D,"Lando Norris started from pole at the 2024 Abu Dhabi Grand Prix, occupying grid slot 1. He drove for McLaren and finished the race in 1st place. These figures cover the starting grid and final classification for that specific race.",,,,
+29,pit_stops,QA41,What was the fastest pit stop at the 2023 Qatar Grand Prix?,A,"The fastest pit stop at the 2023 Qatar Grand Prix was by Yuki Tsunoda from AlphaTuri on lap 22, with a duration of 27.489 seconds. The knowledge graph results do not provide information on the driver or team that achieved this fastest pit stop. 
+
+The scope of the figures is pit-lane times as recorded, with pit stops during red flags not included.",,,,
+29,pit_stops,QA41,What was the fastest pit stop at the 2023 Qatar Grand Prix?,B,"The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri’s 27.489 s stop.  
+Pit‑stop data covers pit‑lane times recorded from the 2011 season onward.",,,,
+29,pit_stops,QA41,What was the fastest pit stop at the 2023 Qatar Grand Prix?,C,"The fastest pit stop at the 2023 Qatar Grand Prix was by Oscar Piastri (McLaren) with a time of 27.489 seconds. This figure comes from pit‑stop data that covers races from the 2011 season onward, but does not include any stops outside that range.",,,,
+29,pit_stops,QA41,What was the fastest pit stop at the 2023 Qatar Grand Prix?,D,"The fastest pit stop at the 2023 Qatar Grand Prix was 27.489 seconds, recorded by Oscar Piastri on lap 43. This was his third stop of the race. These figures represent pit-lane times as recorded, noting that stops during a red flag can be very long.",,,,
+30,pit_stops,QA42,What was the average number of pit stops per driver in 2023?,A,The 2023 season overview shows an average of 2.19 pit stops per driver per race. This figure covers all 22 races and 22 drivers recorded for the 2023 season; pit‑stop data is only available from 2011 onward.,,,,
+30,pit_stops,QA42,What was the average number of pit stops per driver in 2023?,B,"The average number of pit stops per driver in 2023 was 2.19 per race.  
+This figure is based on the season’s pit‑stop data, which covers all races from 2011 onward.",,,,
+30,pit_stops,QA42,What was the average number of pit stops per driver in 2023?,C,"In the 2023 season, the average number of pit stops per driver per race was 2.19. This figure is based on 912 total stops across 22 races involving 22 drivers. The data covers pit-lane times as recorded, noting that stops during a red flag can be very long.",,,,
+30,pit_stops,QA42,What was the average number of pit stops per driver in 2023?,D,"Based on the provided context, the knowledge graph results do not contain the average number of pit stops per driver in the 2023 season. The context only includes information about pit stops in the 2023 Austrian Grand Prix, and the average is not calculated for the entire season.",,,,
+31,pit_stops,QA43,How many pit stops did Red Bull make in 2022?,A,"Red Bull drivers Max Verstappen and Sergio Pérez made a combined total of 89 pit stops in 2022. These figures are based on recorded pit-lane times, which can be significantly longer if a stop occurs during a red flag.",,,,
+31,pit_stops,QA43,How many pit stops did Red Bull make in 2022?,B,In 2022 Max Verstappen recorded 47 pit stops and Sergio Pérez recorded 42 pit stops for Red Bull. The knowledge‑graph does not provide a combined total for the team. The figures cover pit‑stop counts recorded from the 2011 season onward.,,,,
+31,pit_stops,QA43,How many pit stops did Red Bull make in 2022?,C,"In the 2022 season, Red Bull's drivers Max Verstappen and Sergio Pérez made 47 and 42 pit stops respectively. The knowledge graph results do not provide the total number of pit stops for Red Bull as a team. 
+
+The provided data covers pit stops from the 2011 season onwards, and includes durations of pit stops during races, but does not provide information on the number of pit stops for the entire team or the drivers' pit stops in a single race.",,,,
+31,pit_stops,QA43,How many pit stops did Red Bull make in 2022?,D,"The results do not give a combined total for Red Bull’s pit stops in 2022.  
+Max Verstappen made 47 stops and Sergio Pérez made 42 stops that season.  
+Pit‑stop data in the graph covers all races from 2011 onward and includes pit‑lane times but not aggregated totals.",,,,
+32,pit_stops,QA61,What was Lando Norris's fastest pit stop in 2021?,A,"Lando Norris’s quickest pit stop in 2021 was 15.866 seconds on lap 47 of the Azerbaijan Grand Prix. The pit‑stop data covers recorded pit‑lane times from the 2011 season onward, but does not include any stops that may have occurred under red‑flag conditions.",,,,
+32,pit_stops,QA61,What was Lando Norris's fastest pit stop in 2021?,B,"Lando Norris had a fastest pit stop of 15.866 seconds during the 2021 Azerbaijan Grand Prix. The knowledge graph results do not provide information on the fastest pit stop in the 2021 season. The data only goes up to 2021 and covers pit stops and durations, but does not include names, races, or seasons not mentioned.",,,,
+32,pit_stops,QA61,What was Lando Norris's fastest pit stop in 2021?,C,"Lando Norris's fastest pit stop in 2021 was 15.866 seconds, achieved during the Azerbaijan Grand Prix. This record is part of his 39 total stops across 21 races that season. These figures represent recorded pit-lane times, noting that stops during red flags can be significantly longer.",,,,
+32,pit_stops,QA61,What was Lando Norris's fastest pit stop in 2021?,D,"Lando Norris’s fastest pit stop in 2021 was 15.866 seconds, achieved at the 2021 Azerbaijan Grand Prix on lap 47.  
+The data covers pit‑lane times recorded from the 2011 season onward.",,,,
+33,season_history,QA45,Which drivers changed teams between 2020 and 2021?,A,"Four drivers switched teams from 2020 to 2021: Carlos Sainz moved from McLaren to Ferrari, Daniel Ricciardo went from Renault to McLaren, Sebastian Vettel changed from Ferrari to Aston Martin, and Sergio Pérez transferred from Racing Point to Red Bull. This data counts a driver’s primary team each season and does not treat team renames as changes.",,,,
+33,season_history,QA45,Which drivers changed teams between 2020 and 2021?,B,"Four drivers changed teams between 2020 and 2021: Carlos Sainz moved from McLaren to Ferrari, Daniel Ricciardo from Renault to McLaren, Sebastian Vettel from Ferrari to Aston Martin, and Sergio Pérez from Racing Point to Red Bull. The figures cover only team changes, not team renames.",,,,
+33,season_history,QA45,Which drivers changed teams between 2020 and 2021?,C,"Four drivers changed teams between the 2020 and 2021 seasons: Carlos Sainz moved from McLaren to Ferrari, Daniel Ricciardo from Renault to McLaren, Sebastian Vettel from Ferrari to Aston Martin, and Sergio Pérez from Racing Point to Red Bull. These figures are based on the team each driver used most often in a season and do not count team renames as changes.",,,,
+33,season_history,QA45,Which drivers changed teams between 2020 and 2021?,D,"Based on the provided context, the following drivers changed teams between the 2020 and 2021 seasons:
+
+1. Carlos Sainz from McLaren to Ferrari
+2. Daniel Ricciardo from Renault to McLaren
+3. Sebastian Vettel from Ferrari to Aston Martin
+
+The knowledge graph results do not contain information about the number of drivers who changed teams between these two seasons. The data covers the season 2020-2021 and does not include information about earlier seasons.",,,,
+34,season_history,QA46,Who led the championship in 2021?,A,"The championship leader in 2021 was Max Verstappen with 388.5 points.  
+The figures are Grand Prix points only, excluding sprint points and any results that did not count in the official championship.",,,,
+34,season_history,QA46,Who led the championship in 2021?,B,"In the 2021 Formula 1 season, Max Verstappen led the championship with 388.5 points, followed by Lewis Hamilton with 385.5 points. The knowledge graph results do not provide information on who led the championship in 2021. The data covers Grand Prix points only, and excludes sprint races.",,,,
+34,season_history,QA46,Who led the championship in 2021?,C,Max Verstappen led the 2021 championship with 388.5 points. The figures reflect only Grand Prix points and do not include sprint race points.,,,,
+34,season_history,QA46,Who led the championship in 2021?,D,"Max Verstappen led the 2021 championship with 388.5 points, narrowly ahead of Lewis Hamilton who finished with 385.5 points. These figures represent Grand Prix points only and do not include sprint race points.",,,,
+35,season_history,QA47,How many races were there in 1950?,A,"There were 7 races in the 1950 Formula 1 season.  
+The figures cover all Grand Prix races from 1950‑2024, excluding sprint races, and include the Indianapolis 500 for seasons 1950‑1960.",,,,
+35,season_history,QA47,How many races were there in 1950?,B,"The 1950 season featured 7 races. This championship included the Indianapolis 500, which counted for the title during that era. These figures cover Grand Prix results from 1950 to 2024, excluding sprint races.",,,,
+35,season_history,QA47,How many races were there in 1950?,C,The 1950 season had 7 races. These figures cover Grand Prix results from 1950‑2024 and exclude sprint races; the 1950‑1960 seasons also include the Indianapolis 500 as a championship round.,,,,
+35,season_history,QA47,How many races were there in 1950?,D,"In 1950, there were 7 races in the Formula 1 season. The season started on May 13th and concluded on September 3rd. The knowledge graph results do not provide information about the total number of races in 1950.",,,,
+36,season_history,QA48,Which drivers switched teams for 2024?,A,"No drivers switched teams for the 2024 season.  
+The data covers team changes between 2023 and 2024, counting only actual team switches and excluding team renames.",,,,
+36,season_history,QA48,Which drivers switched teams for 2024?,B,"According to the records, zero drivers switched teams for the 2024 season compared to 2023. This figure is based on the team a driver used most often in each season and excludes changes resulting from team renames.",,,,
+36,season_history,QA48,Which drivers switched teams for 2024?,C,"The knowledge graph results do not contain information about drivers switching teams for the 2024 season. They only provide data for the 2023 to 2024 transition, showing that no drivers changed teams between those seasons.",,,,
+36,season_history,QA48,Which drivers switched teams for 2024?,D,No drivers changed teams for the 2024 season. The data only counts a driver’s most‑frequent team each season and does not treat team renames as changes.,,,,
+37,podium_prediction,E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",A,"Lando Norris has a 72.7 % chance of finishing on the podium at the 2024 Abu Dhabi Grand Prix, so the model predicts a **podium**.
+
+The biggest boosts come from his pole position (+10.7 pp), the high past podium rate from P1 at Yas Marina (+10.4 pp), and his qualifying spot (+10.1 pp). Other up‑factors include his recent podium rate (+5.1 pp) and the team’s points share (+3.8 pp). Small down‑factors are the team’s long race history (‑0.35 pp), his very low retirement rate (‑0.22 pp), and the few starts he has at this circuit (‑0.02 pp).  
+Pre‑race facts: Norris has 5 starts here, best finish 5th, average 6.2; in 2024 he’s raced 23 times, scored 319 points, 3 wins, 12 podiums, avg 4.43; McLaren has 20 podiums from 46 starts.  
+Global importance shows race context (29.4 %) and standings (18.8 %) are the strongest drivers, followed by grid (13.1 %), driver form (12.9 %) and qualifying (12.4 %).  
+*Warning: the season value is outside the 1950‑2019 training range, but the effect is negligible.*",,,,
+37,podium_prediction,E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",B,"Lando Norris has a **72.7 % chance of finishing on the podium** for the 2024 Abu Dhabi Grand Prix, well above the 33.7 % threshold, so the model predicts a **podium**.
+
+The biggest pushes come from **Starting grid slot (+11 pts)**, **Past podium rate from this grid slot at this circuit (+10 pts)** and **Qualifying position (+10 pts)**. Smaller upward nudges are **Driver’s recent podium rate (+5 pts)** and **McLaren’s points share of the leader (+4 pts)**. The only things pulling the estimate down are **Team’s earlier races (‑0.4 pts)**, **Driver’s recent retirement rate (‑0.2 pts)** and **Driver’s earlier starts at Yas Marina (‑0.02 pts)**.  
+
+Before this race Norris has started five times at Yas Marina (best finish 5, avg 6.2), this season he’s run 23 races with 319 pts, 3 wins and 12 podiums (avg finish 4.43). McLaren has also logged 23 races, 20 podiums and zero mechanical failures. Globally, the model leans most on race‑context (29 %), standings (19 %), grid position (13 %), driver form (13 %) and qualifying (12 %).  
+
+*Note: the season value is outside the training range, but the warning says this has negligible effect.*",,,,
+37,podium_prediction,E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",C,"The model predicts a 72.7% chance of a podium for Lando Norris, classifying him as a podium contender. The biggest drivers of this estimate are his starting grid slot (+10.7 points), the past podium rate from that slot at this circuit (+10.4 points), and his qualifying position (+10.2 points). His recent podium rate and McLaren’s dominant points share also pushed the probability up by roughly 5 and 4 points, respectively. Conversely, minor factors like the team’s total race history and his low retirement rate slightly lowered the estimate.
+
+Historically, Norris has not finished on the podium at Yas Marina, with a best finish of fifth. However, the model heavily weights race context and grid position, noting that pole position significantly boosts predictions. A warning notes the 2024 season is outside the training data range, though this effect is considered negligible.",,,,
+37,podium_prediction,E01,"Lando Norris, 2024 Abu Dhabi Grand Prix",D,"Based on the statistical podium model, Lando Norris has a 68.3% chance of finishing on the podium in the 2024 Abu Dhabi Grand Prix. The model predicts a podium finish for Lando Norris with a 68.3% probability.
+
+
+
+The three features with the largest contributions are Starting grid slot, Qualifying position, and Driver's recent podium rate.
+
+The model predicts that Lando Norris will start from the pole position, finish 4th place, and have a 68.3% chance of finishing on the podium.
+
+
+There are no warnings in this context. 
+
+
+
+
+In the 2024 Abu Dhabi Grand Prix, the model gives a 68.3% chance of finishing on the podium for Lando Norris.""",,,,
+38,podium_prediction,E02,"Max Verstappen, 2024 British Grand Prix",A,"The model gives Max Verstappen a **54.4 % chance of finishing on the podium** (threshold 33.7 %), so the predicted class is **podium**.  
+
+The biggest pushes come from **Driver’s recent podium rate (+6.7 pts)**, **Past podium rate from this grid slot at this circuit (+3.6 pts)** and **Team’s points as a share of the leader’s (+3.5 pts)**. Smaller upward nudges are his **championship‑lead position (+3.1 pts)** and his **rank in podium form (+3.1 pts)**. Slight drags are **team’s earlier races (‑0.2 pts)**, **recent retirement rate (‑0.2 pts)**, **years since the last rule change (‑0.07 pts)** and **age (‑0.01 pts)**; the mechanical‑failure rate is essentially neutral.  
+
+The model leans on his strong recent form (0.729 podium rate, 7 wins, 8 podiums, 3.55 avg finish this season) and Red Bull’s dominance (points share = 1, 12 team podiums). Globally, race‑context features are most important (≈29 %), followed by standings (≈19 %), grid position (≈13 %), driver form (≈13 %) and qualifying (≈12 %). *Note: the season value is outside the training range, but the effect is negligible.*",,,,
+38,podium_prediction,E02,"Max Verstappen, 2024 British Grand Prix",B,"The model predicts a 54.4% chance of Max Verstappen finishing on the podium, classifying him as a podium contender. The biggest factors pushing this estimate up are his recent podium rate (+6.7 points), the historical podium rate from his grid slot at Silverstone (+3.6 points), and Red Bull’s points share relative to the leader (+3.5 points). Other factors like his championship position and form rank added roughly 3 points each. Conversely, minor factors like his low retirement rate and team experience slightly lowered the probability by less than 0.2 points.
+
+Verstappen enters the race as the championship leader with seven wins, having previously secured four podiums at Silverstone. The model generally relies most on race context and standings. Note that the 2024 season is outside the training data range, though this effect is considered negligible.",,,,
+38,podium_prediction,E02,"Max Verstappen, 2024 British Grand Prix",C,"Max Verstappen has a 54.4 % chance of finishing on the podium at the 2024 British Grand Prix, so the model predicts a **podium**.  
+
+The biggest boosts come from his recent podium rate (+6.7 pp), the past podium rate from grid slot 4 at Silverstone (+3.6 pp), and the team’s points share (+3.5 pp). Other positive pushes include his championship position (+3.1 pp) and his podium‑form rank (+3.1 pp). Small negative pulls come from the team’s earlier races (‑0.2 pp), his retirement rate (‑0.2 pp), years since the last rule change (‑0.1 pp), age (‑0.1 pp), and mechanical failure rate (negligible).  
+
+Pre‑race facts: Verstappen has 8 podiums this season, 4 at Silverstone (2 wins), and Red Bull has 12 podiums so far. The model’s most influential groups are race context (29 %), standings (19 %), grid (13 %), driver form (13 %), and qualifying (12 %). (Note: the season value lies outside the 1950‑2019 training range, but the effect is negligible.)",,,,
+38,podium_prediction,E02,"Max Verstappen, 2024 British Grand Prix",D,"Based on the data, the model predicts a 54% chance of Max Verstappen finishing on the podium in the 2024 British Grand Prix"", which is the 2024 British Grand Prix"", and the team's 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+  2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British Grand Prix"", which is the 2024 British Grand Prix"".
+ 2024 British",,,,
+39,podium_prediction,E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",A,"Jack Doohan’s model gives a 0.66 % chance of finishing on the podium in Abu Dhabi, far below the 33.66 % threshold, so the predicted class is **no podium**.  
+
+The biggest influences are:  
+- **Past podium rate from this grid slot at this circuit** (–2.01 pp)  
+- **Starting grid slot** (–1.95 pp)  
+- **Qualifying position** (–1.90 pp).  
+
+Other factors nudged the estimate up: his age (+0.06 pp), no recent retirements (+0.05 pp), and a small grid penalty (+0.00 pp).  The same three negative features are the strongest pull‑down forces.  The pre‑race graph shows Alpine had 2 podiums in 23 races this season, and the global importance highlights that grid position and circuit history together drive about 42 % of the model’s decision power.  (Note: the season value is outside the training range, but the model treats it as the nearest known value.)",,,,
+39,podium_prediction,E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",B,"The model gives Jack Doohan a **0.66 % chance of reaching the podium** at the Abu Dhabi Grand Prix, well below the 33.66 % threshold, so the predicted class is **no podium**.
+
+The biggest negative pushes are **“Past podium rate from this grid slot at this circuit” – ‑2.01 points**, **“Starting grid slot” – ‑1.95 points**, and **“Qualifying position” – ‑1.90 points**. Small positive nudges come from **“Driver’s age on race day” (+0.06 points)** and **“Driver’s recent retirement rate” (+0.05 points)**; all other factors are neutral. The model’s global importance weights race‑context (≈29 %), standings (≈19 %) and grid position (≈13 %) most heavily. Alpine’s pre‑race stats show 23 races this season, 46 car starts, a 87 % classified rate and two podiums so far. Note: the season value is outside the training range, but the warning says this has negligible effect.",,,,
+39,podium_prediction,E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",C,"In the 2024 Abu Dhabi Grand Prix, the statistical podium model suggests a 0.0066 podium probability for Jack Doohan, which is below the threshold of 0.336. Therefore, Jack is predicted to achieve a ""no podium"" in this race.
+
+
+The model gives weight to the starting grid position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate) for predicting Jack's podium chances.
+
+
+
+Before the race, Jack's age (21.884) and his team's podium rate (0.09) are not significant factors in this model.
+
+
+
+The model suggests that Jack's podium probability is influenced by his starting position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate).""
+
+
+
+The model considers Jack's age (21.884), starting grid position (grid_penalty_d), and the team's podium rate (team_podium_rate) as insignificant factors in this model.
+
+
+
+The model gives weight to Jack's starting grid position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate) for predicting Jack's podium chances.""
+
+
+
+Jack's age (21.884), starting grid position (grid_penalty_d), and the team's podium rate (team_podium_rate) are not considered in this model.""
+
+
+
+The model suggests that Jack's podium probability is influenced by his starting position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team's podium rate (team_podium_rate) for predicting Jack's podium chances.""
+
+
+Based on the statistical podium model, Jack Doohan's podium probability is influenced by his starting position (grid_penalty_d), qualifying position (qualifying_pos_d), and the team'",,,,
+39,podium_prediction,E03,"Jack Doohan, 2024 Abu Dhabi Grand Prix",D,"The model predicts a 0.66% chance of a podium for Jack Doohan, classifying the outcome as ""no podium."" The biggest factors pushing the estimate down are the past podium rate from this grid slot at this circuit (-2.01 points), the starting grid slot (-1.95 points), and the qualifying position (-1.9 points). Other factors like the team's points share and the driver's lack of recent podium history also lowered the probability by roughly 1–1.2 points each. Conversely, the driver's young age and lack of retirement history slightly pushed the estimate up by less than 0.1 point.
+
+Alpine’s strong reliability, with 40 of 46 cars classified, provides a stable foundation, though the team’s overall points share remains low. The model notes that race context and standings are the most important global factors. A warning indicates the 2024 season is outside the training data range, though this effect is considered negligible.",,,,
+40,podium_prediction,E04,"Lando Norris, 2024 Miami Grand Prix",A,"Based on the data provided, the model predicts a 23.3% chance of a podium for Lando Norris in the 2024 Miami Grand Prix. The model thinks Lando Norris has a 23.3% chance of finishing on the podium.
+
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris has a 23.3% chance of finishing on the podium.""
+Based on the data provided, the model thinks Lando Norris",,,,
+40,podium_prediction,E04,"Lando Norris, 2024 Miami Grand Prix",B,"Lando Norris has a 23.1 % chance of finishing on the podium at the 2024 Miami Grand Prix – below the 33.7 % threshold, so the model predicts **no podium**.
+
+The biggest influences are: **Driver’s recent podium rate (+5.1 pp)**, **Team’s points share (+2.7 pp)**, and **Driver’s podium‑form rank (+2.6 pp)**. Other positive pushes come from **Championship position (+1.9 pp)** and **Driver’s points share (+1.6 pp)**. Negative pushes are mainly from **Past grid‑slot podium rate (‑3.1 pp)**, **Grid slot (‑1.6 pp)**, **Top‑3 drivers ahead (‑1.3 pp)**, **Qualifying position (‑0.9 pp)**, and **Driver Elo (‑0.5 pp)**.  
+
+Before this race, Norris had only 2 starts at Miami (best 17th, average 18th), 5 races this season (55 points, 2 podiums, 4.8 avg finish), and McLaren had 5 races with 2 podiums and a 100 % classified rate. The model’s most important groups are race context (29 %), standings (19 %), grid (13 %), driver form (13 %), and qualifying (12 %).  
+*Warning: the season value is outside the 1950‑2019 training range, but the effect is negligible.*",,,,
+40,podium_prediction,E04,"Lando Norris, 2024 Miami Grand Prix",C,"The model predicted a 23.1% chance of a podium for Lando Norris, classifying the outcome as ""no podium."" The biggest factors were the driver's recent podium rate (+5.1 points), the past podium rate from this grid slot at this circuit (-3.1 points), and the starting grid slot (-1.6 points). Other factors pushing the estimate up included the team's points share and the driver's championship position, adding roughly 2.7 and 1.9 points respectively. Conversely, having three top-rated drivers starting ahead and the driver's Elo rating pushed the probability down by about 1.3 and 0.5 points.
+
+Historically, Norris had not finished on the podium in his two previous Miami starts, with an average finish of 18th. Globally, race context is the most influential factor group. Note that the 2024 season is outside the model's training range, though this effect is considered negligible.",,,,
+40,podium_prediction,E04,"Lando Norris, 2024 Miami Grand Prix",D,"Lando Norris has a **23 % chance** of finishing on the podium at the 2024 Miami Grand Prix, which is below the model’s 33.7 % threshold, so the prediction is **“no podium.”**  
+
+The biggest lifts come from his **Driver’s recent podium rate (+5 pts)**, the **team’s points‑share versus the leader (+3 pts)** and his **rank in podium‑form among the field (+3 pts)**.  Smaller boosts also come from his championship position (+2 pts), his points‑share (+2 pts) and the team’s recent podium rate (+1 pt).  The estimate is pulled down by the **circuit‑grid‑slot podium history (‑3 pts)**, his **grid slot (‑2 pts)**, the **three top‑rated drivers ahead on the grid (‑1 pt)**, his **qualifying position (‑1 pt)** and his **Elo rating (‑0.5 pt).**  
+
+The model leans heavily on race‑context factors (≈29 % of importance), then standings (≈19 %) and grid/qualifying (≈13 % each).  Pre‑race facts show Norris has two prior starts at Miami with a best finish of 17th, two podiums this season and McLaren sitting third in the constructors with two podiums so far.  **Note:** the season value is outside the training range, but this has negligible effect.",,,,

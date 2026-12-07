@@ -191,7 +191,9 @@ The task tells the model:
 * not to add any fact that is not in the context.
 
 When the language-model call fails, `fallback_text` states the same facts as plain sentences. The
-language-model call and its evaluation are Part C.
+language-model call and its evaluation are Part C. Part C's before-and-after step added a second version of the task (`TASK_V2`:
+name the three largest contributions first), which the app uses; version 1 is kept for the comparison
+(docs/part_c_llm_layer.md, section 8).
 
 ### Explanation cases
 
@@ -228,6 +230,10 @@ stage by stage (intent, entity, query, retrieval) and saves the retrieved rows, 
 for Part C.
 
 **Result on the real graph: 58/60 pass.**
+
+*Added in Part C:* QA61 (pit stops) and QA62 (head-to-head), so that both intents have four answered items
+for the language-model evaluation. The set is now 62 items in 52 conversations and **60/62 pass**; the
+rows of the 60 earlier items are unchanged, and the only failures are still QA23/QA24.
 
 | Stage | Failures | Example |
 |---|---|---|

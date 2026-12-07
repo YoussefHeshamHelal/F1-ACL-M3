@@ -74,7 +74,7 @@ TASK_V2 = TASK.replace(
     "   contribution in percentage points (for example \"+11 points\"). Then say which other features pushed the\n"
     "   probability up and which pushed it down, and by roughly how much. Use the feature labels, not the codes.")
 TASKS = {"v1": TASK, "v2": TASK_V2}
-PROMPT_VERSION = "v1"        # the version the app uses
+PROMPT_VERSION = "v2"        # the version the app uses (chosen from the Part C evaluation)
 
 
 def build_prompt(context, version=None):
