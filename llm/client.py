@@ -1,7 +1,9 @@
 """One Groq chat call that never raises (brief section 3.a).
 
 The API key is read from the environment or from `.env` in the project root (`GROQ_API_KEY=...`).
-`.env` is in .gitignore, so the key never enters the repository, and nothing here prints or logs it.
+Extra keys may follow as `GROQ_API_KEY_2`, `GROQ_API_KEY_3`, ...: when a model reaches the daily limit of
+one key, the next key is used for that model. `.env` is in .gitignore, so no key enters the repository,
+and nothing here prints or logs a key (the log records only which key slot, 1, 2, ..., was used).
 
 Every failure (no key, no network, timeout, rate limit, model refused the request, empty answer) comes
 back as an `LLMResult` with `ok=False`. The interface then shows only `API_ERROR_MESSAGE` and falls back
@@ -10,6 +12,7 @@ to a direct reading of the retrieved results; the details stay in `error_kind` /
 
 import os
 import re
+import threading
 import time
 from dataclasses import asdict, dataclass
 from typing import Optional
@@ -35,6 +38,7 @@ class LLMResult:
                                           # connection | timeout | empty | other
     error_detail: Optional[str] = None
     retry_after_s: Optional[float] = None
+    key_slot: Optional[int] = None        # 1 = GROQ_API_KEY, 2 = GROQ_API_KEY_2, ... (never the key itself)
 
     @property
     def user_message(self):
@@ -57,13 +61,19 @@ def to_messages(prompt):
     return messages
 
 
-def load_key():
+def load_keys():
+    """GROQ_API_KEY, then GROQ_API_KEY_2, GROQ_API_KEY_3, ... (empty values are skipped)."""
     try:
         from dotenv import load_dotenv
         load_dotenv(os.path.join(ROOT, ".env"))
     except ImportError:
         pass
-    return os.getenv("GROQ_API_KEY", "").strip()
+    keys = [os.getenv("GROQ_API_KEY", "").strip()]
+    n = 2
+    while os.getenv(f"GROQ_API_KEY_{n}") is not None:
+        keys.append(os.getenv(f"GROQ_API_KEY_{n}", "").strip())
+        n += 1
+    return [k for k in keys if k]
 
 
 def _retry_after(exc):
@@ -77,20 +87,26 @@ def _retry_after(exc):
 
 class GroqClient:
     def __init__(self, api_key=None, timeout=30.0, max_retries=0):
-        self.api_key = (api_key if api_key is not None else load_key()) or ""
+        if api_key is not None:
+            self.api_keys = [api_key] if api_key else []
+        else:
+            self.api_keys = load_keys()
         self.timeout = timeout
         self.max_retries = max_retries
-        self._client = None
+        self._clients = {}
+        self._slot = {}            # model -> index of the key in use (daily limits are per model)
+        self._lock = threading.Lock()
 
     @property
     def has_key(self):
-        return bool(self.api_key)
+        return bool(self.api_keys)
 
-    def _groq(self):
-        if self._client is None:
+    def _groq(self, slot=0):
+        if slot not in self._clients:
             from groq import Groq
-            self._client = Groq(api_key=self.api_key, timeout=self.timeout, max_retries=self.max_retries)
-        return self._client
+            self._clients[slot] = Groq(api_key=self.api_keys[slot], timeout=self.timeout,
+                                       max_retries=self.max_retries)
+        return self._clients[slot]
 
     def request_settings(self, model, max_tokens=None):
         info = MODELS.get(model)
@@ -101,18 +117,31 @@ class GroqClient:
         return settings
 
     def chat(self, model, messages, max_tokens=None):
+        """One call; on a daily limit it moves this model to the next key and tries again."""
         if not self.has_key:
             return LLMResult(model, False, error_kind="missing_key", error_detail="GROQ_API_KEY is not set")
+        while True:
+            with self._lock:
+                slot = self._slot.get(model, 0)
+            result = self._call(model, messages, max_tokens, slot)
+            if result.error_kind != "daily_limit" or slot + 1 >= len(self.api_keys):
+                return result
+            with self._lock:
+                if self._slot.get(model, 0) == slot:
+                    self._slot[model] = slot + 1
+
+    def _call(self, model, messages, max_tokens, slot):
         settings = self.request_settings(model, max_tokens)
         start = time.perf_counter()
         try:
-            raw = self._groq().chat.completions.with_raw_response.create(model=model, messages=messages, **settings)
+            raw = self._groq(slot).chat.completions.with_raw_response.create(model=model, messages=messages,
+                                                                            **settings)
             response = raw.parse()
         except Exception as exc:   # every failure becomes a flag; the key is never part of these messages
             latency = time.perf_counter() - start
             kind, detail = _classify(exc)
             return LLMResult(model, False, latency_s=latency, error_kind=kind, error_detail=detail,
-                             retry_after_s=_retry_after(exc))
+                             retry_after_s=_retry_after(exc), key_slot=slot + 1)
         latency = time.perf_counter() - start
         choice = response.choices[0]
         text = _THINK.sub("", choice.message.content or "").strip()
@@ -122,7 +151,7 @@ class GroqClient:
                            input_tokens=getattr(usage, "prompt_tokens", None),
                            output_tokens=getattr(usage, "completion_tokens", None),
                            reasoning_tokens=getattr(details, "reasoning_tokens", None) if details else None,
-                           finish_reason=choice.finish_reason)
+                           finish_reason=choice.finish_reason, key_slot=slot + 1)
         if not text:
             result.error_kind = "empty"
             result.error_detail = f"no answer text (finish_reason={choice.finish_reason})"

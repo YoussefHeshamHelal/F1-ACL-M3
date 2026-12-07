@@ -1,7 +1,8 @@
 """
 Check which Groq chat models the key in .env can use, and with what rate limits.
 
-Reads GROQ_API_KEY from .env (python-dotenv). The key is never printed.
+Reads GROQ_API_KEY (and GROQ_API_KEY_2, GROQ_API_KEY_3, ... if present) from .env. No key is printed;
+keys are shown only by their slot number.
 For every active chat model it sends one tiny request ("Reply with OK") and prints
 the latency, the token counts and the rate-limit headers Groq returns:
     x-ratelimit-limit-requests   requests per day (RPD)
@@ -16,18 +17,27 @@ import re
 import sys
 import time
 
-from dotenv import load_dotenv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOT_CHAT = re.compile(r"whisper|orpheus|tts|guard|compound|playai|distil", re.I)
 
 
 def main():
-    load_dotenv(os.path.join(ROOT, ".env"))
-    key = os.getenv("GROQ_API_KEY", "").strip()
-    if not key:
+    sys.path.insert(0, ROOT)
+    from llm.client import load_keys
+    keys = load_keys()
+    if not keys:
         print("GROQ_KEY_MISSING")
         return 1
+    ok = 0
+    for slot, key in enumerate(keys, 1):
+        print(f"===== key slot {slot}")
+        ok += check_key(key)
+    print("GROQ_OK" if ok else "GROQ_FAILED")
+    return 0 if ok else 1
+
+
+def check_key(key):
     from groq import Groq
 
     client = Groq(api_key=key, timeout=60, max_retries=0)
@@ -35,8 +45,7 @@ def main():
         models = client.models.list().data
     except Exception as e:  # no key text is ever part of these messages
         print("Listing models failed:", type(e).__name__, str(e)[:300])
-        print("GROQ_FAILED")
-        return 1
+        return 0
 
     print(f"{len(models)} active models for this key:")
     for m in sorted(models, key=lambda m: m.id):
@@ -67,8 +76,7 @@ def main():
         except Exception as e:
             print(f"  {mid:45s} FAIL {type(e).__name__}: {str(e)[:200]}")
         time.sleep(2.5)
-    print("GROQ_OK" if ok else "GROQ_FAILED")
-    return 0 if ok else 1
+    return ok
 
 
 if __name__ == "__main__":

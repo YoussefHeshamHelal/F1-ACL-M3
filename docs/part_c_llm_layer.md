@@ -45,6 +45,9 @@ use low reasoning effort (their reasoning tokens are counted in the output token
 
 **The key stays out of the repository.** It is read from `.env` (`GROQ_API_KEY=...`), which is in
 `.gitignore`. Nothing prints or logs it; a test checks that a failed call's record does not contain it.
+Further keys may follow as `GROQ_API_KEY_2`, `GROQ_API_KEY_3`, ...: when a model reaches its daily limit on
+one key, the client moves that model to the next key (`llm/client.py`). The log records only the key's slot
+number (1, 2, ...), never the key.
 
 ## 3. The grounded-answer prompt (`llm/answer.py`)
 
@@ -167,8 +170,11 @@ prompt style reads identical rows:
 
 The scorer was checked by reading every answer it marked wrong (section 10 lists what that found).
 
-**Free-plan limits.** One thread per model keeps it under its tokens-per-minute limit, waits when Groq
-asks, and stops that model for the day at its daily limit. Every response is cached in
+**Free-plan limits.** One thread per model keeps it under its tokens-per-minute limit and waits when Groq
+asks. At a daily limit the client moves the model to the next key in `.env`; only when every key is spent
+does the model stop for the day. The whole evaluation took 676 calls: 667 were answered on key slot 1 and 9 on key slot 2 (gpt-oss-20b 5,
+qwen3.8-27b 4), after slot 1 reached the daily token limit of those two models. A model answers the same
+whichever key is used; the slot of every call is in the cache. Every response is cached in
 `eval/results/llm/cache/` (one JSONL file per model, with the exact messages and settings), so a rerun never
 repeats a call and every number can be recomputed with `--score-only`.
 
@@ -234,21 +240,24 @@ The same three examples become earlier turns of the conversation (user: an examp
 answer). The last message is then exactly the zero-shot message, so the model knows which context to answer.
 Nothing else changes (same models, rows, persona and task).
 
-| Model | Calls done (few_chat) | Refusal without invention: few → few_chat | Correct | Faithful | Non-answers |
-|---|---|---|---|---|---|
-| gpt-oss-120b | 50 / 51 | 1.000 → 1.000 | 0.977 → 1.000 | 1.000 → 1.000 | 0 → 0 |
-| gpt-oss-20b | 35 / 51 | 0.143 → 1.000 | 0.295 → 1.000 | 1.000 → 0.971 | 36 → 0 |
-| qwen3.8-27b | 37 / 51 | 1.000 → 1.000 | 0.955 → 0.944 | 0.980 → 0.973 | 0 → 0 |
-| allam-2-7b | 50 / 51 | 0.143 → 0.000 | 0.341 → 0.205 | 0.235 → 0.160 | 0 → 0 |
+| Model | Refusal without invention: few → few_chat | Correct | Faithful | Non-answers |
+|---|---|---|---|---|
+| gpt-oss-120b | 1.000 → 1.000 | 0.977 → 1.000 | 1.000 → 1.000 | 0 → 0 |
+| gpt-oss-20b | 0.143 → 1.000 | 0.295 → 1.000 | 1.000 → 0.961 | 36 → 0 |
+| qwen3.8-27b | 1.000 → 1.000 | 0.955 → 0.955 | 0.980 → 0.980 | 0 → 0 |
+| allam-2-7b | 0.143 → 0.000 | 0.341 → 0.205 | 0.235 → 0.157 | 0 → 0 |
+| **mean of the four** | **0.571 → 0.750** | 0.642 → 0.790 | 0.804 → 0.775 | 36 → 0 |
 
-Mean refusal without invention over the four models: few 0.572; few_chat 0.750 over the 4 models with probe answers so far
+All 204 calls ran (51 items × 4 models); the free plan's daily token limit stopped three models on the first
+day, and the remaining 32 calls were answered on a second key (section 6). Results:
 
-**Status: 32 of these 204 calls are still to run** (the free plan's daily token limit stopped three models
-on 7 December); the table is updated when they finish. So far:
-
-* it **fixes the failure it was aimed at**: gpt-oss-20b gives no non-answers (36 → 0) and its correctness
-  goes from 0.295 to 1.000; gpt-oss-120b is perfect again (QA22 now gives both counts);
-* qwen is unchanged within one answer;
+* it **fixes the failure it was aimed at**: gpt-oss-20b gives no non-answers (36 → 0), its correctness goes
+  from 0.295 to 1.000 and it refuses every insufficient item without inventing (0.143 → 1.000);
+  gpt-oss-120b is perfect again (QA22 now gives both counts);
+* qwen is unchanged;
+* gpt-oss-20b's two unfaithful answers are the kind section 10 describes: it adds 47 + 42 = 89 pit stops for
+  Red Bull (QA43), and gives the team-changes answer a "1950-2024" range that is not in that template's scope
+  notes (QA48);
 * **it does not help ALLaM**, which still blends the example facts into its answers ("In the 2019 season,
   Lewis Hamilton finished 1st in the 2019 British Grand Prix" for a question about Silverstone wins before
   2020). A 7B model with a 4K context copies whatever facts are nearest; no layout of the examples stopped it.
@@ -371,6 +380,9 @@ are filled in by hand."
 5. **The causal pre-flag caught probabilities** ("a 73% chance that he will finish on the podium"); that
    wording is now excluded.
 6. **The few-shot prompt layout** (section 8).
+7. **The free plan's daily token limit** (200K tokens per model per day) stopped the improvement run on the
+   first day with 32 calls left. The client now takes further keys from `.env` and moves a model to the
+   next key at its daily limit, so the run finished the same evening.
 
 Each scoring fix was made by reading the flagged answers, and the whole cache was rescored afterwards; no
 model was called again for it.

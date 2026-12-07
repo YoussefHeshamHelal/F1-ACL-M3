@@ -50,10 +50,27 @@ def test_any_failure_is_a_flag(monkeypatch):
                     def create(**kwargs):
                         raise ConnectionError("network unreachable")
 
-    monkeypatch.setattr(client, "_groq", lambda: Boom)
+    monkeypatch.setattr(client, "_groq", lambda slot=0: Boom)
     r = client.chat("openai/gpt-oss-120b", [{"role": "user", "content": "hi"}])
     assert not r.ok and r.user_message == "API connection error"
     assert "test-not-a-real-key" not in json.dumps(r.to_dict())
+
+
+def test_daily_limit_moves_the_model_to_the_next_key(monkeypatch):
+    client = GroqClient(api_key="first-test-key")
+    client.api_keys = ["first-test-key", "second-test-key"]
+    calls = []
+
+    def fake_call(model, messages, max_tokens, slot):
+        calls.append((model, slot))
+        if slot == 0:
+            return LLMResult(model, False, error_kind="daily_limit", key_slot=1)
+        return LLMResult(model, True, text="ok", key_slot=2)
+
+    monkeypatch.setattr(client, "_call", fake_call)
+    assert client.chat("m", []).key_slot == 2
+    assert client.chat("m", []).ok and calls == [("m", 0), ("m", 1), ("m", 1)]
+    assert client.chat("other", []).ok and calls[-2:] == [("other", 0), ("other", 1)]
 
 
 def test_failed_call_falls_back_to_the_direct_reading():
