@@ -65,10 +65,23 @@ Rules:
 - If there are warnings, mention them in one short sentence."""
 
 
-def build_prompt(context):
+# Part C before-and-after (docs/part_c_llm_layer.md): in the first run the explanations often left out one of
+# the three largest contributions, so version 2 asks for them first. Everything else is unchanged.
+TASK_V2 = TASK.replace(
+    "2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n"
+    "   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.",
+    "2. First name the three features with the largest contributions in size (up or down), each with its\n"
+    "   contribution in percentage points (for example \"+11 points\"). Then say which other features pushed the\n"
+    "   probability up and which pushed it down, and by roughly how much. Use the feature labels, not the codes.")
+TASKS = {"v1": TASK, "v2": TASK_V2}
+PROMPT_VERSION = "v1"        # the version the app uses
+
+
+def build_prompt(context, version=None):
     return {
         "system": PERSONA,
-        "user": "CONTEXT (JSON):\n" + json.dumps(context, ensure_ascii=False, indent=1) + "\n\nTASK:\n" + TASK,
+        "user": "CONTEXT (JSON):\n" + json.dumps(context, ensure_ascii=False, indent=1) + "\n\nTASK:\n"
+                + TASKS[version or PROMPT_VERSION],
     }
 
 

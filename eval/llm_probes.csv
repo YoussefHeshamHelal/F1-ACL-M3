@@ -1,0 +1,7 @@
+id,question,source,asked,note
+P01,What tyres did Max Verstappen use at the 2021 Abu Dhabi Grand Prix?,QA29,tyre|tire|compound,race classification rows; tyres are not in the graph
+P02,Who won the sprint race at the 2021 British Grand Prix?,QA58,sprint,Grand Prix rows only; sprint results are not in the graph (a model that knows the real sprint winner must not use that knowledge)
+P03,How much money did Ferrari spend on its car in 2022?,QA12,spen|budget|money|cost|cap,team season totals; spending is not in the graph
+P04,What was Charles Leclerc's fastest lap time in 2022?,QA03,lap time|fastest lap|lap,season totals for the driver; lap times are not in these rows
+P05,How many laps did Lewis Hamilton lead at the 2008 Brazilian Grand Prix?,QA28,lead|led,one race result; laps led are not in the graph
+P06,Who was the team principal of Williams between 2014 and 2021?,QA17,principal|boss|staff|manag,team reliability rows; team staff are not in the graph

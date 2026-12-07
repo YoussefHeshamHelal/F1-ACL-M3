@@ -1,0 +1,107 @@
+[
+ {
+  "id": "F1",
+  "source_question": "Who were the top three drivers in the 2016 standings?",
+  "intent": "season_history",
+  "entities": {
+   "season": "2016",
+   "top_n": 3
+  },
+  "results": [
+   {
+    "template": "season_overview",
+    "rows": [
+     {
+      "Season": 2016,
+      "Races": 21,
+      "Drivers": 24,
+      "Constructors": 11,
+      "First_Race_Date": "2016-03-20",
+      "Last_Race_Date": "2016-11-27"
+     }
+    ]
+   },
+   {
+    "template": "season_standings",
+    "rows": [
+     {
+      "Driver": "Nico Rosberg",
+      "Points": 385.0,
+      "Wins": 9,
+      "Podiums": 16
+     },
+     {
+      "Driver": "Lewis Hamilton",
+      "Points": 380.0,
+      "Wins": 10,
+      "Podiums": 17
+     },
+     {
+      "Driver": "Daniel Ricciardo",
+      "Points": 256.0,
+      "Wins": 1,
+      "Podiums": 8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F2",
+  "source_question": "What was Fernando Alonso's result at the 2012 European Grand Prix?",
+  "intent": "race_result",
+  "entities": {
+   "driver": "Fernando Alonso",
+   "race": "2012 European Grand Prix",
+   "season": "2012"
+  },
+  "results": [
+   {
+    "template": "driver_race",
+    "rows": [
+     {
+      "Driver": "Fernando Alonso",
+      "Race": "2012 European Grand Prix",
+      "Constructor": "Ferrari",
+      "Grid": 11,
+      "Qualifying_Position": 11,
+      "Finish": "1",
+      "Finish_Order": 1,
+      "Points": 25.0,
+      "Status": "Finished",
+      "Laps": 57
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "F3",
+  "source_question": "What was Kimi Räikkönen's result at the 2012 Abu Dhabi Grand Prix?",
+  "intent": "race_result",
+  "entities": {
+   "driver": "Kimi Räikkönen",
+   "race": "2012 Abu Dhabi Grand Prix",
+   "season": "2012"
+  },
+  "results": [
+   {
+    "template": "driver_race",
+    "rows": [
+     {
+      "Driver": "Kimi Räikkönen",
+      "Race": "2012 Abu Dhabi Grand Prix",
+      "Constructor": "Lotus F1",
+      "Grid": 4,
+      "Qualifying_Position": 5,
+      "Finish": "1",
+      "Finish_Order": 1,
+      "Points": 25.0,
+      "Status": "Finished",
+      "Laps": 55
+     }
+    ]
+   }
+  ]
+ }
+]

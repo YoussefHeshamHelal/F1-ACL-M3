@@ -75,7 +75,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 4076.8
+    "ms": 4174.7
    }
   ]
  },
@@ -132,7 +132,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.0
+    "ms": 8.8
    }
   ]
  },
@@ -189,7 +189,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 6.6
+    "ms": 7.0
    }
   ]
  },
@@ -246,7 +246,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 5.9
+    "ms": 6.5
    }
   ]
  },
@@ -303,7 +303,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 4.9
+    "ms": 6.6
    }
   ]
  },
@@ -360,7 +360,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 6.4
+    "ms": 9.9
    }
   ]
  },
@@ -417,7 +417,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.0
+    "ms": 7.1
    }
   ]
  },
@@ -491,7 +491,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.7
+    "ms": 10.3
    }
   ]
  },
@@ -534,7 +534,7 @@
     "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
     "rows": [],
     "subgraph_statements": null,
-    "ms": 5.8
+    "ms": 4.4
    }
   ]
  },
@@ -586,7 +586,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 47.2
+    "ms": 29.5
    }
   ]
  },
@@ -711,7 +711,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 32.3
+    "ms": 24.3
    }
   ]
  },
@@ -861,7 +861,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 28.4
+    "ms": 29.0
    }
   ]
  },
@@ -914,7 +914,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 21.8
+    "ms": 79.1
    }
   ]
  },
@@ -1086,7 +1086,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 36.3
+    "ms": 168.9
    }
   ]
  },
@@ -1236,7 +1236,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 32.1
+    "ms": 33.4
    }
   ]
  },
@@ -1289,7 +1289,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 96.8
+    "ms": 37.1
    }
   ]
  },
@@ -1348,7 +1348,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.8
+    "ms": 10.5
    }
   ]
  },
@@ -1419,7 +1419,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 25.8
+    "ms": 15.9
    }
   ]
  },
@@ -1495,7 +1495,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 41.8
+    "ms": 8.2
    }
   ]
  },
@@ -1573,7 +1573,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 15.1
+    "ms": 11.1
    }
   ]
  },
@@ -1817,7 +1817,7 @@
      "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
      "(Result)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 14.7
+    "ms": 12.7
    }
   ]
  },
@@ -1877,7 +1877,7 @@
      "(Result)-[:FOR_RACE]->(Race)",
      "(Result)-[:HAS_STATUS]->(Status)"
     ],
-    "ms": 11.3
+    "ms": 11.1
    }
   ]
  },
@@ -2121,7 +2121,7 @@
      "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
      "(Result)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 36.5
+    "ms": 34.8
    }
   ]
  },
@@ -2197,7 +2197,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 5.3
+    "ms": 6.1
    },
    {
     "template": "circuit_winners",
@@ -2242,7 +2242,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 5.9
+    "ms": 8.2
    }
   ]
  },
@@ -2295,7 +2295,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 5.0
+    "ms": 6.3
    },
    {
     "template": "circuit_winners",
@@ -2340,7 +2340,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.2
+    "ms": 8.4
    }
   ]
  },
@@ -2488,7 +2488,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.2
+    "ms": 7.7
    }
   ]
  },
@@ -2541,7 +2541,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 4.5
+    "ms": 5.1
    },
    {
     "template": "circuit_winners",
@@ -2586,7 +2586,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 6.0
+    "ms": 7.2
    }
   ]
  },
@@ -2833,7 +2833,7 @@
      "(Result)-[:BY_DRIVER]->(Driver)",
      "(Result)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 17.3
+    "ms": 17.2
    }
   ]
  },
@@ -2906,7 +2906,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.8
+    "ms": 12.8
    }
   ]
  },
@@ -2971,7 +2971,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 4.5
+    "ms": 7.2
    }
   ]
  },
@@ -3028,7 +3028,7 @@
      "(Result)-[:BY_DRIVER]->(Driver)",
      "(Result)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 8.9
+    "ms": 11.2
    }
   ]
  },
@@ -3084,7 +3084,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 5.3
+    "ms": 6.0
    }
   ]
  },
@@ -3131,7 +3131,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 4.0
+    "ms": 3.8
    },
    {
     "template": "pit_race_stops",
@@ -3218,7 +3218,7 @@
      "(PitStop)-[:BY_DRIVER]->(Driver)",
      "(PitStop)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 11.5
+    "ms": 11.3
    }
   ]
  },
@@ -3265,7 +3265,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 6.0
+    "ms": 7.4
    },
    {
     "template": "pit_season_fastest",
@@ -3316,7 +3316,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 79.8
+    "ms": 25.0
    }
   ]
  },
@@ -3373,7 +3373,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 23.2
+    "ms": 19.1
    },
    {
     "template": "pit_season_fastest",
@@ -3424,7 +3424,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 26.7
+    "ms": 22.8
    }
   ]
  },
@@ -3464,7 +3464,7 @@
     "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWITH ra, d, count(p) AS stops, min(p.milliseconds) AS best\nWITH ra, count(d) AS Drivers_Who_Stopped, sum(stops) AS Total_Stops,\n     round(avg(toFloat(stops)), 2) AS Avg_Stops_Per_Driver, max(stops) AS Most_Stops_By_One_Driver,\n     min(best) AS fastest_ms\nRETURN toString(ra.year) + ' ' + ra.name AS Race, Total_Stops, Drivers_Who_Stopped, Avg_Stops_Per_Driver,\n       Most_Stops_By_One_Driver, round(fastest_ms / 1000.0, 3) AS Fastest_Stop_s\nLIMIT 1",
     "rows": [],
     "subgraph_statements": null,
-    "ms": 5.5
+    "ms": 4.0
    },
    {
     "template": "pit_race_stops",
@@ -3477,7 +3477,7 @@
     "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nWHERE ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nRETURN d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor, p.stop AS Stop,\n       p.lap AS Lap, round(p.milliseconds / 1000.0, 3) AS Duration_s\nORDER BY p.milliseconds ASC, Driver ASC, Lap ASC\nLIMIT $top_n",
     "rows": [],
     "subgraph_statements": null,
-    "ms": 3.5
+    "ms": 3.8
    }
   ]
  },
@@ -3525,7 +3525,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.1
+    "ms": 8.0
    }
   ]
  },
@@ -3572,7 +3572,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 18.7
+    "ms": 34.5
    },
    {
     "template": "season_standings",
@@ -3646,7 +3646,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.4
+    "ms": 5.4
    }
   ]
  },
@@ -3693,7 +3693,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 85.6
+    "ms": 25.0
    },
    {
     "template": "season_standings",
@@ -3767,7 +3767,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 25.5
+    "ms": 4.8
    }
   ]
  },
@@ -4016,7 +4016,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 27.0
+    "ms": 20.2
    }
   ]
  },
@@ -4260,7 +4260,7 @@
      "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
      "(Result)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 11.3
+    "ms": 10.0
    }
   ]
  },
@@ -4504,7 +4504,7 @@
      "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
      "(Result)-[:FOR_RACE]->(Race)"
     ],
-    "ms": 11.2
+    "ms": 11.5
    }
   ]
  },
@@ -4551,7 +4551,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 28.1
+    "ms": 26.5
    },
    {
     "template": "season_standings",
@@ -4625,7 +4625,7 @@
      }
     ],
     "subgraph_statements": null,
-    "ms": 7.6
+    "ms": 6.4
    }
   ]
  },
@@ -4656,5 +4656,165 @@
   "error_stage": null,
   "detail": "",
   "results": []
+ },
+ {
+  "id": "QA61",
+  "conv": "C51",
+  "question": "What was Lando Norris's fastest pit stop in 2021?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "pit_stops",
+  "message": "",
+  "entities": {
+   "driver": "Lando Norris",
+   "season": "2021"
+  },
+  "cache": {
+   "intent": "pit_stops",
+   "driver": "Lando Norris",
+   "season": "2021"
+  },
+  "templates": [
+   "pit_season_drivers",
+   "pit_season_fastest"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "pit_season_drivers",
+    "params": {
+     "driver": 846,
+     "constructor": null,
+     "season_start": 2021,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nWITH d, ra, count(p) AS stops, min(p.milliseconds) AS best\nWITH d, count(ra) AS Races_With_Stops, sum(stops) AS Total_Stops,\n     round(avg(toFloat(stops)), 2) AS Avg_Stops_Per_Race, min(best) AS best\nRETURN d.forename + ' ' + d.surname AS Driver, Races_With_Stops, Total_Stops, Avg_Stops_Per_Race,\n       round(best / 1000.0, 3) AS Fastest_Stop_s\nORDER BY Total_Stops DESC, Driver ASC\nLIMIT 25",
+    "rows": [
+     {
+      "Driver": "Lando Norris",
+      "Races_With_Stops": 21,
+      "Total_Stops": 39,
+      "Avg_Stops_Per_Race": 1.86,
+      "Fastest_Stop_s": 15.866
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 207.3
+   },
+   {
+    "template": "pit_season_fastest",
+    "params": {
+     "driver": 846,
+     "constructor": null,
+     "top_n": 5,
+     "season_start": 2021,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nRETURN d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor, toString(ra.year) + ' ' + ra.name AS Race,\n       p.lap AS Lap, round(p.milliseconds / 1000.0, 3) AS Duration_s\nORDER BY p.milliseconds ASC, Driver ASC, Lap ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Race": "2021 Azerbaijan Grand Prix",
+      "Lap": 47,
+      "Duration_s": 15.866
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Race": "2021 São Paulo Grand Prix",
+      "Lap": 7,
+      "Duration_s": 17.673
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Race": "2021 São Paulo Grand Prix",
+      "Lap": 6,
+      "Duration_s": 17.719
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Race": "2021 São Paulo Grand Prix",
+      "Lap": 8,
+      "Duration_s": 19.176
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Race": "2021 Dutch Grand Prix",
+      "Lap": 42,
+      "Duration_s": 20.443
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 145.2
+   }
+  ]
+ },
+ {
+  "id": "QA62",
+  "conv": "C52",
+  "question": "Between Sebastian Vettel and Charles Leclerc, who finished ahead more often as Ferrari teammates?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "head_to_head",
+  "message": "",
+  "entities": {
+   "driver": "Sebastian Vettel",
+   "driver2": "Charles Leclerc",
+   "constructor": "Ferrari"
+  },
+  "cache": {
+   "intent": "head_to_head",
+   "driver": "Sebastian Vettel",
+   "driver2": "Charles Leclerc",
+   "constructor": "Ferrari"
+  },
+  "templates": [
+   "head_to_head"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "head_to_head",
+    "params": {
+     "driver": 20,
+     "driver2": 844,
+     "constructor": 6,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (a:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver2})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(ca:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (r2)-[:HAS_STATUS]->(st2:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded'])) AND NOT (st2.status = 'Did not prequalify' OR st2.status IN ['Did not qualify', '107% Rule'] OR (r2.grid = 0 AND st2.status IN ['Withdrew', 'Excluded']))\n  AND ($constructor IS NULL OR (ca.constructorId = $constructor AND cb.constructorId = $constructor))\nWITH a, b, ra, s, r, r2,\n     CASE WHEN ca = cb THEN ca.constructor_name ELSE 'Different teams' END AS Teams\nWITH a, b, Teams,\n     count(DISTINCT ra) AS Shared_Races,\n     count(CASE WHEN r.positionOrder < r2.positionOrder THEN 1 END) AS Driver_A_Ahead,\n     count(CASE WHEN r2.positionOrder < r.positionOrder THEN 1 END) AS Driver_B_Ahead,\n     sum(r.points) AS Driver_A_Points,\n     sum(r2.points) AS Driver_B_Points,\n     count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Driver_A_Podiums,\n     count(CASE WHEN r2.positionOrder <= 3 THEN 1 END) AS Driver_B_Podiums,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN a.forename + ' ' + a.surname AS Driver_A, b.forename + ' ' + b.surname AS Driver_B, Teams, Shared_Races,\n       Driver_A_Ahead, Driver_B_Ahead, Driver_A_Points, Driver_B_Points, Driver_A_Podiums, Driver_B_Podiums,\n       First_Season, Last_Season\nORDER BY Teams = 'Different teams', Shared_Races DESC\nLIMIT 10",
+    "rows": [
+     {
+      "Driver_A": "Sebastian Vettel",
+      "Driver_B": "Charles Leclerc",
+      "Teams": "Ferrari",
+      "Shared_Races": 38,
+      "Driver_A_Ahead": 17,
+      "Driver_B_Ahead": 21,
+      "Driver_A_Points": 273.0,
+      "Driver_B_Points": 362.0,
+      "Driver_A_Podiums": 10,
+      "Driver_B_Podiums": 12,
+      "First_Season": 2019,
+      "Last_Season": 2020
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 9.8
+   }
+  ]
  }
 ]

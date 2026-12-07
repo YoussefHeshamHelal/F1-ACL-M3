@@ -59,3 +59,5 @@ QA57,standard,Who set the fastest lap at the 2019 German Grand Prix?,ready,race_
 QA58,standard,Who was on the podium at the 2021 British Grand Prix?,ready,race_result,"{""race"": ""2021 British Grand Prix"", ""season"": ""2021""}",race_classification,True,True,,
 QA59,standard,How many drivers took part in the 2005 season?,ready,season_history,"{""season"": ""2005""}",season_overview;season_standings,True,True,,
 QA60,prediction,Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th,ready,podium_prediction,"{""driver"": ""Max Verstappen"", ""race"": ""2024 São Paulo Grand Prix"", ""season"": ""2024"", ""grid_position"": 17}",,,True,,
+QA61,standard,What was Lando Norris's fastest pit stop in 2021?,ready,pit_stops,"{""driver"": ""Lando Norris"", ""season"": ""2021""}",pit_season_drivers;pit_season_fastest,True,True,,
+QA62,standard,"Between Sebastian Vettel and Charles Leclerc, who finished ahead more often as Ferrari teammates?",ready,head_to_head,"{""driver"": ""Sebastian Vettel"", ""driver2"": ""Charles Leclerc"", ""constructor"": ""Ferrari""}",head_to_head,True,True,,
