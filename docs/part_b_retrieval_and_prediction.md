@@ -30,7 +30,7 @@ fact (brief section 6).
 
 Each intent is a family of questions (brief 2.a). For example, `driver_stats` answers points, wins,
 podiums, poles, starts, retirements, average finish and best finish, for a season, a range, a career, a
-circuit, a country or a Grand Prix name. The QA test set asks at least 4 different questions per intent.
+circuit, a country or a Grand Prix name. The QA test set asks at least 4 different questions per intent (for example `race_result`: the winner, one driver's finish, who retired, the podium, the fastest lap).
 
 Requirements checked by `tests/test_router.py` and the template checks:
 
@@ -41,8 +41,8 @@ Requirements checked by `tests/test_router.py` and the template checks:
   and season. `driver_performance` takes a driver with a circuit and seasons. `race_result` takes a race
   with a driver. `pit_stops` takes a race or season with a driver or team.
 * **At least 6 of 10 are new relative to the Milestone 2 queries.**
-  * New: `constructor_season_stats`, `race_result`, `circuit_facts`, `qualifying_grid`, `pit_stops`, and
-    most of `season_history` (overview, standings).
+  * New: `constructor_season_stats`, `race_result`, `circuit_facts`, `qualifying_grid`, `pit_stops`,
+    `podium_prediction`, and most of `season_history` (overview, standings). That makes 7 of the 11.
   * Generalised from a Milestone 2 query: `driver_performance` (queries 1 and 4), `constructor_reliability`
     (query 2), `head_to_head` (query 3) and `team_changes` (query 5).
 * **Out of scope and prediction.** `out_of_scope` gets the refusal message. `podium_prediction` goes to
@@ -212,22 +212,22 @@ features. It saves the contexts and the SHAP/LIME plots to `eval/results/`.
 
 ## 4. Question-answering test set and error analysis
 
-`eval/qa_test_set.csv` has **55 items in 45 conversations**:
+`eval/qa_test_set.csv` has **60 items in 50 conversations**:
 
 | Category | Items |
 |---|---|
-| Standard questions (every KG intent at least 4 times) | 30 |
+| Standard questions (every intent asked at least 4 different questions, not paraphrases) | 34 |
 | Ambiguous names (Hamilton, Schumacher, Senna, Verstappen) with the reply to the clarifying question | 10 |
 | Follow-ups ("And in 2020?", "What about Norris?", "he", the cache surviving an out-of-domain question) | 4 |
 | Out of scope (tyres, football, weather, sprint) | 5 |
 | Empty results (Norris in 2015, pit stops in 2008, a 2025 race) | 3 |
-| Prediction requests | 3 |
+| Prediction requests | 4 |
 
 `python -m eval.eval_qa` runs each conversation in its own session, as the app does. It checks each item
 stage by stage (intent, entity, query, retrieval) and saves the retrieved rows, which are the gold facts
 for Part C.
 
-**Result on the real graph: 53/55 pass.**
+**Result on the real graph: 58/60 pass.**
 
 | Stage | Failures | Example |
 |---|---|---|
@@ -296,3 +296,31 @@ the saved rows.
   for them.
 * **Equal-time ties.** "Fastest stop" lists show both stops of an equal time only if both fit within
   the limit.
+
+## 7. Requirement checklist (brief sections 2, 4 and 6, Member 2)
+
+| Brief requirement | Where it is met | Evidence |
+|---|---|---|
+| ≥ 10 intents, one in each table row, plus out-of-scope and prediction | 9 KG intents + `podium_prediction` + `out_of_scope` (section 1) | Part A label set |
+| ≥ 3 types cross two or more hops | 20 of 25 templates | `hops` field; `test_at_least_three_templates_cross_two_or_more_hops` |
+| ≥ 2 types take more than one entity | `head_to_head`, `driver_performance`, `race_result`, `pit_stops`, ... | QA items QA02, QA21, QA28 |
+| ≥ 6 of 10 new relative to Milestone 2 | 7 of 11 (section 1) | |
+| Each intent handles 4 different questions | ≥ 4 distinct questions per intent | `eval/qa_test_set.csv` |
+| Parameterised templates, never user text in Cypher | `retrieval/templates.py`, `retrieval/router.py` | `test_parameters_are_ids_and_numbers_never_user_text` |
+| Milestone 2 directions and conventions | unchanged schema | `test_relationship_directions_follow_milestone2`; graph counts unchanged |
+| Named columns; LIMIT or aggregation | every template | `test_template_ends_with_limit_or_aggregation` |
+| No rows → "no data", no language model | `Retrieval.has_data` / `NO_DATA_MESSAGE` | QA11, QA44 (no rows) |
+| Prediction input from the chat, gray defaults, editable | `prediction/prefill.py` (`source` per field) | `test_chat_prefill_uses_real_values_and_marks_the_message_values` |
+| Manual input: type, data-justified range, labels/units/help; refuse missing or out-of-range | `prediction/feature_info.py`, `PodiumModel.validate` | `test_missing_and_out_of_range_values_are_refused` |
+| Load saved model and preprocessing; no fitting | `models/podium/`, `prediction/model.py` | `test_reproduces_the_milestone1_check_values` |
+| Probability + class with the Milestone 1 threshold | `PodiumModel.predict` | threshold 0.3366 |
+| SHAP / LIME live, Milestone 1 setup | `PodiumModel.contributions`, `PodiumModel.lime` | `test_shap_adds_up_and_matches_the_notebook`, `test_lime_is_deterministic` |
+| Explanation context: values, top +/- contributions, global SHAP, pre-race graph facts (date strictly before) | `prediction/explain.py`, `pre_*` templates | `test_pre_race_calls_are_restricted_to_earlier_races`; explanation cases |
+| Explanation rules: up/down and how much, fan-readable, not causal, nothing invented | the prompt's TASK in `prediction/explain.py` | checked by Part C's fidelity and causal-language metrics |
+| ≥ 30 QA items incl. ambiguous, follow-ups, out-of-scope, empty; gold = template results at evaluation time | 60 items; `eval/results/qa_results.json` | 58/60 |
+| ≥ 5 explanation cases with a podium and a non-podium | 8 cases (3 / 5) | `eval/results/explanation_cases.json` |
+| Error analysis by stage | section 4 | intent 2, entity 0, query 0, retrieval 0 |
+
+The language-model call that writes the explanation text uses the same model client as the grounded
+answers (Part C): the models, the API key and the "API connection error" fallback are decided there.
+Until then, and whenever a call fails, `fallback_text` shows the same facts as sentences.

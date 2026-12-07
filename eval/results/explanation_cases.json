@@ -5,9 +5,9 @@
   "why": "Milestone 1 demonstration record (section 8.1): pole, predicted podium (0.7274), won",
   "actual_finish": "P1",
   "actual_podium": true,
-  "probability": 0.7274403905131138,
+  "probability": 0.727440390513114,
   "predicted_podium": true,
-  "shap_additivity_error": 3.3306690738754696e-16,
+  "shap_additivity_error": 1.1102230246251565e-16,
   "lime_fit_r2": 0.7642615401469167,
   "lime_shap_same_direction": [
    "9",
@@ -495,9 +495,9 @@
   "why": "Milestone 1 partial-record case (section 8.2): debut, predicted no podium (0.0066)",
   "actual_finish": "P15",
   "actual_podium": false,
-  "probability": 0.006645126389916041,
+  "probability": 0.006645126389916038,
   "predicted_podium": false,
-  "shap_additivity_error": 1.0668549377257364e-16,
+  "shap_additivity_error": 1.0408340855860843e-16,
   "lime_fit_r2": 0.09566453029624244,
   "lime_shap_same_direction": [
    "7",
@@ -719,10 +719,10 @@
   "why": "the brief's example; started P5 and won (a podium the model may miss)",
   "actual_finish": "P1",
   "actual_podium": true,
-  "probability": 0.23055127164773595,
+  "probability": 0.2305512716477359,
   "predicted_podium": false,
-  "shap_additivity_error": 3.0531133177191805e-16,
-  "lime_fit_r2": 0.5048202944803397,
+  "shap_additivity_error": 2.498001805406602e-16,
+  "lime_fit_r2": 0.5048202944803396,
   "lime_shap_same_direction": [
    "7",
    8
@@ -967,7 +967,7 @@
   "probability": 0.3256545327215861,
   "predicted_podium": false,
   "shap_additivity_error": 1.6653345369377348e-16,
-  "lime_fit_r2": 0.2954939993242607,
+  "lime_fit_r2": 0.29549399932426057,
   "lime_shap_same_direction": [
    "9",
    9
@@ -1678,9 +1678,9 @@
   "why": "pole in a training season (1988), retired; pre-1994 qualifying taken from the grid",
   "actual_finish": "Not classified (Collision), ranked P10",
   "actual_podium": false,
-  "probability": 0.7554114952658842,
+  "probability": 0.7554114952658844,
   "predicted_podium": true,
-  "shap_additivity_error": 9.992007221626409e-16,
+  "shap_additivity_error": 1.1102230246251565e-15,
   "lime_fit_r2": 0.7633546975200894,
   "lime_shap_same_direction": [
    "9",
