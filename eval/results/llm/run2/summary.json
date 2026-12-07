@@ -269,7 +269,7 @@
    "top3_named": 0.958,
    "direction_agreement": 1.0,
    "direction_checked": 41,
-   "faithfulness": 0.875,
+   "faithfulness": 1.0,
    "causal_preflag_rate": 0.0,
    "mean_latency_s": 1.945,
    "mean_input_tokens": 2283.625,

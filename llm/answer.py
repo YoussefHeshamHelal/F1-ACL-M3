@@ -175,9 +175,15 @@ def answer(client, model, ctx, style=DEFAULT_STYLE, version=DEFAULT_VERSION):
     """Ask one model; returns {"model", "style", "prompt", "result", "text", "fallback", "user_message"}.
 
     `text` is what the chat shows: the model's answer, or the direct reading when the call failed (then
-    `user_message` is "API connection error").
+    `user_message` is "API connection error"). With no retrieved rows no model is called and `text` is the
+    knowledge graph's "no data" message.
     """
     from llm.client import to_messages
+    if not any(r["rows"] for r in ctx["results"]):
+        # brief 2.b: no rows -> say so; the model is never asked to fill the gap
+        from retrieval.graph import NO_DATA_MESSAGE
+        return {"model": model, "style": style, "version": version, "prompt": None, "result": None,
+                "text": NO_DATA_MESSAGE, "fallback": False, "user_message": None}
     prompt = build_prompt(ctx, style, version)
     result = client.chat(model, to_messages(prompt))
     return {"model": model, "style": style, "version": version, "prompt": prompt, "result": result,

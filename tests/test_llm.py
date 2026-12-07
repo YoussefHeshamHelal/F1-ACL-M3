@@ -80,6 +80,23 @@ def test_failed_call_falls_back_to_the_direct_reading():
     assert "Podiums: 11" in out["text"] and "Charles Leclerc" in out["text"]
 
 
+def test_no_rows_means_no_model_call():
+    class Never:
+        def chat(self, *a, **k):
+            raise AssertionError("the model must not be called without rows")
+    empty = build_context("How many points did Norris score in 2015?", "driver_performance",
+                          {"driver": "Lando Norris", "season": "2015"}, [{"template": "driver_stats", "rows": []}])
+    out = answer(Never(), "openai/gpt-oss-120b", empty)
+    assert out["text"] == "The knowledge graph has no data for that question." and out["user_message"] is None
+
+
+def test_context_accepts_the_app_retrieval_objects():
+    from retrieval.graph import TemplateResult
+    tr = TemplateResult(name="driver_stats", intent="driver_performance", cypher="", params={},
+                        columns=list(RESULTS[0]["rows"][0]), rows=RESULTS[0]["rows"], scope=[], graphical=False)
+    assert build_context("q", "driver_performance", {}, [tr]) == build_context("q", "driver_performance", {}, RESULTS)
+
+
 def test_explanation_falls_back_to_the_part_b_text():
     from llm.explanation import explain
     with open(os.path.join(ROOT, "eval", "results", "explanation_cases.json"), encoding="utf-8") as handle:
@@ -120,7 +137,7 @@ def test_explanation_prompt_v1_is_the_saved_part_b_prompt_and_v2_changes_only_th
     with open(os.path.join(ROOT, "eval", "results", "explanation_cases.json"), encoding="utf-8") as handle:
         case = json.load(handle)[0]
     v1, v2 = explanation_prompt(case["context"], "v1"), explanation_prompt(case["context"], "v2")
-    assert v1 == case["prompt"]
+    assert case["prompt"] in (v1, v2)          # Part B saved v1; rerunning its cases would save the app's v2
     assert v1["system"] == v2["system"] and v1["user"].split("TASK:")[0] == v2["user"].split("TASK:")[0]
     assert "three features with the largest contributions" in v2["user"]
 
@@ -177,6 +194,7 @@ def test_faithfulness_catches_extra_numbers_and_names():
     assert M.faithfulness("Leclerc took seven wins.", ctx())[1] == ["seven"]
     assert M.faithfulness("The knowledge graph cannot compare the two drivers.", ctx())[0]
     assert not M.number_found(66.7 / 100, M.numbers("66%"))
+    assert [v for v, _ in M.numbers("7\u202f2024 races, a 1,635 Elo")] == [7.0, 2024.0, 1635.0]
 
 
 def test_possessives_and_other_forms_of_a_name_in_the_context_are_faithful():
@@ -209,6 +227,17 @@ def test_explanation_fidelity_and_causal_preflag():
 
 
 # --------------------------------------------------------------------------------------------- evaluation set
+def test_sheet_takes_four_different_questions_per_intent():
+    from eval.eval_llm import load_qa_items, question_kinds
+    qa = load_qa_items()
+    kinds = question_kinds(qa)
+    assert kinds["QA04"] == kinds["QA05"]           # "And in 2020?" asks the 2021 points question again
+    assert kinds["QA02"] != kinds["QA07"]           # wins at a circuit vs wins in a season
+    assert kinds["QA45"] == kinds["QA48"]           # team changes for two other seasons
+    for intent in {it["sheet_intent"] for it in qa}:
+        assert len({kinds[it["id"]] for it in qa if it["sheet_intent"] == intent}) >= 4, intent
+
+
 def test_every_qa_item_with_rows_has_gold_values():
     from eval.eval_llm import load_explanation_items, load_probe_items, load_qa_items
     qa = load_qa_items()

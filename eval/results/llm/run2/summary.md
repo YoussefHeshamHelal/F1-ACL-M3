@@ -22,7 +22,7 @@ Podium explanations:
 | model | prompt | called | api_failures | fidelity_precision | top3_named | direction_agreement | faithfulness | causal_preflag_rate | mean_latency_s | mean_input_tokens | mean_output_tokens |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | openai/gpt-oss-120b | v1 | 8 | 0 | 0.955 | 0.833 | 1.0 | 0.875 | 0.0 | 1.661 | 2262.625 | 545.875 |
-| openai/gpt-oss-120b | v2 | 8 | 0 | 0.903 | 0.958 | 1.0 | 0.875 | 0.0 | 1.945 | 2283.625 | 601.375 |
+| openai/gpt-oss-120b | v2 | 8 | 0 | 0.903 | 0.958 | 1.0 | 1.0 | 0.0 | 1.945 | 2283.625 | 601.375 |
 | openai/gpt-oss-20b | v1 | 8 | 0 | 0.941 | 0.75 | 1.0 | 0.875 | 0.0 | 0.789 | 2262.625 | 249.25 |
 | openai/gpt-oss-20b | v2 | 8 | 0 | 0.926 | 0.917 | 1.0 | 0.875 | 0.0 | 1.181 | 2283.625 | 467.875 |
 | qwen/qwen3.8-27b | v1 | 8 | 0 | 0.881 | 0.667 | 1.0 | 0.875 | 0.0 | 0.962 | 2577.5 | 197.75 |

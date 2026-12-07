@@ -22,7 +22,7 @@ from nlu.text import fold, norm_phrase
 
 # ------------------------------------------------------------------------------------------- numbers
 # thousands may be grouped with a comma or a thin / no-break space ("1 916.5"), never a normal space
-_NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:(?:,|\u202f|\u2009|\u00a0)\d{3})*(?:\.\d+)?")
+_NUM = re.compile(r"(?<![\w.])[-+]?(?:\d{1,3}(?:(?:,|\u202f|\u2009|\u00a0)\d{3}(?!\d))+|\d+)(?:\.\d+)?")
 _BENIGN = re.compile(r"formula\s*(1|one)\b|\bf1\b|\bone[-‑–\s]two\b|\b1[-‑–]2\b", re.I)
 WORD_NUMBERS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "

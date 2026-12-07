@@ -126,6 +126,21 @@ def load_explanation_items():
             for c in cases]
 
 
+def question_kinds(qa_items):
+    """What each QA item asks: its templates, its main gold rule (which column of which rows answers it) and
+    which entities it names. Two items with the same three ask the same question for other values
+    ("Which drivers switched teams for 2024?" after "... between 2020 and 2021?")."""
+    with open(os.path.join(ROOT, "eval", "llm_gold.json"), encoding="utf-8") as handle:
+        gold = json.load(handle)
+    out = {}
+    for it in qa_items:
+        g = gold[it["id"]]
+        rule = json.dumps((g.get("gold") or [g["kind"]])[0], sort_keys=True)     # the main asked value
+        out[it["id"]] = (tuple(r["template"] for r in it["results"]), rule,
+                         tuple(sorted(it["context"]["entities"])))
+    return out
+
+
 def pipeline_refusals():
     """Out-of-scope and empty questions: refused before any model is called (the same for all models)."""
     with open(os.path.join(RESULTS, "qa_results.json"), encoding="utf-8") as handle:
@@ -410,12 +425,14 @@ def write_outputs(run, rows, items):
 
 
 # =============================================================================================== sheet
-def write_sheet(run, rows, style, explain_version="v1"):
+def write_sheet(run, rows, style, explain_version="v1", question_kind=None):
     """The qualitative sheet: 4 items per intent (40), every model's answer, empty rater columns.
 
-    Items: the first four QA items of each knowledge-graph intent in id order, and the first four
-    explanation cases. Model order is shuffled per item (fixed seed) and the model ids are kept in a
-    separate key file, so the raters do not know which model wrote an answer.
+    Items: for each knowledge-graph intent, the first four QA items in id order that ask different
+    questions (a different template, gold rule or set of entities; "And in 2020?" after a 2021 points
+    question asks the same question again), and the first four explanation cases. Model order is
+    shuffled per item (fixed seed) and the model ids are kept in a separate key file, so the raters do not
+    know which model wrote an answer.
     """
     rng = random.Random(42)
     qa = defaultdict(list)
@@ -425,7 +442,11 @@ def write_sheet(run, rows, style, explain_version="v1"):
     expl = [r for r in rows if r["part"] == "explain" and r["style"] == explain_version]
     chosen = []
     for intent in SHEET_INTENTS:
-        ids = sorted({r["item"] for r in qa[intent]})[:4]
+        ids, kinds = [], set()
+        for i in sorted({r["item"] for r in qa[intent]}):
+            if question_kind[i] not in kinds and len(ids) < 4:    # 4 different questions, not one twice
+                ids.append(i)
+                kinds.add(question_kind[i])
         chosen += [(intent, i, [r for r in qa[intent] if r["item"] == i]) for i in ids]
     for i in sorted({r["item"] for r in expl})[:4]:
         chosen.append(("podium_prediction", i, [r for r in expl if r["item"] == i]))
@@ -501,7 +522,7 @@ def main(argv=None):
     rows = score(all_items, models, args.score_styles.split(","), args.version, client,
                  args.score_explain.split(","))
     if args.sheet:
-        write_sheet(args.run, rows, args.sheet, args.sheet_explain)
+        write_sheet(args.run, rows, args.sheet, args.sheet_explain, question_kinds(qa))
         return 0
     write_outputs(args.run, rows, all_items)
     missing = sum(not r["called"] for r in rows)

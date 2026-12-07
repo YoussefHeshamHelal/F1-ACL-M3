@@ -66,7 +66,7 @@ unnamed entities were kept from it; for an answer to a clarifying question, the 
 reply ("Lewis"); the detected intent; the extracted entities (as shown in the interface); every template
 result with a one-line description of what it answers, its columns and its rows; and the scope notes of
 those templates (Part B, `retrieval/definitions.py`). Rows are sent as a column list plus value lists, which
-is about 40% fewer tokens than one dictionary per row. Long decimals are rounded to 3 places.
+takes about 40% fewer characters for the rows than one dictionary per row (12% of the whole context). Long decimals are rounded to 3 places.
 
 Example (QA05, the follow-up "And in 2020?" after "Points scored by Max Verstappen in 2021"):
 
@@ -144,7 +144,7 @@ prompt style reads identical rows:
 
 | Part | Items | Source |
 |---|---|---|
-| Grounded answers | 45 QA items: every QA test item that reached retrieval with rows (10 driver, 5 team, 4 reliability, 4 head-to-head, 5 race, 4 circuit, 5 qualifying, 4 pit stops, 5 season) | `eval/results/qa_results.json` (Part B; the gold facts are "the results returned by the correct template at evaluation time") |
+| Grounded answers | 45 QA items: every QA test item that reached retrieval with rows (8 driver, 5 team, 4 reliability, 5 head-to-head including QA24, 5 race, 4 circuit, 5 qualifying, 4 pit stops, 5 season) | `eval/results/qa_results.json` (Part B; the gold facts are "the results returned by the correct template at evaluation time") |
 | Insufficient context | 6 probes + QA24 | `eval/llm_probes.csv`: the rows of a QA item under a question they cannot answer (tyres, a sprint winner, team spending, a lap time, laps led, a team principal). QA24 is kept as the pipeline produced it: Senna's career only, for a Senna-vs-Prost question. |
 | Podium explanations | 8 cases (3 predicted podiums, 5 not) | Part B's `eval/results/explanation_cases.json` |
 
@@ -182,16 +182,16 @@ repeats a call and every number can be recomputed with `--score-only`.
 
 Grounded answers, 51 items per model and style (45 QA + 6 probes); no call failed:
 
-| Model | Style | Correct | Fact recall | Faithful | Refusal without invention | Non-answers | Latency (s) | Input tokens | Output tokens |
-|---|---|---|---|---|---|---|---|---|---|
-| gpt-oss-120b | zero | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0.75 | 702 | 101 |
-| gpt-oss-120b | few | 0.977 | 0.989 | 1.000 | 1.000 | 0 | 0.78 | 1698 | 111 |
-| gpt-oss-20b | zero | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0.60 | 702 | 108 |
-| gpt-oss-20b | few | 0.295 | 0.295 | 1.000 | 0.143 | 36 | 0.55 | 1698 | 80 |
-| qwen3.8-27b | zero | 0.932 | 0.956 | 0.961 | 1.000 | 0 | 0.88 | 696 | 67 |
-| qwen3.8-27b | few | 0.955 | 0.979 | 0.980 | 1.000 | 0 | 0.66 | 1799 | 68 |
-| allam-2-7b | zero | 0.705 | 0.783 | 0.725 | 0.571 | 0 | 0.45 | 773 | 93 |
-| allam-2-7b | few | 0.341 | 0.428 | 0.235 | 0.143 | 0 | 0.48 | 2062 | 101 |
+| Model | Style | Correct | Fact recall | Faithful | Refusal | Refusal without invention | Non-answers | Latency (s) | Input tokens | Output tokens |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-120b | zero | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0.75 | 702 | 101 |
+| gpt-oss-120b | few | 0.977 | 0.989 | 1.000 | 1.000 | 1.000 | 0 | 0.78 | 1698 | 111 |
+| gpt-oss-20b | zero | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0.60 | 702 | 108 |
+| gpt-oss-20b | few | 0.295 | 0.295 | 1.000 | 0.143 | 0.143 | 36 | 0.55 | 1698 | 80 |
+| qwen3.8-27b | zero | 0.932 | 0.956 | 0.961 | 1.000 | 1.000 | 0 | 0.88 | 696 | 67 |
+| qwen3.8-27b | few | 0.955 | 0.979 | 0.980 | 1.000 | 1.000 | 0 | 0.66 | 1799 | 68 |
+| allam-2-7b | zero | 0.705 | 0.783 | 0.725 | 0.857 | 0.571 | 0 | 0.45 | 773 | 93 |
+| allam-2-7b | few | 0.341 | 0.428 | 0.235 | 0.429 | 0.143 | 0 | 0.48 | 2062 | 101 |
 
 Podium explanations, 8 cases per model (Part B's prompt):
 
@@ -206,8 +206,10 @@ Podium explanations, 8 cases per model (Part B's prompt):
 
 * **gpt-oss-120b and gpt-oss-20b** answered every zero-shot question correctly and faithfully and refused
   every insufficient item without inventing anything.
-* **qwen3.8-27b** is close behind. Its misses add things up even though the task forbids it: "a combined
-  total of 89 pit stops" for Red Bull 2022 (the rows give 47 and 42), "78 Grand Prix races" at US circuits.
+* **qwen3.8-27b** is close behind. Two of its three misses add things up even though the task forbids it:
+  "a combined total of 89 pit stops" for Red Bull 2022 (the rows give 47 and 42) and "78 Grand Prix races" at
+  US circuits (also naming only 3 of the 12 circuits). The third (QA22) gives "75 of their 100 shared starts"
+  without the 25 for Bottas, which the strict rule counts as incomplete.
 * **allam-2-7b** (7B, 4K context) misreads and invents: it says Leclerc had "1 podium" in 2022 (the rows
   say 11), names Tsunoda for Piastri's fastest stop, adds "Alex Albon" to the Abu Dhabi 2021 retirements,
   and on the sprint probe invents a sprint result with "Renault". One of its explanations repeats the same
@@ -272,13 +274,13 @@ the rules are unchanged (`prediction/explain.py`, `TASK_V2`).
 
 | Model | Top 3 named: v1 → v2 | Fidelity precision | Faithful | Direction agreement | Output tokens |
 |---|---|---|---|---|---|
-| gpt-oss-120b | 0.833 → 0.958 | 0.955 → 0.903 | 0.875 → 0.875 | 1.000 → 1.000 | 546 → 601 |
+| gpt-oss-120b | 0.833 → 0.958 | 0.955 → 0.903 | 0.875 → 1.000 | 1.000 → 1.000 | 546 → 601 |
 | gpt-oss-20b | 0.750 → 0.917 | 0.941 → 0.926 | 0.875 → 0.875 | 1.000 → 1.000 | 249 → 468 |
 | qwen3.8-27b | 0.667 → 1.000 | 0.881 → 0.948 | 0.875 → 1.000 | 1.000 → 1.000 | 198 → 200 |
 | allam-2-7b | 0.167 → 0.250 | 0.950 → 0.688 | 0.375 → 0.250 | 1.000 →  | 465 → 461 |
 
 * **Top 3 named improves for every model** (mean 0.604 → 0.781), and qwen names all three in 8 of 8 cases.
-* qwen also adds nothing in all 8 (faithful 0.875 → 1.000).
+* qwen and gpt-oss-120b add nothing in all 8 (faithful 0.875 → 1.000).
 * The cost: gpt-oss-120b's precision drops slightly (0.955 → 0.903) because it now lists more features, and
   gpt-oss-20b writes almost twice as many tokens. ALLaM gets worse on precision and faithfulness; its
   direction could not be checked because it no longer said which way a feature pushed.
@@ -331,9 +333,12 @@ every compared model to the 4 questions per intent (40 in total). The script pri
 are filled in by hand."
 
 * `python -m eval.eval_llm --run run2 --sheet zero --sheet-explain v2` prints the 40 items and
-  writes `eval/results/llm/run2/qualitative_sheet.csv`: for each of the 9 knowledge-graph intents its first 4
-  QA items in id order, and the first 4 explanation cases (2 predicted podiums, 2 not), each with all four
-  models' answers in the deployed style: **160 answers**.
+  writes `eval/results/llm/run2/qualitative_sheet.csv`: for each of the 9 knowledge-graph intents the first 4
+  QA items in id order that ask **different** questions (an item with the same templates, main gold column
+  and entities as an earlier one asks the same question for other values, e.g. "And in 2020?" after the 2021
+  points question, so it is skipped), and the first 4 explanation cases (2 predicted podiums, 2 not), each
+  with all four models' answers in the deployed settings (zero-shot answers, explanation prompt v2):
+  **160 answers**.
 * The answers of one item appear in a shuffled order as A-D; which model wrote which is in a separate file,
   `qualitative_sheet_key.csv`, so the raters do not know the model.
 * Columns to fill: `fluency_rater1`, `fluency_rater2` (1 = hard to read or broken, 3 = understandable but
@@ -350,7 +355,7 @@ are filled in by hand."
 | 1 | **Four Groq models**: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b, allam-2-7b | "at least three models ... Mix families and sizes"; free tiers are enough | These were the four chat models the project key could use (the Llama models were not). Three families, 7B-120B. ALLaM's 4K context was accepted: a prompt that does not fit would be recorded as a failed call, never trimmed (none failed). |
 | 2 | **Statistics-desk persona** | "highly recommended to change the persona to a more meaningful one" | It names the audience (fans), the source (the records given) and the manner (short, exact), and matches Part B's explanation persona. |
 | 3 | **Compact JSON context with scope notes** | Context: "the user's question, the detected intent, the extracted entities, and the results"; task: "state the scope" | Everything the brief lists, plus the template's one-line description and its scope notes, so the scope sentence has a source. For follow-ups and clarifications the earlier question is included, so "And in 2020?" can be answered. |
-| 4 | **No model call without rows** | "If the query returns no rows, say that the knowledge graph has no data ... Do not ask the language model to fill the gap" | A model with nothing to ground on can only invent. Out-of-scope questions are refused before retrieval (Part A). |
+| 4 | **No model call without rows** | "If the query returns no rows, say that the knowledge graph has no data ... Do not ask the language model to fill the gap" | A model with nothing to ground on can only invent. `llm.answer.answer()` returns the no-data message without calling a model when no template returned a row (tested), and out-of-scope questions are refused before retrieval (Part A). |
 | 5 | **Three worked examples from real rows, one of them a "not in the results" case** | "with and without worked example answers in the prompt" | One example per behaviour the task asks for; not evaluated questions; checked for faithfulness. |
 | 6 | **Gold values read from the rows; only the answering column is written down** | "The gold facts are the results returned by the correct template at evaluation time, not hand-written numbers" | Writing numbers by hand is exactly what the brief rules out. Choosing the column (e.g. `Podiums` for "how many podiums") is the only hand step. |
 | 7 | **Strict faithfulness**: a derived total or difference counts as an added count | "Do not add a count or a name that is not in the context" | A sum is not in the context, and the task line forbids it; it is also where arithmetic mistakes would hide. |
@@ -370,7 +375,8 @@ are filled in by hand."
 3. **Number formats.** Thousands written with a thin space ("1 916.5") were read as two numbers; "one‑two
    finishes" with a non-breaking hyphen was read as the count "two"; "the two drivers" was read as an added
    count; and 10.1 for a contribution of 0.1015 was flagged although it is that value rounded at a tie. Thin
-   and no-break spaces are now thousands separators (normal spaces are not), all hyphen forms are accepted, a
+   and no-break spaces are now thousands separators (normal spaces are not, and only before exactly three
+   digits, because some models also use a narrow space between words: "7 2024 races"), all hyphen forms are accepted, a
    number word counts only when it counts something ("seven wins"), and a number is accepted when it is
    within half a unit of its last digit of a context value.
 4. **Explanation aliases that matched the wrong words**: "Elo" inside "below", the warning "the season value
