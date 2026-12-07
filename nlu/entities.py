@@ -45,7 +45,7 @@ REQUIRED = {
     "head_to_head": ["driver", "driver2"],
     "race_result": ["race"],
     "circuit_facts": ["circuit|country"],
-    "qualifying_grid": ["race|driver"],
+    "qualifying_grid": ["race|driver|season"],
     "pit_stops": ["race|season"],
     "season_history": ["season"],
     "podium_prediction": ["driver"],
@@ -666,8 +666,9 @@ def _missing(req, intent, s, race_names, gaz):
         return Clarification("missing", "constructor|season", f"Which team, or which season? {data}")
     if req == "circuit|country":
         return Clarification("missing", "circuit", "Which circuit (or country) do you mean?")
-    if req == "race|driver":
-        return Clarification("missing", "race|driver", "Which race (Grand Prix and year) or which driver do you mean?")
+    if req == "race|driver|season":
+        return Clarification("missing", "race|driver|season",
+                             "Which race (Grand Prix and year), which driver or which season do you mean?")
     if req == "race|season":
         return Clarification("missing", "race|season", "Which race or season? Pit-stop data starts in 2011.")
     return Clarification("missing", req, "Could you give a bit more detail?")

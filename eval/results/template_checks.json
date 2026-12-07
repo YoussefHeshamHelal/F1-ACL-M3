@@ -1,0 +1,2106 @@
+{
+ "passed": true,
+ "failures": 0,
+ "checks": [
+  {
+   "case": "brief_hamilton_silverstone",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 1,
+    "circuit": 9,
+    "circuit_ids": null,
+    "race_names": null,
+    "season_start": 1950,
+    "season_end": 2019,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 9.2,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Races_Started": 13,
+     "Points": 206.0,
+     "Wins": 6,
+     "Podiums": 9,
+     "Poles": 6,
+     "Not_Classified": 0,
+     "Avg_Finish": 3.46,
+     "Best_Finish": 1,
+     "First_Season": 2007,
+     "Last_Season": 2019
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "leclerc_2022",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 844,
+    "circuit": null,
+    "circuit_ids": null,
+    "race_names": null,
+    "season_start": 2022,
+    "season_end": 2022,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 6.8,
+   "first_rows": [
+    {
+     "Driver": "Charles Leclerc",
+     "Races_Started": 22,
+     "Points": 291.0,
+     "Wins": 3,
+     "Podiums": 11,
+     "Poles": 9,
+     "Not_Classified": 3,
+     "Avg_Finish": 5.5,
+     "Best_Finish": 1,
+     "First_Season": 2022,
+     "Last_Season": 2022
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "verstappen_career",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 830,
+    "circuit": null,
+    "circuit_ids": null,
+    "race_names": null,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 9.4,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Races_Started": 209,
+     "Points": 2912.5,
+     "Wins": 63,
+     "Podiums": 112,
+     "Poles": 40,
+     "Not_Classified": 32,
+     "Avg_Finish": 5.65,
+     "Best_Finish": 1,
+     "First_Season": 2015,
+     "Last_Season": 2024
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "fangio_1950s_with_indy_years",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 579,
+    "circuit": null,
+    "circuit_ids": null,
+    "race_names": null,
+    "season_start": 1950,
+    "season_end": 1959,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 5.7,
+   "first_rows": [
+    {
+     "Driver": "Juan Fangio",
+     "Races_Started": 51,
+     "Points": 279.14,
+     "Wins": 24,
+     "Podiums": 35,
+     "Poles": 29,
+     "Not_Classified": 14,
+     "Avg_Finish": 4.79,
+     "Best_Finish": 1,
+     "First_Season": 1950,
+     "Last_Season": 1958
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "hamilton_in_uk_country",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 1,
+    "circuit": null,
+    "circuit_ids": [
+     9,
+     31,
+     38,
+     58
+    ],
+    "race_names": null,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 9.1,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Races_Started": 19,
+     "Points": 331.0,
+     "Wins": 9,
+     "Podiums": 15,
+     "Poles": 7,
+     "Not_Classified": 0,
+     "Avg_Finish": 2.95,
+     "Best_Finish": 1,
+     "First_Season": 2007,
+     "Last_Season": 2024
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "hamilton_brazil_gp_name_renames",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 1,
+    "circuit": null,
+    "circuit_ids": null,
+    "race_names": [
+     "Brazilian Grand Prix",
+     "S\u00e3o Paulo Grand Prix"
+    ],
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 8.6,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Races_Started": 17,
+     "Points": 178.0,
+     "Wins": 3,
+     "Podiums": 7,
+     "Poles": 3,
+     "Not_Classified": 2,
+     "Avg_Finish": 6.35,
+     "Best_Finish": 1,
+     "First_Season": 2007,
+     "Last_Season": 2024
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "norris_abu_dhabi_2024",
+   "intent": "driver_performance",
+   "template": "driver_race",
+   "params": {
+    "driver": 846,
+    "race": 1144
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 12.0,
+   "first_rows": [
+    {
+     "Driver": "Lando Norris",
+     "Race": "2024 Abu Dhabi Grand Prix",
+     "Constructor": "McLaren",
+     "Grid": 1,
+     "Qualifying_Position": 1,
+     "Finish": "1",
+     "Finish_Order": 1,
+     "Points": 25.0,
+     "Status": "Finished",
+     "Laps": 58
+    }
+   ],
+   "subgraph_statements": [
+    "(Race)-[:AT_CIRCUIT]->(Circuit)",
+    "(Race)-[:IN_SEASON]->(Season)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+    "(Result)-[:FOR_RACE]->(Race)",
+    "(Result)-[:HAS_STATUS]->(Status)"
+   ]
+  },
+  {
+   "case": "norris_before_debut_empty",
+   "intent": "driver_performance",
+   "template": "driver_stats",
+   "params": {
+    "driver": 846,
+    "circuit": null,
+    "circuit_ids": null,
+    "race_names": null,
+    "season_start": 2010,
+    "season_end": 2010,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 0,
+   "ms": 7.0,
+   "first_rows": [],
+   "subgraph_statements": null
+  },
+  {
+   "case": "mclaren_2024",
+   "intent": "constructor_season_stats",
+   "template": "constructor_stats",
+   "params": {
+    "constructor": 1,
+    "season_start": 2024,
+    "season_end": 2024,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 23.8,
+   "first_rows": [
+    {
+     "Constructor": "McLaren",
+     "Races": 24,
+     "Points": 609.0,
+     "Wins": 6,
+     "Podiums": 21,
+     "One_Two_Finishes": 1,
+     "Best_Finish": 1,
+     "First_Season": 2024,
+     "Last_Season": 2024
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "ranking_1988",
+   "intent": "constructor_season_stats",
+   "template": "constructor_ranking",
+   "params": {
+    "constructor": null,
+    "top_n": 10,
+    "season_start": 1988,
+    "season_end": 1988,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 10,
+   "ms": 25.6,
+   "first_rows": [
+    {
+     "Constructor": "McLaren",
+     "Races": 16,
+     "Points": 199.0,
+     "Wins": 15,
+     "Podiums": 25,
+     "One_Two_Finishes": 10,
+     "Best_Finish": 1,
+     "First_Season": 1988,
+     "Last_Season": 1988
+    },
+    {
+     "Constructor": "Ferrari",
+     "Races": 16,
+     "Points": 65.0,
+     "Wins": 1,
+     "Podiums": 8,
+     "One_Two_Finishes": 1,
+     "Best_Finish": 1,
+     "First_Season": 1988,
+     "Last_Season": 1988
+    },
+    {
+     "Constructor": "Benetton",
+     "Races": 16,
+     "Points": 39.0,
+     "Wins": 0,
+     "Podiums": 7,
+     "One_Two_Finishes": 0,
+     "Best_Finish": 3,
+     "First_Season": 1988,
+     "Last_Season": 1988
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "ranking_2021_top3",
+   "intent": "constructor_season_stats",
+   "template": "constructor_ranking",
+   "params": {
+    "constructor": null,
+    "top_n": 3,
+    "season_start": 2021,
+    "season_end": 2021,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 3,
+   "ms": 25.4,
+   "first_rows": [
+    {
+     "Constructor": "Mercedes",
+     "Races": 22,
+     "Points": 604.5,
+     "Wins": 9,
+     "Podiums": 28,
+     "One_Two_Finishes": 0,
+     "Best_Finish": 1,
+     "First_Season": 2021,
+     "Last_Season": 2021
+    },
+    {
+     "Constructor": "Red Bull",
+     "Races": 22,
+     "Points": 578.5,
+     "Wins": 11,
+     "Podiums": 23,
+     "One_Two_Finishes": 0,
+     "Best_Finish": 1,
+     "First_Season": 2021,
+     "Last_Season": 2021
+    },
+    {
+     "Constructor": "Ferrari",
+     "Races": 22,
+     "Points": 322.5,
+     "Wins": 0,
+     "Podiums": 5,
+     "One_Two_Finishes": 0,
+     "Best_Finish": 2,
+     "First_Season": 2021,
+     "Last_Season": 2021
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_williams_reliability",
+   "intent": "constructor_reliability",
+   "template": "reliability_team",
+   "params": {
+    "constructor": 3,
+    "min_starts": 1,
+    "season_start": 2014,
+    "season_end": 2021,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 27.3,
+   "first_rows": [
+    {
+     "Constructor": "Williams",
+     "Starts": 319,
+     "Classified": 266,
+     "Not_Classified": 53,
+     "Mechanical_Failures": 24,
+     "Classified_Rate": 0.834,
+     "Mechanical_Failure_Rate": 0.075,
+     "First_Season": 2014,
+     "Last_Season": 2021
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "reliability_ranking_2014_2021",
+   "intent": "constructor_reliability",
+   "template": "reliability_ranking",
+   "params": {
+    "constructor": null,
+    "min_starts": 40,
+    "season_start": 2014,
+    "season_end": 2021,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 17,
+   "ms": 52.6,
+   "first_rows": [
+    {
+     "Constructor": "Mercedes",
+     "Starts": 320,
+     "Classified": 298,
+     "Not_Classified": 22,
+     "Mechanical_Failures": 13,
+     "Classified_Rate": 0.931,
+     "Mechanical_Failure_Rate": 0.041,
+     "First_Season": 2014,
+     "Last_Season": 2021
+    },
+    {
+     "Constructor": "Alfa Romeo",
+     "Starts": 120,
+     "Classified": 109,
+     "Not_Classified": 11,
+     "Mechanical_Failures": 5,
+     "Classified_Rate": 0.908,
+     "Mechanical_Failure_Rate": 0.042,
+     "First_Season": 2019,
+     "Last_Season": 2021
+    },
+    {
+     "Constructor": "Alpine F1 Team",
+     "Starts": 44,
+     "Classified": 39,
+     "Not_Classified": 5,
+     "Mechanical_Failures": 4,
+     "Classified_Rate": 0.886,
+     "Mechanical_Failure_Rate": 0.091,
+     "First_Season": 2021,
+     "Last_Season": 2021
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "reliability_ranking_2023",
+   "intent": "constructor_reliability",
+   "template": "reliability_ranking",
+   "params": {
+    "constructor": null,
+    "min_starts": 10,
+    "season_start": 2023,
+    "season_end": 2023,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 10,
+   "ms": 45.5,
+   "first_rows": [
+    {
+     "Constructor": "Red Bull",
+     "Starts": 44,
+     "Classified": 42,
+     "Not_Classified": 2,
+     "Mechanical_Failures": 0,
+     "Classified_Rate": 0.955,
+     "Mechanical_Failure_Rate": 0.0,
+     "First_Season": 2023,
+     "Last_Season": 2023
+    },
+    {
+     "Constructor": "McLaren",
+     "Starts": 44,
+     "Classified": 40,
+     "Not_Classified": 4,
+     "Mechanical_Failures": 2,
+     "Classified_Rate": 0.909,
+     "Mechanical_Failure_Rate": 0.045,
+     "First_Season": 2023,
+     "Last_Season": 2023
+    },
+    {
+     "Constructor": "AlphaTauri",
+     "Starts": 44,
+     "Classified": 39,
+     "Not_Classified": 5,
+     "Mechanical_Failures": 2,
+     "Classified_Rate": 0.886,
+     "Mechanical_Failure_Rate": 0.045,
+     "First_Season": 2023,
+     "Last_Season": 2023
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_norris_ricciardo_mclaren",
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "params": {
+    "driver": 846,
+    "driver2": 817,
+    "constructor": 1,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 10.2,
+   "first_rows": [
+    {
+     "Driver_A": "Lando Norris",
+     "Driver_B": "Daniel Ricciardo",
+     "Teams": "McLaren",
+     "Shared_Races": 44,
+     "Driver_A_Ahead": 32,
+     "Driver_B_Ahead": 12,
+     "Driver_A_Points": 276.0,
+     "Driver_B_Points": 148.0,
+     "Driver_A_Podiums": 5,
+     "Driver_B_Podiums": 1,
+     "First_Season": 2021,
+     "Last_Season": 2022
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "hamilton_bottas_m2_q3",
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "params": {
+    "driver": 1,
+    "driver2": 822,
+    "constructor": null,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 2,
+   "ms": 17.2,
+   "first_rows": [
+    {
+     "Driver_A": "Lewis Hamilton",
+     "Driver_B": "Valtteri Bottas",
+     "Teams": "Mercedes",
+     "Shared_Races": 100,
+     "Driver_A_Ahead": 75,
+     "Driver_B_Ahead": 25,
+     "Driver_A_Points": 1916.5,
+     "Driver_B_Points": 1316.0,
+     "Driver_A_Podiums": 78,
+     "Driver_B_Podiums": 58,
+     "First_Season": 2017,
+     "Last_Season": 2021
+    },
+    {
+     "Driver_A": "Lewis Hamilton",
+     "Driver_B": "Valtteri Bottas",
+     "Teams": "Different teams",
+     "Shared_Races": 145,
+     "Driver_A_Ahead": 129,
+     "Driver_B_Ahead": 16,
+     "Driver_A_Points": 1966.0,
+     "Driver_B_Points": 468.0,
+     "Driver_A_Podiums": 74,
+     "Driver_B_Podiums": 9,
+     "First_Season": 2013,
+     "Last_Season": 2024
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "senna_prost_all",
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "params": {
+    "driver": 102,
+    "driver2": 117,
+    "constructor": null,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 2,
+   "ms": 14.3,
+   "first_rows": [
+    {
+     "Driver_A": "Ayrton Senna",
+     "Driver_B": "Alain Prost",
+     "Teams": "McLaren",
+     "Shared_Races": 32,
+     "Driver_A_Ahead": 19,
+     "Driver_B_Ahead": 13,
+     "Driver_A_Points": 154.0,
+     "Driver_B_Points": 186.0,
+     "Driver_A_Podiums": 18,
+     "Driver_B_Podiums": 25,
+     "First_Season": 1988,
+     "Last_Season": 1989
+    },
+    {
+     "Driver_A": "Ayrton Senna",
+     "Driver_B": "Alain Prost",
+     "Teams": "Different teams",
+     "Shared_Races": 109,
+     "Driver_A_Ahead": 51,
+     "Driver_B_Ahead": 58,
+     "Driver_A_Points": 405.0,
+     "Driver_B_Points": 464.5,
+     "Driver_A_Podiums": 54,
+     "Driver_B_Podiums": 63,
+     "First_Season": 1984,
+     "Last_Season": 1993
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_german_gp_2019",
+   "intent": "race_result",
+   "template": "race_classification",
+   "params": {
+    "race": 1020,
+    "top_n": 30
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 20,
+   "ms": 17.4,
+   "first_rows": [
+    {
+     "Finish_Order": 1,
+     "Finish": "1",
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Grid": 2,
+     "Points": 26.0,
+     "Status": "Finished",
+     "Fastest_Lap": "1:16.645"
+    },
+    {
+     "Finish_Order": 2,
+     "Finish": "2",
+     "Driver": "Sebastian Vettel",
+     "Constructor": "Ferrari",
+     "Grid": 20,
+     "Points": 18.0,
+     "Status": "Finished",
+     "Fastest_Lap": null
+    },
+    {
+     "Finish_Order": 3,
+     "Finish": "3",
+     "Driver": "Daniil Kvyat",
+     "Constructor": "Toro Rosso",
+     "Grid": 14,
+     "Points": 15.0,
+     "Status": "Finished",
+     "Fastest_Lap": null
+    }
+   ],
+   "subgraph_statements": [
+    "(Race)-[:AT_CIRCUIT]->(Circuit)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+    "(Result)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "indy_500_1950_top5",
+   "intent": "race_result",
+   "template": "race_classification",
+   "params": {
+    "race": 835,
+    "top_n": 5
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 5,
+   "ms": 15.2,
+   "first_rows": [
+    {
+     "Finish_Order": 1,
+     "Finish": "1",
+     "Driver": "Johnnie Parsons",
+     "Constructor": "Kurtis Kraft",
+     "Grid": 5,
+     "Points": 9.0,
+     "Status": "Finished",
+     "Fastest_Lap": null
+    },
+    {
+     "Finish_Order": 2,
+     "Finish": "2",
+     "Driver": "Bill Holland",
+     "Constructor": "Deidt",
+     "Grid": 10,
+     "Points": 6.0,
+     "Status": "+1 Lap",
+     "Fastest_Lap": null
+    },
+    {
+     "Finish_Order": 3,
+     "Finish": "3",
+     "Driver": "Mauri Rose",
+     "Constructor": "Deidt",
+     "Grid": 3,
+     "Points": 4.0,
+     "Status": "+1 Lap",
+     "Fastest_Lap": null
+    }
+   ],
+   "subgraph_statements": [
+    "(Race)-[:AT_CIRCUIT]->(Circuit)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+    "(Result)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "hamilton_brazil_2008",
+   "intent": "race_result",
+   "template": "driver_race",
+   "params": {
+    "driver": 1,
+    "race": 35
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 14.9,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Race": "2008 Brazilian Grand Prix",
+     "Constructor": "McLaren",
+     "Grid": 4,
+     "Qualifying_Position": 4,
+     "Finish": "5",
+     "Finish_Order": 5,
+     "Points": 4.0,
+     "Status": "Finished",
+     "Laps": 71
+    }
+   ],
+   "subgraph_statements": [
+    "(Race)-[:AT_CIRCUIT]->(Circuit)",
+    "(Race)-[:IN_SEASON]->(Season)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+    "(Result)-[:FOR_RACE]->(Race)",
+    "(Result)-[:HAS_STATUS]->(Status)"
+   ]
+  },
+  {
+   "case": "monza_info",
+   "intent": "circuit_facts",
+   "template": "circuit_info",
+   "params": {
+    "circuit": 14,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 7.9,
+   "first_rows": [
+    {
+     "Circuit": "Autodromo Nazionale di Monza",
+     "Location": "Monza",
+     "Country": "Italy",
+     "Latitude": 45.6156,
+     "Longitude": 9.28111,
+     "Races_Held": 74,
+     "First_Year": 1950,
+     "Last_Year": 2024,
+     "Race_Names": [
+      "Italian Grand Prix"
+     ]
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "monza_info",
+   "intent": "circuit_facts",
+   "template": "circuit_winners",
+   "params": {
+    "circuit": 14,
+    "top_n": 5,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 5,
+   "ms": 10.1,
+   "first_rows": [
+    {
+     "Circuit": "Autodromo Nazionale di Monza",
+     "Driver": "Lewis Hamilton",
+     "Wins": 5,
+     "Winning_Years": "2012, 2014, 2015, 2017, 2018"
+    },
+    {
+     "Circuit": "Autodromo Nazionale di Monza",
+     "Driver": "Michael Schumacher",
+     "Wins": 5,
+     "Winning_Years": "1996, 1998, 2000, 2003, 2006"
+    },
+    {
+     "Circuit": "Autodromo Nazionale di Monza",
+     "Driver": "Alain Prost",
+     "Wins": 3,
+     "Winning_Years": "1981, 1985, 1989"
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "monaco_since_2000",
+   "intent": "circuit_facts",
+   "template": "circuit_info",
+   "params": {
+    "circuit": 6,
+    "season_start": 2000,
+    "season_end": 2024,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 6.9,
+   "first_rows": [
+    {
+     "Circuit": "Circuit de Monaco",
+     "Location": "Monte-Carlo",
+     "Country": "Monaco",
+     "Latitude": 43.7347,
+     "Longitude": 7.42056,
+     "Races_Held": 24,
+     "First_Year": 2000,
+     "Last_Year": 2024,
+     "Race_Names": [
+      "Monaco Grand Prix"
+     ]
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "monaco_since_2000",
+   "intent": "circuit_facts",
+   "template": "circuit_winners",
+   "params": {
+    "circuit": 6,
+    "top_n": 5,
+    "season_start": 2000,
+    "season_end": 2024,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 5,
+   "ms": 8.3,
+   "first_rows": [
+    {
+     "Circuit": "Circuit de Monaco",
+     "Driver": "Lewis Hamilton",
+     "Wins": 3,
+     "Winning_Years": "2008, 2016, 2019"
+    },
+    {
+     "Circuit": "Circuit de Monaco",
+     "Driver": "Nico Rosberg",
+     "Wins": 3,
+     "Winning_Years": "2013, 2014, 2015"
+    },
+    {
+     "Circuit": "Circuit de Monaco",
+     "Driver": "David Coulthard",
+     "Wins": 2,
+     "Winning_Years": "2000, 2002"
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "circuits_usa",
+   "intent": "circuit_facts",
+   "template": "circuits_in_country",
+   "params": {
+    "circuit_ids": [
+     19,
+     33,
+     37,
+     42,
+     43,
+     44,
+     46,
+     60,
+     63,
+     69,
+     79,
+     80
+    ],
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 12,
+   "ms": 8.2,
+   "first_rows": [
+    {
+     "Circuit": "Watkins Glen",
+     "Location": "New York State",
+     "Country": "USA",
+     "Races_Held": 20,
+     "First_Year": 1961,
+     "Last_Year": 1980
+    },
+    {
+     "Circuit": "Indianapolis Motor Speedway",
+     "Location": "Indianapolis",
+     "Country": "USA",
+     "Races_Held": 19,
+     "First_Year": 1950,
+     "Last_Year": 2007
+    },
+    {
+     "Circuit": "Circuit of the Americas",
+     "Location": "Austin",
+     "Country": "USA",
+     "Races_Held": 12,
+     "First_Year": 2012,
+     "Last_Year": 2024
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "circuits_italy",
+   "intent": "circuit_facts",
+   "template": "circuits_in_country",
+   "params": {
+    "circuit_ids": [
+     14,
+     21,
+     65,
+     76
+    ],
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 4,
+   "ms": 8.4,
+   "first_rows": [
+    {
+     "Circuit": "Autodromo Nazionale di Monza",
+     "Location": "Monza",
+     "Country": "Italy",
+     "Races_Held": 74,
+     "First_Year": 1950,
+     "Last_Year": 2024
+    },
+    {
+     "Circuit": "Autodromo Enzo e Dino Ferrari",
+     "Location": "Imola",
+     "Country": "Italy",
+     "Races_Held": 31,
+     "First_Year": 1980,
+     "Last_Year": 2024
+    },
+    {
+     "Circuit": "Autodromo Internazionale del Mugello",
+     "Location": "Mugello",
+     "Country": "Italy",
+     "Races_Held": 1,
+     "First_Year": 2020,
+     "Last_Year": 2020
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_monza_2021_grid",
+   "intent": "qualifying_grid",
+   "template": "race_grid",
+   "params": {
+    "race": 1065,
+    "driver": null,
+    "grid_position": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 20,
+   "ms": 17.7,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Grid": "1",
+     "Qualifying_Position": 3,
+     "Reached_Q3": true,
+     "Finish": "R",
+     "Places_Gained": null,
+     "Status": "Collision"
+    },
+    {
+     "Driver": "Daniel Ricciardo",
+     "Constructor": "McLaren",
+     "Grid": "2",
+     "Qualifying_Position": 5,
+     "Reached_Q3": true,
+     "Finish": "1",
+     "Places_Gained": 1,
+     "Status": "Finished"
+    },
+    {
+     "Driver": "Lando Norris",
+     "Constructor": "McLaren",
+     "Grid": "3",
+     "Qualifying_Position": 4,
+     "Reached_Q3": true,
+     "Finish": "2",
+     "Places_Gained": 1,
+     "Status": "Finished"
+    }
+   ],
+   "subgraph_statements": [
+    "(Qualifying)-[:BY_DRIVER]->(Driver)",
+    "(Qualifying)-[:FOR_RACE]->(Race)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "san_marino_1994_grid",
+   "intent": "qualifying_grid",
+   "template": "race_grid",
+   "params": {
+    "race": 259,
+    "driver": null,
+    "grid_position": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 27,
+   "ms": 17.0,
+   "first_rows": [
+    {
+     "Driver": "Ayrton Senna",
+     "Constructor": "Williams",
+     "Grid": "1",
+     "Qualifying_Position": 1,
+     "Reached_Q3": null,
+     "Finish": "R",
+     "Places_Gained": null,
+     "Status": "Accident"
+    },
+    {
+     "Driver": "Michael Schumacher",
+     "Constructor": "Benetton",
+     "Grid": "2",
+     "Qualifying_Position": 2,
+     "Reached_Q3": null,
+     "Finish": "1",
+     "Places_Gained": 1,
+     "Status": "Finished"
+    },
+    {
+     "Driver": "Gerhard Berger",
+     "Constructor": "Ferrari",
+     "Grid": "3",
+     "Qualifying_Position": 3,
+     "Reached_Q3": null,
+     "Finish": "R",
+     "Places_Gained": null,
+     "Status": "Suspension"
+    }
+   ],
+   "subgraph_statements": [
+    "(Qualifying)-[:BY_DRIVER]->(Driver)",
+    "(Qualifying)-[:FOR_RACE]->(Race)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "monza_1988_grid_no_quali_data",
+   "intent": "qualifying_grid",
+   "template": "race_grid",
+   "params": {
+    "race": 383,
+    "driver": null,
+    "grid_position": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 26,
+   "ms": 16.6,
+   "first_rows": [
+    {
+     "Driver": "Ayrton Senna",
+     "Constructor": "McLaren",
+     "Grid": "1",
+     "Qualifying_Position": null,
+     "Reached_Q3": null,
+     "Finish": "10",
+     "Places_Gained": null,
+     "Status": "Collision"
+    },
+    {
+     "Driver": "Alain Prost",
+     "Constructor": "McLaren",
+     "Grid": "2",
+     "Qualifying_Position": null,
+     "Reached_Q3": null,
+     "Finish": "R",
+     "Places_Gained": null,
+     "Status": "Engine"
+    },
+    {
+     "Driver": "Gerhard Berger",
+     "Constructor": "Ferrari",
+     "Grid": "3",
+     "Qualifying_Position": null,
+     "Reached_Q3": null,
+     "Finish": "1",
+     "Places_Gained": 2,
+     "Status": "Finished"
+    }
+   ],
+   "subgraph_statements": [
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "pole_abu_dhabi_2024",
+   "intent": "qualifying_grid",
+   "template": "race_grid",
+   "params": {
+    "race": 1144,
+    "driver": null,
+    "grid_position": 1
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 13.9,
+   "first_rows": [
+    {
+     "Driver": "Lando Norris",
+     "Constructor": "McLaren",
+     "Grid": "1",
+     "Qualifying_Position": 1,
+     "Reached_Q3": true,
+     "Finish": "1",
+     "Places_Gained": 0,
+     "Status": "Finished"
+    }
+   ],
+   "subgraph_statements": [
+    "(Qualifying)-[:BY_DRIVER]->(Driver)",
+    "(Qualifying)-[:FOR_RACE]->(Race)",
+    "(Result)-[:BY_DRIVER]->(Driver)",
+    "(Result)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "leclerc_quali_2022",
+   "intent": "qualifying_grid",
+   "template": "driver_qualifying",
+   "params": {
+    "driver": 844,
+    "circuit": null,
+    "season_start": 2022,
+    "season_end": 2022,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 9.0,
+   "first_rows": [
+    {
+     "Driver": "Charles Leclerc",
+     "Races_Started": 22,
+     "Poles": 9,
+     "Front_Row_Starts": 14,
+     "Avg_Grid": 3.91,
+     "Best_Grid": 1,
+     "Qualified_First": 9,
+     "Q3_Appearances": 20,
+     "Qualifying_Sessions_Since_2006": 22,
+     "Avg_Places_Gained": 1.05,
+     "First_Season": 2022,
+     "Last_Season": 2022
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "senna_quali_career",
+   "intent": "qualifying_grid",
+   "template": "driver_qualifying",
+   "params": {
+    "driver": 102,
+    "circuit": null,
+    "season_start": null,
+    "season_end": null,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 12.0,
+   "first_rows": [
+    {
+     "Driver": "Ayrton Senna",
+     "Races_Started": 161,
+     "Poles": 65,
+     "Front_Row_Starts": 87,
+     "Avg_Grid": 3.15,
+     "Best_Grid": 1,
+     "Qualified_First": 3,
+     "Q3_Appearances": 0,
+     "Qualifying_Sessions_Since_2006": 0,
+     "Avg_Places_Gained": 0.39,
+     "First_Season": 1984,
+     "Last_Season": 1994
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "poles_2023",
+   "intent": "qualifying_grid",
+   "template": "pole_ranking",
+   "params": {
+    "constructor": null,
+    "top_n": 10,
+    "season_start": 2023,
+    "season_end": 2023,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 5,
+   "ms": 7.8,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Poles": 12,
+     "Front_Row_Starts": 16
+    },
+    {
+     "Driver": "Charles Leclerc",
+     "Poles": 5,
+     "Front_Row_Starts": 7
+    },
+    {
+     "Driver": "Carlos Sainz",
+     "Poles": 2,
+     "Front_Row_Starts": 4
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_qatar_2023_pits",
+   "intent": "pit_stops",
+   "template": "pit_race_summary",
+   "params": {
+    "race": 1115
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 7.1,
+   "first_rows": [
+    {
+     "Race": "2023 Qatar Grand Prix",
+     "Total_Stops": 54,
+     "Drivers_Who_Stopped": 18,
+     "Avg_Stops_Per_Driver": 3.0,
+     "Most_Stops_By_One_Driver": 4,
+     "Fastest_Stop_s": 27.489
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_qatar_2023_pits",
+   "intent": "pit_stops",
+   "template": "pit_race_stops",
+   "params": {
+    "race": 1115,
+    "driver": null,
+    "constructor": null,
+    "top_n": 10
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 10,
+   "ms": 17.9,
+   "first_rows": [
+    {
+     "Driver": "Oscar Piastri",
+     "Constructor": "McLaren",
+     "Stop": 3,
+     "Lap": 43,
+     "Duration_s": 27.489
+    },
+    {
+     "Driver": "Charles Leclerc",
+     "Constructor": "Ferrari",
+     "Stop": 3,
+     "Lap": 43,
+     "Duration_s": 27.513
+    },
+    {
+     "Driver": "Yuki Tsunoda",
+     "Constructor": "AlphaTauri",
+     "Stop": 2,
+     "Lap": 22,
+     "Duration_s": 27.596
+    }
+   ],
+   "subgraph_statements": [
+    "(PitStop)-[:BY_DRIVER]->(Driver)",
+    "(PitStop)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "abu_dhabi_2021_hamilton_pits",
+   "intent": "pit_stops",
+   "template": "pit_race_summary",
+   "params": {
+    "race": 1073
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 5.9,
+   "first_rows": [
+    {
+     "Race": "2021 Abu Dhabi Grand Prix",
+     "Total_Stops": 29,
+     "Drivers_Who_Stopped": 18,
+     "Avg_Stops_Per_Driver": 1.61,
+     "Most_Stops_By_One_Driver": 3,
+     "Fastest_Stop_s": 21.152
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "abu_dhabi_2021_hamilton_pits",
+   "intent": "pit_stops",
+   "template": "pit_race_stops",
+   "params": {
+    "race": 1073,
+    "driver": 1,
+    "constructor": null,
+    "top_n": 10
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 14.5,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Constructor": "Mercedes",
+     "Stop": 1,
+     "Lap": 14,
+     "Duration_s": 21.595
+    }
+   ],
+   "subgraph_statements": [
+    "(PitStop)-[:BY_DRIVER]->(Driver)",
+    "(PitStop)-[:FOR_RACE]->(Race)"
+   ]
+  },
+  {
+   "case": "pits_2023",
+   "intent": "pit_stops",
+   "template": "pit_season_overview",
+   "params": {
+    "season_start": 2023,
+    "season_end": 2023,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 7.3,
+   "first_rows": [
+    {
+     "Races": 22,
+     "Drivers": 22,
+     "Total_Stops": 912,
+     "Avg_Stops_Per_Driver_Per_Race": 2.19,
+     "First_Season": 2023,
+     "Last_Season": 2023
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pits_2023",
+   "intent": "pit_stops",
+   "template": "pit_season_fastest",
+   "params": {
+    "driver": null,
+    "constructor": null,
+    "top_n": 5,
+    "season_start": 2023,
+    "season_end": 2023,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 5,
+   "ms": 29.9,
+   "first_rows": [
+    {
+     "Driver": "Yuki Tsunoda",
+     "Constructor": "AlphaTauri",
+     "Race": "2023 Austrian Grand Prix",
+     "Lap": 2,
+     "Duration_s": 16.246
+    },
+    {
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Race": "2023 Austrian Grand Prix",
+     "Lap": 2,
+     "Duration_s": 16.369
+    },
+    {
+     "Driver": "Carlos Sainz",
+     "Constructor": "Ferrari",
+     "Race": "2023 Austrian Grand Prix",
+     "Lap": 2,
+     "Duration_s": 16.38
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pits_red_bull_2022",
+   "intent": "pit_stops",
+   "template": "pit_season_drivers",
+   "params": {
+    "driver": null,
+    "constructor": 9,
+    "season_start": 2022,
+    "season_end": 2022,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 2,
+   "ms": 20.9,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Races_With_Stops": 22,
+     "Total_Stops": 47,
+     "Avg_Stops_Per_Race": 2.14,
+     "Fastest_Stop_s": 14.113
+    },
+    {
+     "Driver": "Sergio P\u00e9rez",
+     "Races_With_Stops": 21,
+     "Total_Stops": 42,
+     "Avg_Stops_Per_Race": 2.0,
+     "Fastest_Stop_s": 14.113
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pits_red_bull_2022",
+   "intent": "pit_stops",
+   "template": "pit_season_fastest",
+   "params": {
+    "driver": null,
+    "constructor": 9,
+    "top_n": 5,
+    "season_start": 2022,
+    "season_end": 2022,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 5,
+   "ms": 26.8,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Race": "2022 Dutch Grand Prix",
+     "Lap": 57,
+     "Duration_s": 14.113
+    },
+    {
+     "Driver": "Sergio P\u00e9rez",
+     "Constructor": "Red Bull",
+     "Race": "2022 Dutch Grand Prix",
+     "Lap": 57,
+     "Duration_s": 14.113
+    },
+    {
+     "Driver": "Sergio P\u00e9rez",
+     "Constructor": "Red Bull",
+     "Race": "2022 Australian Grand Prix",
+     "Lap": 20,
+     "Duration_s": 17.434
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pits_2005_empty",
+   "intent": "pit_stops",
+   "template": "pit_season_overview",
+   "params": {
+    "season_start": 2005,
+    "season_end": 2005,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 0,
+   "ms": 6.8,
+   "first_rows": [],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pits_2005_empty",
+   "intent": "pit_stops",
+   "template": "pit_season_fastest",
+   "params": {
+    "driver": null,
+    "constructor": null,
+    "top_n": 5,
+    "season_start": 2005,
+    "season_end": 2005,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 0,
+   "ms": 18.7,
+   "first_rows": [],
+   "subgraph_statements": null
+  },
+  {
+   "case": "season_2021",
+   "intent": "season_history",
+   "template": "season_overview",
+   "params": {
+    "season_start": 2021,
+    "season_end": 2021,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 30.6,
+   "first_rows": [
+    {
+     "Season": 2021,
+     "Races": 22,
+     "Drivers": 21,
+     "Constructors": 10,
+     "First_Race_Date": "2021-03-28",
+     "Last_Race_Date": "2021-12-12"
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "season_2021",
+   "intent": "season_history",
+   "template": "season_standings",
+   "params": {
+    "top_n": 10,
+    "season_start": 2021,
+    "season_end": 2021,
+    "years": null
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 10,
+   "ms": 9.6,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Points": 388.5,
+     "Wins": 10,
+     "Podiums": 18
+    },
+    {
+     "Driver": "Lewis Hamilton",
+     "Points": 385.5,
+     "Wins": 8,
+     "Podiums": 17
+    },
+    {
+     "Driver": "Valtteri Bottas",
+     "Points": 219.0,
+     "Wins": 1,
+     "Podiums": 11
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "seasons_list_1950_2024",
+   "intent": "season_history",
+   "template": "season_overview",
+   "params": {
+    "season_start": 1950,
+    "season_end": 2024,
+    "years": [
+     1950,
+     2024
+    ]
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 2,
+   "ms": 25.2,
+   "first_rows": [
+    {
+     "Season": 1950,
+     "Races": 7,
+     "Drivers": 81,
+     "Constructors": 24,
+     "First_Race_Date": "1950-05-13",
+     "Last_Race_Date": "1950-09-03"
+    },
+    {
+     "Season": 2024,
+     "Races": 24,
+     "Drivers": 24,
+     "Constructors": 10,
+     "First_Race_Date": "2024-03-02",
+     "Last_Race_Date": "2024-12-08"
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "seasons_list_1950_2024",
+   "intent": "season_history",
+   "template": "season_standings",
+   "params": {
+    "top_n": 10,
+    "season_start": 1950,
+    "season_end": 2024,
+    "years": [
+     1950,
+     2024
+    ]
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 10,
+   "ms": 10.6,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Points": 399.0,
+     "Wins": 9,
+     "Podiums": 14
+    },
+    {
+     "Driver": "Lando Norris",
+     "Points": 344.0,
+     "Wins": 4,
+     "Podiums": 13
+    },
+    {
+     "Driver": "Charles Leclerc",
+     "Points": 327.0,
+     "Wins": 3,
+     "Podiums": 13
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "brief_team_changes_2020_2021",
+   "intent": "season_history",
+   "template": "team_changes",
+   "params": {
+    "season_a": 2020,
+    "season_b": 2021
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 11.7,
+   "first_rows": [
+    {
+     "First_Season": 2020,
+     "Second_Season": 2021,
+     "Drivers_Changed": 4,
+     "Changes": [
+      "Carlos Sainz: McLaren -> Ferrari",
+      "Daniel Ricciardo: Renault -> McLaren",
+      "Sebastian Vettel: Ferrari -> Aston Martin",
+      "Sergio P\u00e9rez: Racing Point -> Red Bull"
+     ]
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "team_changes_into_2024",
+   "intent": "season_history",
+   "template": "team_changes",
+   "params": {
+    "season_a": 2023,
+    "season_b": 2024
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 9.8,
+   "first_rows": [
+    {
+     "First_Season": 2023,
+     "Second_Season": 2024,
+     "Drivers_Changed": 0,
+     "Changes": []
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_norris_abu_dhabi_2024",
+   "intent": "podium_prediction",
+   "template": "pre_driver_circuit",
+   "params": {
+    "driver": 846,
+    "circuit": 24,
+    "before_date": "2024-12-08"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 7.0,
+   "first_rows": [
+    {
+     "Driver": "Lando Norris",
+     "Circuit": "Yas Marina Circuit",
+     "Earlier_Starts_Here": 5,
+     "Wins_Here": 0,
+     "Podiums_Here": 0,
+     "Best_Finish_Here": 5,
+     "Avg_Finish_Here": 6.2,
+     "Last_Season_Here": 2023
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_norris_abu_dhabi_2024",
+   "intent": "podium_prediction",
+   "template": "pre_driver_season",
+   "params": {
+    "driver": 846,
+    "season": 2024,
+    "before_date": "2024-12-08"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 6.6,
+   "first_rows": [
+    {
+     "Driver": "Lando Norris",
+     "Season": 2024,
+     "Earlier_Races_This_Season": 23,
+     "Points_So_Far": 319.0,
+     "Wins_So_Far": 3,
+     "Podiums_So_Far": 12,
+     "Avg_Finish_So_Far": 4.43
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_norris_abu_dhabi_2024",
+   "intent": "podium_prediction",
+   "template": "pre_team_season",
+   "params": {
+    "constructor": 1,
+    "season": 2024,
+    "before_date": "2024-12-08"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 6.5,
+   "first_rows": [
+    {
+     "Constructor": "McLaren",
+     "Season": 2024,
+     "Earlier_Races_This_Season": 23,
+     "Car_Starts": 46,
+     "Classified": 46,
+     "Mechanical_Failures": 0,
+     "Classified_Rate": 1.0,
+     "Team_Podiums_So_Far": 20
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_verstappen_silverstone_2024",
+   "intent": "podium_prediction",
+   "template": "pre_driver_circuit",
+   "params": {
+    "driver": 830,
+    "circuit": 9,
+    "before_date": "2024-07-07"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 7.7,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Circuit": "Silverstone Circuit",
+     "Earlier_Starts_Here": 10,
+     "Wins_Here": 2,
+     "Podiums_Here": 4,
+     "Best_Finish_Here": 1,
+     "Avg_Finish_Here": 7.3,
+     "Last_Season_Here": 2023
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_verstappen_silverstone_2024",
+   "intent": "podium_prediction",
+   "template": "pre_driver_season",
+   "params": {
+    "driver": 830,
+    "season": 2024,
+    "before_date": "2024-07-07"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 7.5,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Season": 2024,
+     "Earlier_Races_This_Season": 11,
+     "Points_So_Far": 213.0,
+     "Wins_So_Far": 7,
+     "Podiums_So_Far": 8,
+     "Avg_Finish_So_Far": 3.55
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_verstappen_silverstone_2024",
+   "intent": "podium_prediction",
+   "template": "pre_team_season",
+   "params": {
+    "constructor": 9,
+    "season": 2024,
+    "before_date": "2024-07-07"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 6.5,
+   "first_rows": [
+    {
+     "Constructor": "Red Bull",
+     "Season": 2024,
+     "Earlier_Races_This_Season": 11,
+     "Car_Starts": 22,
+     "Classified": 19,
+     "Mechanical_Failures": 1,
+     "Classified_Rate": 0.864,
+     "Team_Podiums_So_Far": 12
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_first_race_of_2024_empty_season",
+   "intent": "podium_prediction",
+   "template": "pre_driver_circuit",
+   "params": {
+    "driver": 830,
+    "circuit": 3,
+    "before_date": "2024-03-02"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 44.8,
+   "first_rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Circuit": "Bahrain International Circuit",
+     "Earlier_Starts_Here": 10,
+     "Wins_Here": 1,
+     "Podiums_Here": 3,
+     "Best_Finish_Here": 1,
+     "Avg_Finish_Here": 10.8,
+     "Last_Season_Here": 2023
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_first_race_of_2024_empty_season",
+   "intent": "podium_prediction",
+   "template": "pre_driver_season",
+   "params": {
+    "driver": 830,
+    "season": 2024,
+    "before_date": "2024-03-02"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 0,
+   "ms": 40.0,
+   "first_rows": [],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_first_race_of_2024_empty_season",
+   "intent": "podium_prediction",
+   "template": "pre_team_season",
+   "params": {
+    "constructor": 9,
+    "season": 2024,
+    "before_date": "2024-03-02"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 0,
+   "ms": 34.1,
+   "first_rows": [],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_hamilton_monza_2008",
+   "intent": "podium_prediction",
+   "template": "pre_driver_circuit",
+   "params": {
+    "driver": 1,
+    "circuit": 14,
+    "before_date": "2008-09-14"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 8.0,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Circuit": "Autodromo Nazionale di Monza",
+     "Earlier_Starts_Here": 1,
+     "Wins_Here": 0,
+     "Podiums_Here": 1,
+     "Best_Finish_Here": 2,
+     "Avg_Finish_Here": 2.0,
+     "Last_Season_Here": 2007
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_hamilton_monza_2008",
+   "intent": "podium_prediction",
+   "template": "pre_driver_season",
+   "params": {
+    "driver": 1,
+    "season": 2008,
+    "before_date": "2008-09-14"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 9.1,
+   "first_rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Season": 2008,
+     "Earlier_Races_This_Season": 13,
+     "Points_So_Far": 76.0,
+     "Wins_So_Far": 4,
+     "Podiums_So_Far": 8,
+     "Avg_Finish_So_Far": 5.08
+    }
+   ],
+   "subgraph_statements": null
+  },
+  {
+   "case": "pre_hamilton_monza_2008",
+   "intent": "podium_prediction",
+   "template": "pre_team_season",
+   "params": {
+    "constructor": 1,
+    "season": 2008,
+    "before_date": "2008-09-14"
+   },
+   "ok": true,
+   "problem": "",
+   "rows": 1,
+   "ms": 8.2,
+   "first_rows": [
+    {
+     "Constructor": "McLaren",
+     "Season": 2008,
+     "Earlier_Races_This_Season": 13,
+     "Car_Starts": 26,
+     "Classified": 23,
+     "Mechanical_Failures": 1,
+     "Classified_Rate": 0.885,
+     "Team_Podiums_So_Far": 10
+    }
+   ],
+   "subgraph_statements": null
+  }
+ ]
+}

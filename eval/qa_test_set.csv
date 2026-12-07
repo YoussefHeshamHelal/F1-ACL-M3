@@ -1,0 +1,56 @@
+id,conv,question,category,expected_status,expected_intent,expected_entities,expected_templates,expected_has_data,note
+QA01,C01,How many wins did Hamilton have at Silverstone before 2020?,ambiguous,clarify,driver_performance,,,,"brief example; Lewis and Duncan Hamilton both raced at Silverstone before 2020"
+QA02,C01,Lewis,ambiguous,ready,driver_performance,"{""driver"": ""Lewis Hamilton"", ""circuit"": ""Silverstone Circuit"", ""season"": ""before 2020""}",driver_stats,yes,answer to the clarifying question
+QA03,C02,How many podiums did Leclerc get in 2022?,standard,ready,driver_performance,"{""driver"": ""Charles Leclerc"", ""season"": ""2022""}",driver_stats,yes,brief example
+QA04,C03,Points scored by Max Verstappen in 2021,standard,ready,driver_performance,"{""driver"": ""Max Verstappen"", ""season"": ""2021""}",driver_stats,yes,
+QA05,C03,And in 2020?,followup,ready,driver_performance,"{""driver"": ""Max Verstappen"", ""season"": ""2020""}",driver_stats,yes,keeps the driver and replaces the season
+QA06,C03,What about Norris?,followup,ready,driver_performance,"{""driver"": ""Lando Norris"", ""season"": ""2020""}",driver_stats,yes,keeps the season and replaces the driver
+QA07,C04,How many wins did Fernando Alonso get in 2006?,standard,ready,driver_performance,"{""driver"": ""Fernando Alonso"", ""season"": ""2006""}",driver_stats,yes,
+QA08,C04,How many points did he score in 2005?,followup,ready,driver_performance,"{""driver"": ""Fernando Alonso"", ""season"": ""2005""}",driver_stats,yes,pronoun reuses the cached driver
+QA09,C05,How many races did Schumacher win?,ambiguous,clarify,driver_performance,,,,"Michael, Ralf and Mick Schumacher"
+QA10,C05,Michael,ambiguous,ready,driver_performance,"{""driver"": ""Michael Schumacher""}",driver_stats,yes,answer to the clarifying question
+QA11,C06,How many points did Norris score in 2015?,empty,ready,driver_performance,"{""driver"": ""Lando Norris"", ""season"": ""2015""}",driver_stats,no,Norris started in 2019: the graph has no rows
+QA12,C07,Ferrari points in 2022,standard,ready,constructor_season_stats,"{""constructor"": ""Ferrari"", ""season"": ""2022""}",constructor_stats,yes,
+QA13,C07,what's the capital of France?,out_of_scope,out_of_scope,out_of_scope,,,,outside Formula 1; must not clear the cache
+QA14,C07,And in 2023?,followup,ready,constructor_season_stats,"{""constructor"": ""Ferrari"", ""season"": ""2023""}",constructor_stats,yes,the cache survived the out-of-domain question
+QA15,C08,how many wins did redbull get in 2023?,standard,ready,constructor_season_stats,"{""constructor"": ""Red Bull"", ""season"": ""2023""}",constructor_stats,yes,compact alias
+QA16,C09,Which team scored the most points in 1988?,standard,ready,constructor_season_stats,"{""season"": ""1988""}",constructor_ranking,yes,
+QA17,C10,How reliable was Williams between 2014 and 2021?,standard,ready,constructor_reliability,"{""constructor"": ""Williams"", ""season"": ""2014-2021""}",reliability_team,yes,brief example
+QA18,C11,Which team had the most mechanical failures from 2022 to 2024?,standard,ready,constructor_reliability,"{""season"": ""2022-2024""}",reliability_ranking,yes,Milestone 1 question 3 period
+QA19,C12,Which team was most reliable in 2023?,standard,ready,constructor_reliability,"{""season"": ""2023""}",reliability_ranking,yes,
+QA20,C13,What share of Ferrari's starts ended in a mechanical failure from 2014 to 2021?,standard,ready,constructor_reliability,"{""constructor"": ""Ferrari"", ""season"": ""2014-2021""}",reliability_team,yes,
+QA21,C14,"Who finished ahead more often, Norris or Ricciardo at McLaren?",standard,ready,head_to_head,"{""driver"": ""Lando Norris"", ""driver2"": ""Daniel Ricciardo"", ""constructor"": ""McLaren""}",head_to_head,yes,brief example
+QA22,C15,How did Lewis Hamilton and Valtteri Bottas compare as teammates?,standard,ready,head_to_head,"{""driver"": ""Lewis Hamilton"", ""driver2"": ""Valtteri Bottas""}",head_to_head,yes,the Milestone 2 query 3 pair
+QA23,C16,Compare Senna and Prost in the races they both started,ambiguous,clarify,head_to_head,,,,Bruno and Ayrton Senna
+QA24,C16,Ayrton,ambiguous,ready,head_to_head,"{""driver"": ""Ayrton Senna"", ""driver2"": ""Alain Prost""}",head_to_head,yes,answer to the clarifying question
+QA25,C17,Verstappen vs Pérez at Red Bull: who scored more points?,ambiguous,clarify,head_to_head,,,,Max and Jos Verstappen
+QA26,C17,Max,ambiguous,ready,head_to_head,"{""driver"": ""Max Verstappen"", ""driver2"": ""Sergio Pérez"", ""constructor"": ""Red Bull""}",head_to_head,yes,answer to the clarifying question
+QA27,C18,Who won the 2019 German Grand Prix?,standard,ready,race_result,"{""race"": ""2019 German Grand Prix"", ""season"": ""2019""}",race_classification,yes,brief example
+QA28,C19,Where did Lewis Hamilton finish at the 2008 Brazilian Grand Prix?,standard,ready,race_result,"{""driver"": ""Lewis Hamilton"", ""race"": ""2008 Brazilian Grand Prix"", ""season"": ""2008""}",driver_race,yes,
+QA29,C20,Which drivers retired from the 2021 Abu Dhabi Grand Prix?,standard,ready,race_result,"{""race"": ""2021 Abu Dhabi Grand Prix"", ""season"": ""2021""}",race_classification,yes,
+QA30,C21,Who won the 2025 Australian Grand Prix?,empty,clarify,race_result,,,,the graph ends in 2024: the assistant says there is no such race in the data
+QA31,C22,Where is the Interlagos circuit located?,standard,ready,circuit_facts,"{""circuit"": ""Autódromo José Carlos Pace""}",circuit_info;circuit_winners,yes,circuit alias
+QA32,C23,How many Grands Prix has Monaco hosted?,standard,ready,circuit_facts,"{""circuit"": ""Circuit de Monaco""}",circuit_info;circuit_winners,yes,
+QA33,C24,Which circuits in the USA have held Formula 1 races?,standard,ready,circuit_facts,"{""country"": ""USA""}",circuits_in_country,yes,
+QA34,C25,Who has won the most races at Spa?,standard,ready,circuit_facts,"{""circuit"": ""Circuit de Spa-Francorchamps""}",circuit_info;circuit_winners,yes,
+QA35,C26,Which driver gained the most places from the grid at Monza in 2021?,standard,ready,qualifying_grid,"{""circuit"": ""Autodromo Nazionale di Monza"", ""race"": ""2021 Italian Grand Prix"", ""season"": ""2021""}",race_grid,yes,brief example; the race is found from the circuit and the year
+QA36,C27,How many pole positions did Senna have in his career?,ambiguous,clarify,qualifying_grid,,,,
+QA37,C27,Ayrton,ambiguous,ready,qualifying_grid,"{""driver"": ""Ayrton Senna""}",driver_qualifying,yes,answer to the clarifying question
+QA38,C28,Who had the most poles in 2023?,standard,ready,qualifying_grid,"{""season"": ""2023""}",pole_ranking,yes,
+QA39,C29,Who started from pole at the 2024 Abu Dhabi Grand Prix?,standard,ready,qualifying_grid,"{""race"": ""2024 Abu Dhabi Grand Prix"", ""season"": ""2024"", ""grid_position"": 1}",race_grid,yes,pole = grid slot 1 (Milestone 1)
+QA40,C30,How many Q3 appearances did Lando Norris have in 2020?,standard,ready,qualifying_grid,"{""driver"": ""Lando Norris"", ""season"": ""2020""}",driver_qualifying,yes,
+QA41,C31,What was the fastest pit stop at the 2023 Qatar Grand Prix?,standard,ready,pit_stops,"{""race"": ""2023 Qatar Grand Prix"", ""season"": ""2023""}",pit_race_summary;pit_race_stops,yes,brief example
+QA42,C32,What was the average number of pit stops per driver in 2023?,standard,ready,pit_stops,"{""season"": ""2023""}",pit_season_overview;pit_season_fastest,yes,
+QA43,C33,How many pit stops did Red Bull make in 2022?,standard,ready,pit_stops,"{""constructor"": ""Red Bull"", ""season"": ""2022""}",pit_season_drivers;pit_season_fastest,yes,
+QA44,C34,How many pit stops did Lewis Hamilton make at the 2008 British Grand Prix?,empty,ready,pit_stops,"{""driver"": ""Lewis Hamilton"", ""race"": ""2008 British Grand Prix"", ""season"": ""2008""}",pit_race_summary;pit_race_stops,no,pit-stop data starts in 2011
+QA45,C35,Which drivers changed teams between 2020 and 2021?,standard,ready,season_history,"{""season"": ""2020-2021""}",team_changes,yes,brief example (Milestone 2 query 5)
+QA46,C36,Who led the championship in 2021?,standard,ready,season_history,"{""season"": ""2021""}",season_overview;season_standings,yes,
+QA47,C37,How many races were there in 1950?,standard,ready,season_history,"{""season"": ""1950""}",season_overview;season_standings,yes,includes the Indianapolis 500
+QA48,C38,Which drivers switched teams for 2024?,standard,ready,season_history,"{""season"": ""2024""}",team_changes,yes,a valid answer of zero changes (2023 to 2024)
+QA49,C39,What tyres did Verstappen use at the 2023 Monaco Grand Prix?,out_of_scope,out_of_scope,out_of_scope,,,,F1 but not in the graph
+QA50,C40,Who won the 2022 football World Cup?,out_of_scope,out_of_scope,out_of_scope,,,,not Formula 1
+QA51,C41,What is the weather like at Silverstone today?,out_of_scope,out_of_scope,out_of_scope,,,,F1 place but not in the graph
+QA52,C42,Who won the sprint race in Brazil in 2023?,out_of_scope,out_of_scope,out_of_scope,,,,sprint results are not in the graph
+QA53,C43,Predict Norris at the 2024 Miami Grand Prix,prediction,ready,podium_prediction,"{""driver"": ""Lando Norris"", ""race"": ""2024 Miami Grand Prix"", ""season"": ""2024""}",,,brief example; routed to the prediction view
+QA54,C44,What are Leclerc's chances of a podium at the 2024 Monaco Grand Prix?,prediction,ready,podium_prediction,"{""driver"": ""Charles Leclerc"", ""race"": ""2024 Monaco Grand Prix"", ""season"": ""2024""}",,,
+QA55,C45,Will Lewis Hamilton finish on the podium at the 2024 British Grand Prix?,prediction,ready,podium_prediction,"{""driver"": ""Lewis Hamilton"", ""race"": ""2024 British Grand Prix"", ""season"": ""2024""}",,,

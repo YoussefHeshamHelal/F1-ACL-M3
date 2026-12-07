@@ -1,0 +1,1918 @@
+[
+ {
+  "id": "E01",
+  "label": "Lando Norris, 2024 Abu Dhabi Grand Prix",
+  "why": "Milestone 1 demonstration record (section 8.1): pole, predicted podium (0.7274), won",
+  "actual_finish": "P1",
+  "actual_podium": true,
+  "probability": 0.7274403905131138,
+  "predicted_podium": true,
+  "shap_additivity_error": 3.3306690738754696e-16,
+  "lime_fit_r2": 0.7642615401469167,
+  "lime_shap_same_direction": [
+   "9",
+   9
+  ],
+  "context": {
+   "driver": "Lando Norris",
+   "race": "2024 Abu Dhabi Grand Prix",
+   "team": "McLaren",
+   "circuit": "Yas Marina Circuit",
+   "probability": 0.7274,
+   "threshold": 0.3366,
+   "predicted_class": "podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "grid_f",
+     "label": "Starting grid slot",
+     "value": "1",
+     "contribution": 0.1068
+    },
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.711",
+     "contribution": 0.1044
+    },
+    {
+     "feature": "quali_pos_d",
+     "label": "Qualifying position",
+     "value": "1",
+     "contribution": 0.1015
+    },
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.404",
+     "contribution": 0.0514
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "1",
+     "contribution": 0.0377
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "team_starts",
+     "label": "Team's earlier races",
+     "value": "970",
+     "contribution": -0.0035
+    },
+    {
+     "feature": "drv_form_dnf",
+     "label": "Driver's recent retirement rate",
+     "value": "0.005",
+     "contribution": -0.0022
+    },
+    {
+     "feature": "drv_circuit_starts",
+     "label": "Driver's earlier starts at this circuit",
+     "value": "5",
+     "contribution": -0.0002
+    },
+    {
+     "feature": "years_since_reg_change",
+     "label": "Years since the last big rule change",
+     "value": "2",
+     "contribution": -0.0
+    },
+    {
+     "feature": "drv_form_n",
+     "label": "Earlier races behind the form values",
+     "value": "10",
+     "contribution": -0.0
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "1",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "1",
+    "Places lost or gained from qualifying to grid": "0",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "2",
+    "Driver's points as a share of the leader's": "0.814",
+    "Driver's wins so far this season": "3",
+    "Team's championship position before the race": "1",
+    "Team's points as a share of the leading team's": "1",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "0.404",
+    "Driver's recent average finish": "4.983",
+    "Driver's recent retirement rate": "0.005",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.409",
+    "Team's recent best finish": "3.158",
+    "Team's recent mechanical failure rate": "0.002",
+    "Driver's earlier Grand Prix starts": "127",
+    "Driver's age on race day": "25.07",
+    "Driver's first season": "0",
+    "Team's earlier races": "970",
+    "Driver's earlier starts at this circuit": "5",
+    "Driver's podium rate at this circuit": "0",
+    "Team's podium rate at this circuit": "0.133",
+    "Driver Elo rating": "1718.36",
+    "Team Elo rating": "1697.872",
+    "Rank of the driver's podium form in this field": "4",
+    "Rank of the driver's average finish in this field": "4",
+    "Rank of the team's podium form in this field": "3.5",
+    "Rank of the driver's Elo in this field": "3",
+    "Rank of the team's Elo in this field": "5.5",
+    "Top-3-rated drivers starting ahead": "0",
+    "Past podium rate from this grid slot at this circuit": "0.711",
+    "Typical places changed at this circuit": "2.586",
+    "Number of starters": "20",
+    "Season": "2024",
+    "Years since the last big rule change": "2"
+   },
+   "lime": [
+    {
+     "rule": "circuit_grid_prior > 0.22",
+     "weight": 0.0822
+    },
+    {
+     "rule": "quali_pos_d <= 6.00",
+     "weight": 0.0682
+    },
+    {
+     "rule": "grid_f <= 6.00",
+     "weight": 0.0676
+    },
+    {
+     "rule": "drv_form_podium > 0.18",
+     "weight": 0.0488
+    },
+    {
+     "rule": "con_points_share > 0.50",
+     "weight": 0.0419
+    },
+    {
+     "rule": "con_form_podium > 0.24",
+     "weight": 0.0279
+    },
+    {
+     "rule": "drv_points_share > 0.38",
+     "weight": 0.0205
+    },
+    {
+     "rule": "con_form_best <= 4.37",
+     "weight": 0.0204
+    },
+    {
+     "rule": "drv_form_podium_rank <= 6.00",
+     "weight": 0.0195
+    },
+    {
+     "rule": "drv_champ_pos <= 6.00",
+     "weight": 0.0175
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Lando Norris",
+       "Circuit": "Yas Marina Circuit",
+       "Earlier_Starts_Here": 5,
+       "Wins_Here": 0,
+       "Podiums_Here": 0,
+       "Best_Finish_Here": 5,
+       "Avg_Finish_Here": 6.2,
+       "Last_Season_Here": 2023
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": [
+      {
+       "Driver": "Lando Norris",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 23,
+       "Points_So_Far": 319.0,
+       "Wins_So_Far": 3,
+       "Podiums_So_Far": 12,
+       "Avg_Finish_So_Far": 4.43
+      }
+     ]
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "McLaren",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 23,
+       "Car_Starts": 46,
+       "Classified": 46,
+       "Mechanical_Failures": 0,
+       "Classified_Rate": 1.0,
+       "Team_Podiums_So_Far": 20
+      }
+     ]
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Lando Norris\",\n \"race\": \"2024 Abu Dhabi Grand Prix\",\n \"team\": \"McLaren\",\n \"circuit\": \"Yas Marina Circuit\",\n \"probability\": 0.7274,\n \"threshold\": 0.3366,\n \"predicted_class\": \"podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"grid_f\",\n   \"label\": \"Starting grid slot\",\n   \"value\": \"1\",\n   \"contribution\": 0.1068\n  },\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.711\",\n   \"contribution\": 0.1044\n  },\n  {\n   \"feature\": \"quali_pos_d\",\n   \"label\": \"Qualifying position\",\n   \"value\": \"1\",\n   \"contribution\": 0.1015\n  },\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.404\",\n   \"contribution\": 0.0514\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"1\",\n   \"contribution\": 0.0377\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"team_starts\",\n   \"label\": \"Team's earlier races\",\n   \"value\": \"970\",\n   \"contribution\": -0.0035\n  },\n  {\n   \"feature\": \"drv_form_dnf\",\n   \"label\": \"Driver's recent retirement rate\",\n   \"value\": \"0.005\",\n   \"contribution\": -0.0022\n  },\n  {\n   \"feature\": \"drv_circuit_starts\",\n   \"label\": \"Driver's earlier starts at this circuit\",\n   \"value\": \"5\",\n   \"contribution\": -0.0002\n  },\n  {\n   \"feature\": \"years_since_reg_change\",\n   \"label\": \"Years since the last big rule change\",\n   \"value\": \"2\",\n   \"contribution\": -0.0\n  },\n  {\n   \"feature\": \"drv_form_n\",\n   \"label\": \"Earlier races behind the form values\",\n   \"value\": \"10\",\n   \"contribution\": -0.0\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"1\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"1\",\n  \"Places lost or gained from qualifying to grid\": \"0\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"2\",\n  \"Driver's points as a share of the leader's\": \"0.814\",\n  \"Driver's wins so far this season\": \"3\",\n  \"Team's championship position before the race\": \"1\",\n  \"Team's points as a share of the leading team's\": \"1\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"0.404\",\n  \"Driver's recent average finish\": \"4.983\",\n  \"Driver's recent retirement rate\": \"0.005\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.409\",\n  \"Team's recent best finish\": \"3.158\",\n  \"Team's recent mechanical failure rate\": \"0.002\",\n  \"Driver's earlier Grand Prix starts\": \"127\",\n  \"Driver's age on race day\": \"25.07\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"970\",\n  \"Driver's earlier starts at this circuit\": \"5\",\n  \"Driver's podium rate at this circuit\": \"0\",\n  \"Team's podium rate at this circuit\": \"0.133\",\n  \"Driver Elo rating\": \"1718.36\",\n  \"Team Elo rating\": \"1697.872\",\n  \"Rank of the driver's podium form in this field\": \"4\",\n  \"Rank of the driver's average finish in this field\": \"4\",\n  \"Rank of the team's podium form in this field\": \"3.5\",\n  \"Rank of the driver's Elo in this field\": \"3\",\n  \"Rank of the team's Elo in this field\": \"5.5\",\n  \"Top-3-rated drivers starting ahead\": \"0\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.711\",\n  \"Typical places changed at this circuit\": \"2.586\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2024\",\n  \"Years since the last big rule change\": \"2\"\n },\n \"lime\": [\n  {\n   \"rule\": \"circuit_grid_prior > 0.22\",\n   \"weight\": 0.0822\n  },\n  {\n   \"rule\": \"quali_pos_d <= 6.00\",\n   \"weight\": 0.0682\n  },\n  {\n   \"rule\": \"grid_f <= 6.00\",\n   \"weight\": 0.0676\n  },\n  {\n   \"rule\": \"drv_form_podium > 0.18\",\n   \"weight\": 0.0488\n  },\n  {\n   \"rule\": \"con_points_share > 0.50\",\n   \"weight\": 0.0419\n  },\n  {\n   \"rule\": \"con_form_podium > 0.24\",\n   \"weight\": 0.0279\n  },\n  {\n   \"rule\": \"drv_points_share > 0.38\",\n   \"weight\": 0.0205\n  },\n  {\n   \"rule\": \"con_form_best <= 4.37\",\n   \"weight\": 0.0204\n  },\n  {\n   \"rule\": \"drv_form_podium_rank <= 6.00\",\n   \"weight\": 0.0195\n  },\n  {\n   \"rule\": \"drv_champ_pos <= 6.00\",\n   \"weight\": 0.0175\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Circuit\": \"Yas Marina Circuit\",\n     \"Earlier_Starts_Here\": 5,\n     \"Wins_Here\": 0,\n     \"Podiums_Here\": 0,\n     \"Best_Finish_Here\": 5,\n     \"Avg_Finish_Here\": 6.2,\n     \"Last_Season_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 23,\n     \"Points_So_Far\": 319.0,\n     \"Wins_So_Far\": 3,\n     \"Podiums_So_Far\": 12,\n     \"Avg_Finish_So_Far\": 4.43\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"McLaren\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 23,\n     \"Car_Starts\": 46,\n     \"Classified\": 46,\n     \"Mechanical_Failures\": 0,\n     \"Classified_Rate\": 1.0,\n     \"Team_Podiums_So_Far\": 20\n    }\n   ]\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Lando Norris a 73% podium probability for the 2024 Abu Dhabi Grand Prix: predicted podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Starting grid slot (1, +10.7 points), Past podium rate from this grid slot at this circuit (0.711, +10.4 points), Qualifying position (1, +10.2 points), Driver's recent podium rate (0.404, +5.1 points), Team's points as a share of the leading team's (1, +3.8 points).\nPushed it down: Team's earlier races (970, -0.4 points), Driver's recent retirement rate (0.005, -0.2 points), Driver's earlier starts at this circuit (5, -0.0 points), Years since the last big rule change (2, -0.0 points), Earlier races behind the form values (10, -0.0 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E02",
+  "label": "Max Verstappen, 2024 British Grand Prix",
+  "why": "Milestone 1 check value 0.544: started P4, predicted podium, finished P2",
+  "actual_finish": "P2",
+  "actual_podium": true,
+  "probability": 0.5442350529704013,
+  "predicted_podium": true,
+  "shap_additivity_error": 3.3306690738754696e-16,
+  "lime_fit_r2": 0.7662257769859067,
+  "lime_shap_same_direction": [
+   "9",
+   9
+  ],
+  "context": {
+   "driver": "Max Verstappen",
+   "race": "2024 British Grand Prix",
+   "team": "Red Bull",
+   "circuit": "Silverstone Circuit",
+   "probability": 0.5442,
+   "threshold": 0.3366,
+   "predicted_class": "podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.729",
+     "contribution": 0.0669
+    },
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.383",
+     "contribution": 0.0355
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "1",
+     "contribution": 0.0346
+    },
+    {
+     "feature": "drv_champ_pos",
+     "label": "Driver's championship position before the race",
+     "value": "1",
+     "contribution": 0.0313
+    },
+    {
+     "feature": "drv_form_podium_rank",
+     "label": "Rank of the driver's podium form in this field",
+     "value": "1",
+     "contribution": 0.031
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "team_starts",
+     "label": "Team's earlier races",
+     "value": "515",
+     "contribution": -0.002
+    },
+    {
+     "feature": "drv_form_dnf",
+     "label": "Driver's recent retirement rate",
+     "value": "0.043",
+     "contribution": -0.0019
+    },
+    {
+     "feature": "years_since_reg_change",
+     "label": "Years since the last big rule change",
+     "value": "2",
+     "contribution": -0.0007
+    },
+    {
+     "feature": "drv_age",
+     "label": "Driver's age on race day",
+     "value": "26.768",
+     "contribution": -0.0001
+    },
+    {
+     "feature": "con_form_mech",
+     "label": "Team's recent mechanical failure rate",
+     "value": "0.022",
+     "contribution": -0.0
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "4",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "4",
+    "Places lost or gained from qualifying to grid": "0",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "1",
+    "Driver's points as a share of the leader's": "1",
+    "Driver's wins so far this season": "7",
+    "Team's championship position before the race": "1",
+    "Team's points as a share of the leading team's": "1",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "0.729",
+    "Driver's recent average finish": "2.841",
+    "Driver's recent retirement rate": "0.043",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.485",
+    "Team's recent best finish": "2.231",
+    "Team's recent mechanical failure rate": "0.022",
+    "Driver's earlier Grand Prix starts": "196",
+    "Driver's age on race day": "26.768",
+    "Driver's first season": "0",
+    "Team's earlier races": "515",
+    "Driver's earlier starts at this circuit": "10",
+    "Driver's podium rate at this circuit": "0.4",
+    "Team's podium rate at this circuit": "0.25",
+    "Driver Elo rating": "1834.71",
+    "Team Elo rating": "1804.044",
+    "Rank of the driver's podium form in this field": "1",
+    "Rank of the driver's average finish in this field": "1",
+    "Rank of the team's podium form in this field": "1.5",
+    "Rank of the driver's Elo in this field": "1",
+    "Rank of the team's Elo in this field": "1.5",
+    "Top-3-rated drivers starting ahead": "1",
+    "Past podium rate from this grid slot at this circuit": "0.383",
+    "Typical places changed at this circuit": "4.583",
+    "Number of starters": "20",
+    "Season": "2024",
+    "Years since the last big rule change": "2"
+   },
+   "lime": [
+    {
+     "rule": "circuit_grid_prior > 0.22",
+     "weight": 0.0821
+    },
+    {
+     "rule": "quali_pos_d <= 6.00",
+     "weight": 0.0681
+    },
+    {
+     "rule": "grid_f <= 6.00",
+     "weight": 0.0674
+    },
+    {
+     "rule": "drv_form_podium > 0.18",
+     "weight": 0.0485
+    },
+    {
+     "rule": "con_points_share > 0.50",
+     "weight": 0.0417
+    },
+    {
+     "rule": "con_form_podium > 0.24",
+     "weight": 0.0276
+    },
+    {
+     "rule": "drv_points_share > 0.38",
+     "weight": 0.0203
+    },
+    {
+     "rule": "con_form_best <= 4.37",
+     "weight": 0.0201
+    },
+    {
+     "rule": "drv_form_podium_rank <= 6.00",
+     "weight": 0.0193
+    },
+    {
+     "rule": "drv_champ_pos <= 6.00",
+     "weight": 0.0172
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Max Verstappen",
+       "Circuit": "Silverstone Circuit",
+       "Earlier_Starts_Here": 10,
+       "Wins_Here": 2,
+       "Podiums_Here": 4,
+       "Best_Finish_Here": 1,
+       "Avg_Finish_Here": 7.3,
+       "Last_Season_Here": 2023
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": [
+      {
+       "Driver": "Max Verstappen",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 11,
+       "Points_So_Far": 213.0,
+       "Wins_So_Far": 7,
+       "Podiums_So_Far": 8,
+       "Avg_Finish_So_Far": 3.55
+      }
+     ]
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "Red Bull",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 11,
+       "Car_Starts": 22,
+       "Classified": 19,
+       "Mechanical_Failures": 1,
+       "Classified_Rate": 0.864,
+       "Team_Podiums_So_Far": 12
+      }
+     ]
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Max Verstappen\",\n \"race\": \"2024 British Grand Prix\",\n \"team\": \"Red Bull\",\n \"circuit\": \"Silverstone Circuit\",\n \"probability\": 0.5442,\n \"threshold\": 0.3366,\n \"predicted_class\": \"podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.729\",\n   \"contribution\": 0.0669\n  },\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.383\",\n   \"contribution\": 0.0355\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"1\",\n   \"contribution\": 0.0346\n  },\n  {\n   \"feature\": \"drv_champ_pos\",\n   \"label\": \"Driver's championship position before the race\",\n   \"value\": \"1\",\n   \"contribution\": 0.0313\n  },\n  {\n   \"feature\": \"drv_form_podium_rank\",\n   \"label\": \"Rank of the driver's podium form in this field\",\n   \"value\": \"1\",\n   \"contribution\": 0.031\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"team_starts\",\n   \"label\": \"Team's earlier races\",\n   \"value\": \"515\",\n   \"contribution\": -0.002\n  },\n  {\n   \"feature\": \"drv_form_dnf\",\n   \"label\": \"Driver's recent retirement rate\",\n   \"value\": \"0.043\",\n   \"contribution\": -0.0019\n  },\n  {\n   \"feature\": \"years_since_reg_change\",\n   \"label\": \"Years since the last big rule change\",\n   \"value\": \"2\",\n   \"contribution\": -0.0007\n  },\n  {\n   \"feature\": \"drv_age\",\n   \"label\": \"Driver's age on race day\",\n   \"value\": \"26.768\",\n   \"contribution\": -0.0001\n  },\n  {\n   \"feature\": \"con_form_mech\",\n   \"label\": \"Team's recent mechanical failure rate\",\n   \"value\": \"0.022\",\n   \"contribution\": -0.0\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"4\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"4\",\n  \"Places lost or gained from qualifying to grid\": \"0\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"1\",\n  \"Driver's points as a share of the leader's\": \"1\",\n  \"Driver's wins so far this season\": \"7\",\n  \"Team's championship position before the race\": \"1\",\n  \"Team's points as a share of the leading team's\": \"1\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"0.729\",\n  \"Driver's recent average finish\": \"2.841\",\n  \"Driver's recent retirement rate\": \"0.043\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.485\",\n  \"Team's recent best finish\": \"2.231\",\n  \"Team's recent mechanical failure rate\": \"0.022\",\n  \"Driver's earlier Grand Prix starts\": \"196\",\n  \"Driver's age on race day\": \"26.768\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"515\",\n  \"Driver's earlier starts at this circuit\": \"10\",\n  \"Driver's podium rate at this circuit\": \"0.4\",\n  \"Team's podium rate at this circuit\": \"0.25\",\n  \"Driver Elo rating\": \"1834.71\",\n  \"Team Elo rating\": \"1804.044\",\n  \"Rank of the driver's podium form in this field\": \"1\",\n  \"Rank of the driver's average finish in this field\": \"1\",\n  \"Rank of the team's podium form in this field\": \"1.5\",\n  \"Rank of the driver's Elo in this field\": \"1\",\n  \"Rank of the team's Elo in this field\": \"1.5\",\n  \"Top-3-rated drivers starting ahead\": \"1\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.383\",\n  \"Typical places changed at this circuit\": \"4.583\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2024\",\n  \"Years since the last big rule change\": \"2\"\n },\n \"lime\": [\n  {\n   \"rule\": \"circuit_grid_prior > 0.22\",\n   \"weight\": 0.0821\n  },\n  {\n   \"rule\": \"quali_pos_d <= 6.00\",\n   \"weight\": 0.0681\n  },\n  {\n   \"rule\": \"grid_f <= 6.00\",\n   \"weight\": 0.0674\n  },\n  {\n   \"rule\": \"drv_form_podium > 0.18\",\n   \"weight\": 0.0485\n  },\n  {\n   \"rule\": \"con_points_share > 0.50\",\n   \"weight\": 0.0417\n  },\n  {\n   \"rule\": \"con_form_podium > 0.24\",\n   \"weight\": 0.0276\n  },\n  {\n   \"rule\": \"drv_points_share > 0.38\",\n   \"weight\": 0.0203\n  },\n  {\n   \"rule\": \"con_form_best <= 4.37\",\n   \"weight\": 0.0201\n  },\n  {\n   \"rule\": \"drv_form_podium_rank <= 6.00\",\n   \"weight\": 0.0193\n  },\n  {\n   \"rule\": \"drv_champ_pos <= 6.00\",\n   \"weight\": 0.0172\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Circuit\": \"Silverstone Circuit\",\n     \"Earlier_Starts_Here\": 10,\n     \"Wins_Here\": 2,\n     \"Podiums_Here\": 4,\n     \"Best_Finish_Here\": 1,\n     \"Avg_Finish_Here\": 7.3,\n     \"Last_Season_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 11,\n     \"Points_So_Far\": 213.0,\n     \"Wins_So_Far\": 7,\n     \"Podiums_So_Far\": 8,\n     \"Avg_Finish_So_Far\": 3.55\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"Red Bull\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 11,\n     \"Car_Starts\": 22,\n     \"Classified\": 19,\n     \"Mechanical_Failures\": 1,\n     \"Classified_Rate\": 0.864,\n     \"Team_Podiums_So_Far\": 12\n    }\n   ]\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Max Verstappen a 54% podium probability for the 2024 British Grand Prix: predicted podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Driver's recent podium rate (0.729, +6.7 points), Past podium rate from this grid slot at this circuit (0.383, +3.5 points), Team's points as a share of the leading team's (1, +3.5 points), Driver's championship position before the race (1, +3.1 points), Rank of the driver's podium form in this field (1, +3.1 points).\nPushed it down: Team's earlier races (515, -0.2 points), Driver's recent retirement rate (0.043, -0.2 points), Years since the last big rule change (2, -0.1 points), Driver's age on race day (26.768, -0.0 points), Team's recent mechanical failure rate (0.022, -0.0 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E03",
+  "label": "Jack Doohan, 2024 Abu Dhabi Grand Prix",
+  "why": "Milestone 1 partial-record case (section 8.2): debut, predicted no podium (0.0066)",
+  "actual_finish": "P15",
+  "actual_podium": false,
+  "probability": 0.006645126389916041,
+  "predicted_podium": false,
+  "shap_additivity_error": 1.0668549377257364e-16,
+  "lime_fit_r2": 0.09566453029624244,
+  "lime_shap_same_direction": [
+   "7",
+   7
+  ],
+  "context": {
+   "driver": "Jack Doohan",
+   "race": "2024 Abu Dhabi Grand Prix",
+   "team": "Alpine F1 Team",
+   "circuit": "Yas Marina Circuit",
+   "probability": 0.0066,
+   "threshold": 0.3366,
+   "predicted_class": "no podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "drv_age",
+     "label": "Driver's age on race day",
+     "value": "21.884",
+     "contribution": 0.0006
+    },
+    {
+     "feature": "drv_form_dnf",
+     "label": "Driver's recent retirement rate",
+     "value": "no history",
+     "contribution": 0.0005
+    },
+    {
+     "feature": "drv_form_n",
+     "label": "Earlier races behind the form values",
+     "value": "0",
+     "contribution": 0.0
+    },
+    {
+     "feature": "field_size",
+     "label": "Number of starters",
+     "value": "20",
+     "contribution": 0.0
+    },
+    {
+     "feature": "grid_penalty_d",
+     "label": "Places lost or gained from qualifying to grid",
+     "value": "-3",
+     "contribution": 0.0
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.002",
+     "contribution": -0.0201
+    },
+    {
+     "feature": "grid_f",
+     "label": "Starting grid slot",
+     "value": "17",
+     "contribution": -0.0195
+    },
+    {
+     "feature": "quali_pos_d",
+     "label": "Qualifying position",
+     "value": "20",
+     "contribution": -0.019
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "0.092",
+     "contribution": -0.0122
+    },
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "no history",
+     "contribution": -0.0106
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "17",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "20",
+    "Places lost or gained from qualifying to grid": "-3",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "24",
+    "Driver's points as a share of the leader's": "0",
+    "Driver's wins so far this season": "0",
+    "Team's championship position before the race": "6",
+    "Team's points as a share of the leading team's": "0.092",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "no history",
+    "Driver's recent average finish": "no history",
+    "Driver's recent retirement rate": "no history",
+    "Earlier races behind the form values": "0",
+    "Team's recent podium rate": "0.099",
+    "Team's recent best finish": "10.461",
+    "Team's recent mechanical failure rate": "0.093",
+    "Driver's earlier Grand Prix starts": "0",
+    "Driver's age on race day": "21.884",
+    "Driver's first season": "1",
+    "Team's earlier races": "761",
+    "Driver's earlier starts at this circuit": "0",
+    "Driver's podium rate at this circuit": "no history",
+    "Team's podium rate at this circuit": "0.033",
+    "Driver Elo rating": "1500",
+    "Team Elo rating": "1407.264",
+    "Rank of the driver's podium form in this field": "no history",
+    "Rank of the driver's average finish in this field": "no history",
+    "Rank of the team's podium form in this field": "9.5",
+    "Rank of the driver's Elo in this field": "11",
+    "Rank of the team's Elo in this field": "11.5",
+    "Top-3-rated drivers starting ahead": "2",
+    "Past podium rate from this grid slot at this circuit": "0.002",
+    "Typical places changed at this circuit": "2.586",
+    "Number of starters": "20",
+    "Season": "2024",
+    "Years since the last big rule change": "2"
+   },
+   "lime": [
+    {
+     "rule": "pit_lane_start <= 0.00",
+     "weight": -0.0292
+    },
+    {
+     "rule": "circuit_grid_prior <= 0.00",
+     "weight": -0.0274
+    },
+    {
+     "rule": "grid_f > 16.00",
+     "weight": -0.0253
+    },
+    {
+     "rule": "quali_pos_d > 16.00",
+     "weight": -0.025
+    },
+    {
+     "rule": "0.00 < drv_form_podium <= 0.18",
+     "weight": -0.015
+    },
+    {
+     "rule": "0.05 < con_points_share <= 0.12",
+     "weight": -0.0142
+    },
+    {
+     "rule": "strong_cars_ahead <= 2.00",
+     "weight": 0.0138
+    },
+    {
+     "rule": "9.21 < con_form_best <= 11.16",
+     "weight": -0.0121
+    },
+    {
+     "rule": "drv_points_share <= 0.02",
+     "weight": -0.0109
+    },
+    {
+     "rule": "11.53 < drv_form_finish <= 13.66",
+     "weight": -0.0102
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": []
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": []
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "Alpine F1 Team",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 23,
+       "Car_Starts": 46,
+       "Classified": 40,
+       "Mechanical_Failures": 4,
+       "Classified_Rate": 0.87,
+       "Team_Podiums_So_Far": 2
+      }
+     ]
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Jack Doohan\",\n \"race\": \"2024 Abu Dhabi Grand Prix\",\n \"team\": \"Alpine F1 Team\",\n \"circuit\": \"Yas Marina Circuit\",\n \"probability\": 0.0066,\n \"threshold\": 0.3366,\n \"predicted_class\": \"no podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_age\",\n   \"label\": \"Driver's age on race day\",\n   \"value\": \"21.884\",\n   \"contribution\": 0.0006\n  },\n  {\n   \"feature\": \"drv_form_dnf\",\n   \"label\": \"Driver's recent retirement rate\",\n   \"value\": \"no history\",\n   \"contribution\": 0.0005\n  },\n  {\n   \"feature\": \"drv_form_n\",\n   \"label\": \"Earlier races behind the form values\",\n   \"value\": \"0\",\n   \"contribution\": 0.0\n  },\n  {\n   \"feature\": \"field_size\",\n   \"label\": \"Number of starters\",\n   \"value\": \"20\",\n   \"contribution\": 0.0\n  },\n  {\n   \"feature\": \"grid_penalty_d\",\n   \"label\": \"Places lost or gained from qualifying to grid\",\n   \"value\": \"-3\",\n   \"contribution\": 0.0\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.002\",\n   \"contribution\": -0.0201\n  },\n  {\n   \"feature\": \"grid_f\",\n   \"label\": \"Starting grid slot\",\n   \"value\": \"17\",\n   \"contribution\": -0.0195\n  },\n  {\n   \"feature\": \"quali_pos_d\",\n   \"label\": \"Qualifying position\",\n   \"value\": \"20\",\n   \"contribution\": -0.019\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"0.092\",\n   \"contribution\": -0.0122\n  },\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"no history\",\n   \"contribution\": -0.0106\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"17\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"20\",\n  \"Places lost or gained from qualifying to grid\": \"-3\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"24\",\n  \"Driver's points as a share of the leader's\": \"0\",\n  \"Driver's wins so far this season\": \"0\",\n  \"Team's championship position before the race\": \"6\",\n  \"Team's points as a share of the leading team's\": \"0.092\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"no history\",\n  \"Driver's recent average finish\": \"no history\",\n  \"Driver's recent retirement rate\": \"no history\",\n  \"Earlier races behind the form values\": \"0\",\n  \"Team's recent podium rate\": \"0.099\",\n  \"Team's recent best finish\": \"10.461\",\n  \"Team's recent mechanical failure rate\": \"0.093\",\n  \"Driver's earlier Grand Prix starts\": \"0\",\n  \"Driver's age on race day\": \"21.884\",\n  \"Driver's first season\": \"1\",\n  \"Team's earlier races\": \"761\",\n  \"Driver's earlier starts at this circuit\": \"0\",\n  \"Driver's podium rate at this circuit\": \"no history\",\n  \"Team's podium rate at this circuit\": \"0.033\",\n  \"Driver Elo rating\": \"1500\",\n  \"Team Elo rating\": \"1407.264\",\n  \"Rank of the driver's podium form in this field\": \"no history\",\n  \"Rank of the driver's average finish in this field\": \"no history\",\n  \"Rank of the team's podium form in this field\": \"9.5\",\n  \"Rank of the driver's Elo in this field\": \"11\",\n  \"Rank of the team's Elo in this field\": \"11.5\",\n  \"Top-3-rated drivers starting ahead\": \"2\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.002\",\n  \"Typical places changed at this circuit\": \"2.586\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2024\",\n  \"Years since the last big rule change\": \"2\"\n },\n \"lime\": [\n  {\n   \"rule\": \"pit_lane_start <= 0.00\",\n   \"weight\": -0.0292\n  },\n  {\n   \"rule\": \"circuit_grid_prior <= 0.00\",\n   \"weight\": -0.0274\n  },\n  {\n   \"rule\": \"grid_f > 16.00\",\n   \"weight\": -0.0253\n  },\n  {\n   \"rule\": \"quali_pos_d > 16.00\",\n   \"weight\": -0.025\n  },\n  {\n   \"rule\": \"0.00 < drv_form_podium <= 0.18\",\n   \"weight\": -0.015\n  },\n  {\n   \"rule\": \"0.05 < con_points_share <= 0.12\",\n   \"weight\": -0.0142\n  },\n  {\n   \"rule\": \"strong_cars_ahead <= 2.00\",\n   \"weight\": 0.0138\n  },\n  {\n   \"rule\": \"9.21 < con_form_best <= 11.16\",\n   \"weight\": -0.0121\n  },\n  {\n   \"rule\": \"drv_points_share <= 0.02\",\n   \"weight\": -0.0109\n  },\n  {\n   \"rule\": \"11.53 < drv_form_finish <= 13.66\",\n   \"weight\": -0.0102\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": []\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": []\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"Alpine F1 Team\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 23,\n     \"Car_Starts\": 46,\n     \"Classified\": 40,\n     \"Mechanical_Failures\": 4,\n     \"Classified_Rate\": 0.87,\n     \"Team_Podiums_So_Far\": 2\n    }\n   ]\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Jack Doohan a 1% podium probability for the 2024 Abu Dhabi Grand Prix: predicted no podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Driver's age on race day (21.884, +0.1 points), Driver's recent retirement rate (no history, +0.1 points), Earlier races behind the form values (0, +0.0 points), Number of starters (20, +0.0 points), Places lost or gained from qualifying to grid (-3, +0.0 points).\nPushed it down: Past podium rate from this grid slot at this circuit (0.002, -2.0 points), Starting grid slot (17, -1.9 points), Qualifying position (20, -1.9 points), Team's points as a share of the leading team's (0.092, -1.2 points), Driver's recent podium rate (no history, -1.1 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E04",
+  "label": "Lando Norris, 2024 Miami Grand Prix",
+  "why": "the brief's example; started P5 and won (a podium the model may miss)",
+  "actual_finish": "P1",
+  "actual_podium": true,
+  "probability": 0.23055127164773595,
+  "predicted_podium": false,
+  "shap_additivity_error": 3.0531133177191805e-16,
+  "lime_fit_r2": 0.5048202944803397,
+  "lime_shap_same_direction": [
+   "7",
+   8
+  ],
+  "context": {
+   "driver": "Lando Norris",
+   "race": "2024 Miami Grand Prix",
+   "team": "McLaren",
+   "circuit": "Miami International Autodrome",
+   "probability": 0.2306,
+   "threshold": 0.3366,
+   "predicted_class": "no podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.426",
+     "contribution": 0.0514
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "0.492",
+     "contribution": 0.0267
+    },
+    {
+     "feature": "drv_form_podium_rank",
+     "label": "Rank of the driver's podium form in this field",
+     "value": "3",
+     "contribution": 0.0255
+    },
+    {
+     "feature": "drv_champ_pos",
+     "label": "Driver's championship position before the race",
+     "value": "5",
+     "contribution": 0.0188
+    },
+    {
+     "feature": "drv_points_share",
+     "label": "Driver's points as a share of the leader's",
+     "value": "0.527",
+     "contribution": 0.0158
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.179",
+     "contribution": -0.0312
+    },
+    {
+     "feature": "grid_f",
+     "label": "Starting grid slot",
+     "value": "5",
+     "contribution": -0.0162
+    },
+    {
+     "feature": "strong_cars_ahead",
+     "label": "Top-3-rated drivers starting ahead",
+     "value": "3",
+     "contribution": -0.0134
+    },
+    {
+     "feature": "quali_pos_d",
+     "label": "Qualifying position",
+     "value": "5",
+     "contribution": -0.0093
+    },
+    {
+     "feature": "drv_elo",
+     "label": "Driver Elo rating",
+     "value": "1635.713",
+     "contribution": -0.0045
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "5",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "5",
+    "Places lost or gained from qualifying to grid": "0",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "5",
+    "Driver's points as a share of the leader's": "0.527",
+    "Driver's wins so far this season": "0",
+    "Team's championship position before the race": "3",
+    "Team's points as a share of the leading team's": "0.492",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "0.426",
+    "Driver's recent average finish": "5.635",
+    "Driver's recent retirement rate": "0.059",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.243",
+    "Team's recent best finish": "4.627",
+    "Team's recent mechanical failure rate": "0.022",
+    "Driver's earlier Grand Prix starts": "109",
+    "Driver's age on race day": "24.476",
+    "Driver's first season": "0",
+    "Team's earlier races": "952",
+    "Driver's earlier starts at this circuit": "2",
+    "Driver's podium rate at this circuit": "0",
+    "Team's podium rate at this circuit": "0",
+    "Driver Elo rating": "1635.713",
+    "Team Elo rating": "1591.526",
+    "Rank of the driver's podium form in this field": "3",
+    "Rank of the driver's average finish in this field": "4",
+    "Rank of the team's podium form in this field": "5.5",
+    "Rank of the driver's Elo in this field": "6",
+    "Rank of the team's Elo in this field": "7.5",
+    "Top-3-rated drivers starting ahead": "3",
+    "Past podium rate from this grid slot at this circuit": "0.179",
+    "Typical places changed at this circuit": "2.986",
+    "Number of starters": "20",
+    "Season": "2024",
+    "Years since the last big rule change": "2"
+   },
+   "lime": [
+    {
+     "rule": "quali_pos_d <= 6.00",
+     "weight": 0.0673
+    },
+    {
+     "rule": "grid_f <= 6.00",
+     "weight": 0.0665
+    },
+    {
+     "rule": "drv_form_podium > 0.18",
+     "weight": 0.0485
+    },
+    {
+     "rule": "con_form_podium > 0.24",
+     "weight": 0.0278
+    },
+    {
+     "rule": "0.05 < circuit_grid_prior <= 0.22",
+     "weight": -0.0213
+    },
+    {
+     "rule": "drv_points_share > 0.38",
+     "weight": 0.0208
+    },
+    {
+     "rule": "pit_lane_start <= 0.00",
+     "weight": -0.0199
+    },
+    {
+     "rule": "drv_form_podium_rank <= 6.00",
+     "weight": 0.0191
+    },
+    {
+     "rule": "drv_champ_pos <= 6.00",
+     "weight": 0.0158
+    },
+    {
+     "rule": "drv_form_finish <= 7.92",
+     "weight": 0.0154
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Lando Norris",
+       "Circuit": "Miami International Autodrome",
+       "Earlier_Starts_Here": 2,
+       "Wins_Here": 0,
+       "Podiums_Here": 0,
+       "Best_Finish_Here": 17,
+       "Avg_Finish_Here": 18.0,
+       "Last_Season_Here": 2023
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": [
+      {
+       "Driver": "Lando Norris",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 5,
+       "Points_So_Far": 55.0,
+       "Wins_So_Far": 0,
+       "Podiums_So_Far": 2,
+       "Avg_Finish_So_Far": 4.8
+      }
+     ]
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "McLaren",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 5,
+       "Car_Starts": 10,
+       "Classified": 10,
+       "Mechanical_Failures": 0,
+       "Classified_Rate": 1.0,
+       "Team_Podiums_So_Far": 2
+      }
+     ]
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Lando Norris\",\n \"race\": \"2024 Miami Grand Prix\",\n \"team\": \"McLaren\",\n \"circuit\": \"Miami International Autodrome\",\n \"probability\": 0.2306,\n \"threshold\": 0.3366,\n \"predicted_class\": \"no podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.426\",\n   \"contribution\": 0.0514\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"0.492\",\n   \"contribution\": 0.0267\n  },\n  {\n   \"feature\": \"drv_form_podium_rank\",\n   \"label\": \"Rank of the driver's podium form in this field\",\n   \"value\": \"3\",\n   \"contribution\": 0.0255\n  },\n  {\n   \"feature\": \"drv_champ_pos\",\n   \"label\": \"Driver's championship position before the race\",\n   \"value\": \"5\",\n   \"contribution\": 0.0188\n  },\n  {\n   \"feature\": \"drv_points_share\",\n   \"label\": \"Driver's points as a share of the leader's\",\n   \"value\": \"0.527\",\n   \"contribution\": 0.0158\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.179\",\n   \"contribution\": -0.0312\n  },\n  {\n   \"feature\": \"grid_f\",\n   \"label\": \"Starting grid slot\",\n   \"value\": \"5\",\n   \"contribution\": -0.0162\n  },\n  {\n   \"feature\": \"strong_cars_ahead\",\n   \"label\": \"Top-3-rated drivers starting ahead\",\n   \"value\": \"3\",\n   \"contribution\": -0.0134\n  },\n  {\n   \"feature\": \"quali_pos_d\",\n   \"label\": \"Qualifying position\",\n   \"value\": \"5\",\n   \"contribution\": -0.0093\n  },\n  {\n   \"feature\": \"drv_elo\",\n   \"label\": \"Driver Elo rating\",\n   \"value\": \"1635.713\",\n   \"contribution\": -0.0045\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"5\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"5\",\n  \"Places lost or gained from qualifying to grid\": \"0\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"5\",\n  \"Driver's points as a share of the leader's\": \"0.527\",\n  \"Driver's wins so far this season\": \"0\",\n  \"Team's championship position before the race\": \"3\",\n  \"Team's points as a share of the leading team's\": \"0.492\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"0.426\",\n  \"Driver's recent average finish\": \"5.635\",\n  \"Driver's recent retirement rate\": \"0.059\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.243\",\n  \"Team's recent best finish\": \"4.627\",\n  \"Team's recent mechanical failure rate\": \"0.022\",\n  \"Driver's earlier Grand Prix starts\": \"109\",\n  \"Driver's age on race day\": \"24.476\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"952\",\n  \"Driver's earlier starts at this circuit\": \"2\",\n  \"Driver's podium rate at this circuit\": \"0\",\n  \"Team's podium rate at this circuit\": \"0\",\n  \"Driver Elo rating\": \"1635.713\",\n  \"Team Elo rating\": \"1591.526\",\n  \"Rank of the driver's podium form in this field\": \"3\",\n  \"Rank of the driver's average finish in this field\": \"4\",\n  \"Rank of the team's podium form in this field\": \"5.5\",\n  \"Rank of the driver's Elo in this field\": \"6\",\n  \"Rank of the team's Elo in this field\": \"7.5\",\n  \"Top-3-rated drivers starting ahead\": \"3\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.179\",\n  \"Typical places changed at this circuit\": \"2.986\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2024\",\n  \"Years since the last big rule change\": \"2\"\n },\n \"lime\": [\n  {\n   \"rule\": \"quali_pos_d <= 6.00\",\n   \"weight\": 0.0673\n  },\n  {\n   \"rule\": \"grid_f <= 6.00\",\n   \"weight\": 0.0665\n  },\n  {\n   \"rule\": \"drv_form_podium > 0.18\",\n   \"weight\": 0.0485\n  },\n  {\n   \"rule\": \"con_form_podium > 0.24\",\n   \"weight\": 0.0278\n  },\n  {\n   \"rule\": \"0.05 < circuit_grid_prior <= 0.22\",\n   \"weight\": -0.0213\n  },\n  {\n   \"rule\": \"drv_points_share > 0.38\",\n   \"weight\": 0.0208\n  },\n  {\n   \"rule\": \"pit_lane_start <= 0.00\",\n   \"weight\": -0.0199\n  },\n  {\n   \"rule\": \"drv_form_podium_rank <= 6.00\",\n   \"weight\": 0.0191\n  },\n  {\n   \"rule\": \"drv_champ_pos <= 6.00\",\n   \"weight\": 0.0158\n  },\n  {\n   \"rule\": \"drv_form_finish <= 7.92\",\n   \"weight\": 0.0154\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Circuit\": \"Miami International Autodrome\",\n     \"Earlier_Starts_Here\": 2,\n     \"Wins_Here\": 0,\n     \"Podiums_Here\": 0,\n     \"Best_Finish_Here\": 17,\n     \"Avg_Finish_Here\": 18.0,\n     \"Last_Season_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 5,\n     \"Points_So_Far\": 55.0,\n     \"Wins_So_Far\": 0,\n     \"Podiums_So_Far\": 2,\n     \"Avg_Finish_So_Far\": 4.8\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"McLaren\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 5,\n     \"Car_Starts\": 10,\n     \"Classified\": 10,\n     \"Mechanical_Failures\": 0,\n     \"Classified_Rate\": 1.0,\n     \"Team_Podiums_So_Far\": 2\n    }\n   ]\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Lando Norris a 23% podium probability for the 2024 Miami Grand Prix: predicted no podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Driver's recent podium rate (0.426, +5.1 points), Team's points as a share of the leading team's (0.492, +2.7 points), Rank of the driver's podium form in this field (3, +2.5 points), Driver's championship position before the race (5, +1.9 points), Driver's points as a share of the leader's (0.527, +1.6 points).\nPushed it down: Past podium rate from this grid slot at this circuit (0.179, -3.1 points), Starting grid slot (5, -1.6 points), Top-3-rated drivers starting ahead (3, -1.3 points), Qualifying position (5, -0.9 points), Driver Elo rating (1635.713, -0.4 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E05",
+  "label": "Max Verstappen, 2024 São Paulo Grand Prix",
+  "why": "started P17 after a penalty and won: strong driver, poor grid slot",
+  "actual_finish": "P1",
+  "actual_podium": true,
+  "probability": 0.3256545327215861,
+  "predicted_podium": false,
+  "shap_additivity_error": 1.6653345369377348e-16,
+  "lime_fit_r2": 0.2954939993242607,
+  "lime_shap_same_direction": [
+   "9",
+   9
+  ],
+  "context": {
+   "driver": "Max Verstappen",
+   "race": "2024 São Paulo Grand Prix",
+   "team": "Red Bull",
+   "circuit": "Autódromo José Carlos Pace",
+   "probability": 0.3257,
+   "threshold": 0.3366,
+   "predicted_class": "no podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.528",
+     "contribution": 0.0669
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "0.905",
+     "contribution": 0.0377
+    },
+    {
+     "feature": "drv_champ_pos",
+     "label": "Driver's championship position before the race",
+     "value": "1",
+     "contribution": 0.0375
+    },
+    {
+     "feature": "drv_form_podium_rank",
+     "label": "Rank of the driver's podium form in this field",
+     "value": "3",
+     "contribution": 0.0333
+    },
+    {
+     "feature": "drv_points_share",
+     "label": "Driver's points as a share of the leader's",
+     "value": "1",
+     "contribution": 0.0311
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.023",
+     "contribution": -0.047
+    },
+    {
+     "feature": "grid_f",
+     "label": "Starting grid slot",
+     "value": "17",
+     "contribution": -0.046
+    },
+    {
+     "feature": "quali_pos_d",
+     "label": "Qualifying position",
+     "value": "12",
+     "contribution": -0.0395
+    },
+    {
+     "feature": "strong_cars_ahead",
+     "label": "Top-3-rated drivers starting ahead",
+     "value": "2",
+     "contribution": -0.0099
+    },
+    {
+     "feature": "drv_form_dnf",
+     "label": "Driver's recent retirement rate",
+     "value": "0.012",
+     "contribution": -0.0047
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "17",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "12",
+    "Places lost or gained from qualifying to grid": "5",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "1",
+    "Driver's points as a share of the leader's": "1",
+    "Driver's wins so far this season": "7",
+    "Team's championship position before the race": "3",
+    "Team's points as a share of the leading team's": "0.905",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "0.528",
+    "Driver's recent average finish": "3.685",
+    "Driver's recent retirement rate": "0.012",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.298",
+    "Team's recent best finish": "3.51",
+    "Team's recent mechanical failure rate": "0.006",
+    "Driver's earlier Grand Prix starts": "205",
+    "Driver's age on race day": "27.094",
+    "Driver's first season": "0",
+    "Team's earlier races": "524",
+    "Driver's earlier starts at this circuit": "8",
+    "Driver's podium rate at this circuit": "0.625",
+    "Team's podium rate at this circuit": "0.231",
+    "Driver Elo rating": "1837.647",
+    "Team Elo rating": "1785.874",
+    "Rank of the driver's podium form in this field": "3",
+    "Rank of the driver's average finish in this field": "2",
+    "Rank of the team's podium form in this field": "5.5",
+    "Rank of the driver's Elo in this field": "1",
+    "Rank of the team's Elo in this field": "1.5",
+    "Top-3-rated drivers starting ahead": "2",
+    "Past podium rate from this grid slot at this circuit": "0.023",
+    "Typical places changed at this circuit": "4.354",
+    "Number of starters": "20",
+    "Season": "2024",
+    "Years since the last big rule change": "2"
+   },
+   "lime": [
+    {
+     "rule": "drv_form_podium > 0.18",
+     "weight": 0.0495
+    },
+    {
+     "rule": "con_points_share > 0.50",
+     "weight": 0.0424
+    },
+    {
+     "rule": "0.00 < circuit_grid_prior <= 0.05",
+     "weight": -0.0319
+    },
+    {
+     "rule": "con_form_podium > 0.24",
+     "weight": 0.0277
+    },
+    {
+     "rule": "grid_f > 16.00",
+     "weight": -0.0246
+    },
+    {
+     "rule": "11.00 < quali_pos_d <= 16.00",
+     "weight": -0.0242
+    },
+    {
+     "rule": "drv_points_share > 0.38",
+     "weight": 0.0227
+    },
+    {
+     "rule": "drv_form_podium_rank <= 6.00",
+     "weight": 0.0207
+    },
+    {
+     "rule": "con_form_best <= 4.37",
+     "weight": 0.0202
+    },
+    {
+     "rule": "drv_champ_pos <= 6.00",
+     "weight": 0.0175
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Max Verstappen",
+       "Circuit": "Autódromo José Carlos Pace",
+       "Earlier_Starts_Here": 8,
+       "Wins_Here": 2,
+       "Podiums_Here": 5,
+       "Best_Finish_Here": 1,
+       "Avg_Finish_Here": 3.63,
+       "Last_Season_Here": 2023
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": [
+      {
+       "Driver": "Max Verstappen",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 20,
+       "Points_So_Far": 330.0,
+       "Wins_So_Far": 7,
+       "Podiums_So_Far": 12,
+       "Avg_Finish_So_Far": 3.7
+      }
+     ]
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "Red Bull",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 20,
+       "Car_Starts": 40,
+       "Classified": 36,
+       "Mechanical_Failures": 1,
+       "Classified_Rate": 0.9,
+       "Team_Podiums_So_Far": 16
+      }
+     ]
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Max Verstappen\",\n \"race\": \"2024 São Paulo Grand Prix\",\n \"team\": \"Red Bull\",\n \"circuit\": \"Autódromo José Carlos Pace\",\n \"probability\": 0.3257,\n \"threshold\": 0.3366,\n \"predicted_class\": \"no podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.528\",\n   \"contribution\": 0.0669\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"0.905\",\n   \"contribution\": 0.0377\n  },\n  {\n   \"feature\": \"drv_champ_pos\",\n   \"label\": \"Driver's championship position before the race\",\n   \"value\": \"1\",\n   \"contribution\": 0.0375\n  },\n  {\n   \"feature\": \"drv_form_podium_rank\",\n   \"label\": \"Rank of the driver's podium form in this field\",\n   \"value\": \"3\",\n   \"contribution\": 0.0333\n  },\n  {\n   \"feature\": \"drv_points_share\",\n   \"label\": \"Driver's points as a share of the leader's\",\n   \"value\": \"1\",\n   \"contribution\": 0.0311\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.023\",\n   \"contribution\": -0.047\n  },\n  {\n   \"feature\": \"grid_f\",\n   \"label\": \"Starting grid slot\",\n   \"value\": \"17\",\n   \"contribution\": -0.046\n  },\n  {\n   \"feature\": \"quali_pos_d\",\n   \"label\": \"Qualifying position\",\n   \"value\": \"12\",\n   \"contribution\": -0.0395\n  },\n  {\n   \"feature\": \"strong_cars_ahead\",\n   \"label\": \"Top-3-rated drivers starting ahead\",\n   \"value\": \"2\",\n   \"contribution\": -0.0099\n  },\n  {\n   \"feature\": \"drv_form_dnf\",\n   \"label\": \"Driver's recent retirement rate\",\n   \"value\": \"0.012\",\n   \"contribution\": -0.0047\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"17\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"12\",\n  \"Places lost or gained from qualifying to grid\": \"5\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"1\",\n  \"Driver's points as a share of the leader's\": \"1\",\n  \"Driver's wins so far this season\": \"7\",\n  \"Team's championship position before the race\": \"3\",\n  \"Team's points as a share of the leading team's\": \"0.905\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"0.528\",\n  \"Driver's recent average finish\": \"3.685\",\n  \"Driver's recent retirement rate\": \"0.012\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.298\",\n  \"Team's recent best finish\": \"3.51\",\n  \"Team's recent mechanical failure rate\": \"0.006\",\n  \"Driver's earlier Grand Prix starts\": \"205\",\n  \"Driver's age on race day\": \"27.094\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"524\",\n  \"Driver's earlier starts at this circuit\": \"8\",\n  \"Driver's podium rate at this circuit\": \"0.625\",\n  \"Team's podium rate at this circuit\": \"0.231\",\n  \"Driver Elo rating\": \"1837.647\",\n  \"Team Elo rating\": \"1785.874\",\n  \"Rank of the driver's podium form in this field\": \"3\",\n  \"Rank of the driver's average finish in this field\": \"2\",\n  \"Rank of the team's podium form in this field\": \"5.5\",\n  \"Rank of the driver's Elo in this field\": \"1\",\n  \"Rank of the team's Elo in this field\": \"1.5\",\n  \"Top-3-rated drivers starting ahead\": \"2\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.023\",\n  \"Typical places changed at this circuit\": \"4.354\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2024\",\n  \"Years since the last big rule change\": \"2\"\n },\n \"lime\": [\n  {\n   \"rule\": \"drv_form_podium > 0.18\",\n   \"weight\": 0.0495\n  },\n  {\n   \"rule\": \"con_points_share > 0.50\",\n   \"weight\": 0.0424\n  },\n  {\n   \"rule\": \"0.00 < circuit_grid_prior <= 0.05\",\n   \"weight\": -0.0319\n  },\n  {\n   \"rule\": \"con_form_podium > 0.24\",\n   \"weight\": 0.0277\n  },\n  {\n   \"rule\": \"grid_f > 16.00\",\n   \"weight\": -0.0246\n  },\n  {\n   \"rule\": \"11.00 < quali_pos_d <= 16.00\",\n   \"weight\": -0.0242\n  },\n  {\n   \"rule\": \"drv_points_share > 0.38\",\n   \"weight\": 0.0227\n  },\n  {\n   \"rule\": \"drv_form_podium_rank <= 6.00\",\n   \"weight\": 0.0207\n  },\n  {\n   \"rule\": \"con_form_best <= 4.37\",\n   \"weight\": 0.0202\n  },\n  {\n   \"rule\": \"drv_champ_pos <= 6.00\",\n   \"weight\": 0.0175\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Circuit\": \"Autódromo José Carlos Pace\",\n     \"Earlier_Starts_Here\": 8,\n     \"Wins_Here\": 2,\n     \"Podiums_Here\": 5,\n     \"Best_Finish_Here\": 1,\n     \"Avg_Finish_Here\": 3.63,\n     \"Last_Season_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 20,\n     \"Points_So_Far\": 330.0,\n     \"Wins_So_Far\": 7,\n     \"Podiums_So_Far\": 12,\n     \"Avg_Finish_So_Far\": 3.7\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"Red Bull\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 20,\n     \"Car_Starts\": 40,\n     \"Classified\": 36,\n     \"Mechanical_Failures\": 1,\n     \"Classified_Rate\": 0.9,\n     \"Team_Podiums_So_Far\": 16\n    }\n   ]\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Max Verstappen a 33% podium probability for the 2024 São Paulo Grand Prix: predicted no podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Driver's recent podium rate (0.528, +6.7 points), Team's points as a share of the leading team's (0.905, +3.8 points), Driver's championship position before the race (1, +3.8 points), Rank of the driver's podium form in this field (3, +3.3 points), Driver's points as a share of the leader's (1, +3.1 points).\nPushed it down: Past podium rate from this grid slot at this circuit (0.023, -4.7 points), Starting grid slot (17, -4.6 points), Qualifying position (12, -4.0 points), Top-3-rated drivers starting ahead (2, -1.0 points), Driver's recent retirement rate (0.012, -0.5 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E06",
+  "label": "Sergio Pérez, 2024 Monaco Grand Prix",
+  "why": "started P16 and crashed on lap 1: clear no-podium case",
+  "actual_finish": "Not classified (Collision), ranked P18",
+  "actual_podium": false,
+  "probability": 0.2692375291656859,
+  "predicted_podium": false,
+  "shap_additivity_error": 1.1102230246251565e-16,
+  "lime_fit_r2": 0.3031639010777073,
+  "lime_shap_same_direction": [
+   "9",
+   9
+  ],
+  "context": {
+   "driver": "Sergio Pérez",
+   "race": "2024 Monaco Grand Prix",
+   "team": "Red Bull",
+   "circuit": "Circuit de Monaco",
+   "probability": 0.2692,
+   "threshold": 0.3366,
+   "predicted_class": "no podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.418",
+     "contribution": 0.054
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "1",
+     "contribution": 0.0349
+    },
+    {
+     "feature": "drv_form_podium_rank",
+     "label": "Rank of the driver's podium form in this field",
+     "value": "4",
+     "contribution": 0.0292
+    },
+    {
+     "feature": "con_form_podium",
+     "label": "Team's recent podium rate",
+     "value": "0.661",
+     "contribution": 0.0257
+    },
+    {
+     "feature": "con_form_best",
+     "label": "Team's recent best finish",
+     "value": "1.499",
+     "contribution": 0.0241
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "grid_f",
+     "label": "Starting grid slot",
+     "value": "16",
+     "contribution": -0.0454
+    },
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.015",
+     "contribution": -0.044
+    },
+    {
+     "feature": "quali_pos_d",
+     "label": "Qualifying position",
+     "value": "18",
+     "contribution": -0.0383
+    },
+    {
+     "feature": "strong_cars_ahead",
+     "label": "Top-3-rated drivers starting ahead",
+     "value": "2",
+     "contribution": -0.0112
+    },
+    {
+     "feature": "drv_wins",
+     "label": "Driver's wins so far this season",
+     "value": "0",
+     "contribution": -0.0036
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "16",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "18",
+    "Places lost or gained from qualifying to grid": "-2",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "3",
+    "Driver's points as a share of the leader's": "0.665",
+    "Driver's wins so far this season": "0",
+    "Team's championship position before the race": "1",
+    "Team's points as a share of the leading team's": "1",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "0.418",
+    "Driver's recent average finish": "5.101",
+    "Driver's recent retirement rate": "0.055",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.661",
+    "Team's recent best finish": "1.499",
+    "Team's recent mechanical failure rate": "0.038",
+    "Driver's earlier Grand Prix starts": "266",
+    "Driver's age on race day": "34.33",
+    "Driver's first season": "0",
+    "Team's earlier races": "511",
+    "Driver's earlier starts at this circuit": "12",
+    "Driver's podium rate at this circuit": "0.167",
+    "Team's podium rate at this circuit": "0.327",
+    "Driver Elo rating": "1694.519",
+    "Team Elo rating": "1805.265",
+    "Rank of the driver's podium form in this field": "4",
+    "Rank of the driver's average finish in this field": "4",
+    "Rank of the team's podium form in this field": "1.5",
+    "Rank of the driver's Elo in this field": "3",
+    "Rank of the team's Elo in this field": "1.5",
+    "Top-3-rated drivers starting ahead": "2",
+    "Past podium rate from this grid slot at this circuit": "0.015",
+    "Typical places changed at this circuit": "4.875",
+    "Number of starters": "20",
+    "Season": "2024",
+    "Years since the last big rule change": "2"
+   },
+   "lime": [
+    {
+     "rule": "drv_form_podium > 0.18",
+     "weight": 0.0482
+    },
+    {
+     "rule": "con_points_share > 0.50",
+     "weight": 0.0419
+    },
+    {
+     "rule": "0.00 < circuit_grid_prior <= 0.05",
+     "weight": -0.0309
+    },
+    {
+     "rule": "11.00 < grid_f <= 16.00",
+     "weight": -0.0281
+    },
+    {
+     "rule": "con_form_podium > 0.24",
+     "weight": 0.028
+    },
+    {
+     "rule": "drv_points_share > 0.38",
+     "weight": 0.0237
+    },
+    {
+     "rule": "quali_pos_d > 16.00",
+     "weight": -0.0237
+    },
+    {
+     "rule": "drv_form_podium_rank <= 6.00",
+     "weight": 0.0207
+    },
+    {
+     "rule": "con_form_best <= 4.37",
+     "weight": 0.0202
+    },
+    {
+     "rule": "drv_champ_pos <= 6.00",
+     "weight": 0.0188
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Sergio Pérez",
+       "Circuit": "Circuit de Monaco",
+       "Earlier_Starts_Here": 12,
+       "Wins_Here": 1,
+       "Podiums_Here": 2,
+       "Best_Finish_Here": 1,
+       "Avg_Finish_Here": 11.67,
+       "Last_Season_Here": 2023
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": [
+      {
+       "Driver": "Sergio Pérez",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 7,
+       "Points_So_Far": 95.0,
+       "Wins_So_Far": 0,
+       "Podiums_So_Far": 4,
+       "Avg_Finish_So_Far": 3.71
+      }
+     ]
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "Red Bull",
+       "Season": 2024,
+       "Earlier_Races_This_Season": 7,
+       "Car_Starts": 14,
+       "Classified": 13,
+       "Mechanical_Failures": 1,
+       "Classified_Rate": 0.929,
+       "Team_Podiums_So_Far": 10
+      }
+     ]
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Sergio Pérez\",\n \"race\": \"2024 Monaco Grand Prix\",\n \"team\": \"Red Bull\",\n \"circuit\": \"Circuit de Monaco\",\n \"probability\": 0.2692,\n \"threshold\": 0.3366,\n \"predicted_class\": \"no podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.418\",\n   \"contribution\": 0.054\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"1\",\n   \"contribution\": 0.0349\n  },\n  {\n   \"feature\": \"drv_form_podium_rank\",\n   \"label\": \"Rank of the driver's podium form in this field\",\n   \"value\": \"4\",\n   \"contribution\": 0.0292\n  },\n  {\n   \"feature\": \"con_form_podium\",\n   \"label\": \"Team's recent podium rate\",\n   \"value\": \"0.661\",\n   \"contribution\": 0.0257\n  },\n  {\n   \"feature\": \"con_form_best\",\n   \"label\": \"Team's recent best finish\",\n   \"value\": \"1.499\",\n   \"contribution\": 0.0241\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"grid_f\",\n   \"label\": \"Starting grid slot\",\n   \"value\": \"16\",\n   \"contribution\": -0.0454\n  },\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.015\",\n   \"contribution\": -0.044\n  },\n  {\n   \"feature\": \"quali_pos_d\",\n   \"label\": \"Qualifying position\",\n   \"value\": \"18\",\n   \"contribution\": -0.0383\n  },\n  {\n   \"feature\": \"strong_cars_ahead\",\n   \"label\": \"Top-3-rated drivers starting ahead\",\n   \"value\": \"2\",\n   \"contribution\": -0.0112\n  },\n  {\n   \"feature\": \"drv_wins\",\n   \"label\": \"Driver's wins so far this season\",\n   \"value\": \"0\",\n   \"contribution\": -0.0036\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"16\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"18\",\n  \"Places lost or gained from qualifying to grid\": \"-2\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"3\",\n  \"Driver's points as a share of the leader's\": \"0.665\",\n  \"Driver's wins so far this season\": \"0\",\n  \"Team's championship position before the race\": \"1\",\n  \"Team's points as a share of the leading team's\": \"1\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"0.418\",\n  \"Driver's recent average finish\": \"5.101\",\n  \"Driver's recent retirement rate\": \"0.055\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.661\",\n  \"Team's recent best finish\": \"1.499\",\n  \"Team's recent mechanical failure rate\": \"0.038\",\n  \"Driver's earlier Grand Prix starts\": \"266\",\n  \"Driver's age on race day\": \"34.33\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"511\",\n  \"Driver's earlier starts at this circuit\": \"12\",\n  \"Driver's podium rate at this circuit\": \"0.167\",\n  \"Team's podium rate at this circuit\": \"0.327\",\n  \"Driver Elo rating\": \"1694.519\",\n  \"Team Elo rating\": \"1805.265\",\n  \"Rank of the driver's podium form in this field\": \"4\",\n  \"Rank of the driver's average finish in this field\": \"4\",\n  \"Rank of the team's podium form in this field\": \"1.5\",\n  \"Rank of the driver's Elo in this field\": \"3\",\n  \"Rank of the team's Elo in this field\": \"1.5\",\n  \"Top-3-rated drivers starting ahead\": \"2\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.015\",\n  \"Typical places changed at this circuit\": \"4.875\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2024\",\n  \"Years since the last big rule change\": \"2\"\n },\n \"lime\": [\n  {\n   \"rule\": \"drv_form_podium > 0.18\",\n   \"weight\": 0.0482\n  },\n  {\n   \"rule\": \"con_points_share > 0.50\",\n   \"weight\": 0.0419\n  },\n  {\n   \"rule\": \"0.00 < circuit_grid_prior <= 0.05\",\n   \"weight\": -0.0309\n  },\n  {\n   \"rule\": \"11.00 < grid_f <= 16.00\",\n   \"weight\": -0.0281\n  },\n  {\n   \"rule\": \"con_form_podium > 0.24\",\n   \"weight\": 0.028\n  },\n  {\n   \"rule\": \"drv_points_share > 0.38\",\n   \"weight\": 0.0237\n  },\n  {\n   \"rule\": \"quali_pos_d > 16.00\",\n   \"weight\": -0.0237\n  },\n  {\n   \"rule\": \"drv_form_podium_rank <= 6.00\",\n   \"weight\": 0.0207\n  },\n  {\n   \"rule\": \"con_form_best <= 4.37\",\n   \"weight\": 0.0202\n  },\n  {\n   \"rule\": \"drv_champ_pos <= 6.00\",\n   \"weight\": 0.0188\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Sergio Pérez\",\n     \"Circuit\": \"Circuit de Monaco\",\n     \"Earlier_Starts_Here\": 12,\n     \"Wins_Here\": 1,\n     \"Podiums_Here\": 2,\n     \"Best_Finish_Here\": 1,\n     \"Avg_Finish_Here\": 11.67,\n     \"Last_Season_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": [\n    {\n     \"Driver\": \"Sergio Pérez\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 7,\n     \"Points_So_Far\": 95.0,\n     \"Wins_So_Far\": 0,\n     \"Podiums_So_Far\": 4,\n     \"Avg_Finish_So_Far\": 3.71\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"Red Bull\",\n     \"Season\": 2024,\n     \"Earlier_Races_This_Season\": 7,\n     \"Car_Starts\": 14,\n     \"Classified\": 13,\n     \"Mechanical_Failures\": 1,\n     \"Classified_Rate\": 0.929,\n     \"Team_Podiums_So_Far\": 10\n    }\n   ]\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Sergio Pérez a 27% podium probability for the 2024 Monaco Grand Prix: predicted no podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Driver's recent podium rate (0.418, +5.4 points), Team's points as a share of the leading team's (1, +3.5 points), Rank of the driver's podium form in this field (4, +2.9 points), Team's recent podium rate (0.661, +2.6 points), Team's recent best finish (1.499, +2.4 points).\nPushed it down: Starting grid slot (16, -4.5 points), Past podium rate from this grid slot at this circuit (0.015, -4.4 points), Qualifying position (18, -3.8 points), Top-3-rated drivers starting ahead (2, -1.1 points), Driver's wins so far this season (0, -0.4 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E07",
+  "label": "Fernando Alonso, 2023 Bahrain Grand Prix",
+  "why": "started P5 and finished P3 with a new team (borderline case)",
+  "actual_finish": "P3",
+  "actual_podium": true,
+  "probability": 0.026072353555304534,
+  "predicted_podium": false,
+  "shap_additivity_error": 5.898059818321144e-17,
+  "lime_fit_r2": 0.381867490903516,
+  "lime_shap_same_direction": [
+   "4",
+   5
+  ],
+  "context": {
+   "driver": "Fernando Alonso",
+   "race": "2023 Bahrain Grand Prix",
+   "team": "Aston Martin",
+   "circuit": "Bahrain International Circuit",
+   "probability": 0.0261,
+   "threshold": 0.3366,
+   "predicted_class": "no podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "drv_form_dnf",
+     "label": "Driver's recent retirement rate",
+     "value": "0.372",
+     "contribution": 0.0003
+    },
+    {
+     "feature": "drv_circuit_podium",
+     "label": "Driver's podium rate at this circuit",
+     "value": "0.2",
+     "contribution": 0.0003
+    },
+    {
+     "feature": "years_since_reg_change",
+     "label": "Years since the last big rule change",
+     "value": "1",
+     "contribution": 0.0001
+    },
+    {
+     "feature": "rookie_season",
+     "label": "Driver's first season",
+     "value": "0",
+     "contribution": 0.0
+    },
+    {
+     "feature": "field_size",
+     "label": "Number of starters",
+     "value": "20",
+     "contribution": 0.0
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.005",
+     "contribution": -0.0164
+    },
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.136",
+     "contribution": -0.014
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "0.072",
+     "contribution": -0.0129
+    },
+    {
+     "feature": "con_form_podium",
+     "label": "Team's recent podium rate",
+     "value": "0.001",
+     "contribution": -0.0081
+    },
+    {
+     "feature": "drv_form_podium_rank",
+     "label": "Rank of the driver's podium form in this field",
+     "value": "10",
+     "contribution": -0.0075
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "5",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "5",
+    "Places lost or gained from qualifying to grid": "0",
+    "Qualifying position taken from the grid": "0",
+    "Driver's championship position before the race": "9",
+    "Driver's points as a share of the leader's": "0.178",
+    "Driver's wins so far this season": "0",
+    "Team's championship position before the race": "7",
+    "Team's points as a share of the leading team's": "0.072",
+    "First race of the season": "1",
+    "Driver's recent podium rate": "0.005",
+    "Driver's recent average finish": "11.484",
+    "Driver's recent retirement rate": "0.372",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.001",
+    "Team's recent best finish": "9.771",
+    "Team's recent mechanical failure rate": "0.066",
+    "Driver's earlier Grand Prix starts": "358",
+    "Driver's age on race day": "41.599",
+    "Driver's first season": "0",
+    "Team's earlier races": "579",
+    "Driver's earlier starts at this circuit": "15",
+    "Driver's podium rate at this circuit": "0.2",
+    "Team's podium rate at this circuit": "0.079",
+    "Driver Elo rating": "1563.794",
+    "Team Elo rating": "1457.671",
+    "Rank of the driver's podium form in this field": "10",
+    "Rank of the driver's average finish in this field": "10",
+    "Rank of the team's podium form in this field": "13.5",
+    "Rank of the driver's Elo in this field": "9",
+    "Rank of the team's Elo in this field": "11.5",
+    "Top-3-rated drivers starting ahead": "2",
+    "Past podium rate from this grid slot at this circuit": "0.136",
+    "Typical places changed at this circuit": "3.011",
+    "Number of starters": "20",
+    "Season": "2023",
+    "Years since the last big rule change": "1"
+   },
+   "lime": [
+    {
+     "rule": "quali_pos_d <= 6.00",
+     "weight": 0.0687
+    },
+    {
+     "rule": "grid_f <= 6.00",
+     "weight": 0.0669
+    },
+    {
+     "rule": "0.05 < circuit_grid_prior <= 0.22",
+     "weight": -0.0228
+    },
+    {
+     "rule": "pit_lane_start <= 0.00",
+     "weight": -0.0222
+    },
+    {
+     "rule": "strong_cars_ahead <= 2.00",
+     "weight": 0.0155
+    },
+    {
+     "rule": "0.00 < drv_form_podium <= 0.18",
+     "weight": -0.0144
+    },
+    {
+     "rule": "9.21 < con_form_best <= 11.16",
+     "weight": -0.0131
+    },
+    {
+     "rule": "0.05 < con_points_share <= 0.12",
+     "weight": -0.0129
+    },
+    {
+     "rule": "season_opener > 0.00",
+     "weight": -0.0093
+    },
+    {
+     "rule": "quali_source <= 0.00",
+     "weight": -0.0076
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Fernando Alonso",
+       "Circuit": "Bahrain International Circuit",
+       "Earlier_Starts_Here": 15,
+       "Wins_Here": 3,
+       "Podiums_Here": 3,
+       "Best_Finish_Here": 1,
+       "Avg_Finish_Here": 7.73,
+       "Last_Season_Here": 2022
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": []
+    },
+    {
+     "template": "pre_team_season",
+     "rows": []
+    }
+   ],
+   "warnings": [
+    "Outside the range seen in the training seasons (1950-2019): Driver's earlier Grand Prix starts, Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+   ]
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Fernando Alonso\",\n \"race\": \"2023 Bahrain Grand Prix\",\n \"team\": \"Aston Martin\",\n \"circuit\": \"Bahrain International Circuit\",\n \"probability\": 0.0261,\n \"threshold\": 0.3366,\n \"predicted_class\": \"no podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form_dnf\",\n   \"label\": \"Driver's recent retirement rate\",\n   \"value\": \"0.372\",\n   \"contribution\": 0.0003\n  },\n  {\n   \"feature\": \"drv_circuit_podium\",\n   \"label\": \"Driver's podium rate at this circuit\",\n   \"value\": \"0.2\",\n   \"contribution\": 0.0003\n  },\n  {\n   \"feature\": \"years_since_reg_change\",\n   \"label\": \"Years since the last big rule change\",\n   \"value\": \"1\",\n   \"contribution\": 0.0001\n  },\n  {\n   \"feature\": \"rookie_season\",\n   \"label\": \"Driver's first season\",\n   \"value\": \"0\",\n   \"contribution\": 0.0\n  },\n  {\n   \"feature\": \"field_size\",\n   \"label\": \"Number of starters\",\n   \"value\": \"20\",\n   \"contribution\": 0.0\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.005\",\n   \"contribution\": -0.0164\n  },\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.136\",\n   \"contribution\": -0.014\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"0.072\",\n   \"contribution\": -0.0129\n  },\n  {\n   \"feature\": \"con_form_podium\",\n   \"label\": \"Team's recent podium rate\",\n   \"value\": \"0.001\",\n   \"contribution\": -0.0081\n  },\n  {\n   \"feature\": \"drv_form_podium_rank\",\n   \"label\": \"Rank of the driver's podium form in this field\",\n   \"value\": \"10\",\n   \"contribution\": -0.0075\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"5\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"5\",\n  \"Places lost or gained from qualifying to grid\": \"0\",\n  \"Qualifying position taken from the grid\": \"0\",\n  \"Driver's championship position before the race\": \"9\",\n  \"Driver's points as a share of the leader's\": \"0.178\",\n  \"Driver's wins so far this season\": \"0\",\n  \"Team's championship position before the race\": \"7\",\n  \"Team's points as a share of the leading team's\": \"0.072\",\n  \"First race of the season\": \"1\",\n  \"Driver's recent podium rate\": \"0.005\",\n  \"Driver's recent average finish\": \"11.484\",\n  \"Driver's recent retirement rate\": \"0.372\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.001\",\n  \"Team's recent best finish\": \"9.771\",\n  \"Team's recent mechanical failure rate\": \"0.066\",\n  \"Driver's earlier Grand Prix starts\": \"358\",\n  \"Driver's age on race day\": \"41.599\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"579\",\n  \"Driver's earlier starts at this circuit\": \"15\",\n  \"Driver's podium rate at this circuit\": \"0.2\",\n  \"Team's podium rate at this circuit\": \"0.079\",\n  \"Driver Elo rating\": \"1563.794\",\n  \"Team Elo rating\": \"1457.671\",\n  \"Rank of the driver's podium form in this field\": \"10\",\n  \"Rank of the driver's average finish in this field\": \"10\",\n  \"Rank of the team's podium form in this field\": \"13.5\",\n  \"Rank of the driver's Elo in this field\": \"9\",\n  \"Rank of the team's Elo in this field\": \"11.5\",\n  \"Top-3-rated drivers starting ahead\": \"2\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.136\",\n  \"Typical places changed at this circuit\": \"3.011\",\n  \"Number of starters\": \"20\",\n  \"Season\": \"2023\",\n  \"Years since the last big rule change\": \"1\"\n },\n \"lime\": [\n  {\n   \"rule\": \"quali_pos_d <= 6.00\",\n   \"weight\": 0.0687\n  },\n  {\n   \"rule\": \"grid_f <= 6.00\",\n   \"weight\": 0.0669\n  },\n  {\n   \"rule\": \"0.05 < circuit_grid_prior <= 0.22\",\n   \"weight\": -0.0228\n  },\n  {\n   \"rule\": \"pit_lane_start <= 0.00\",\n   \"weight\": -0.0222\n  },\n  {\n   \"rule\": \"strong_cars_ahead <= 2.00\",\n   \"weight\": 0.0155\n  },\n  {\n   \"rule\": \"0.00 < drv_form_podium <= 0.18\",\n   \"weight\": -0.0144\n  },\n  {\n   \"rule\": \"9.21 < con_form_best <= 11.16\",\n   \"weight\": -0.0131\n  },\n  {\n   \"rule\": \"0.05 < con_points_share <= 0.12\",\n   \"weight\": -0.0129\n  },\n  {\n   \"rule\": \"season_opener > 0.00\",\n   \"weight\": -0.0093\n  },\n  {\n   \"rule\": \"quali_source <= 0.00\",\n   \"weight\": -0.0076\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Fernando Alonso\",\n     \"Circuit\": \"Bahrain International Circuit\",\n     \"Earlier_Starts_Here\": 15,\n     \"Wins_Here\": 3,\n     \"Podiums_Here\": 3,\n     \"Best_Finish_Here\": 1,\n     \"Avg_Finish_Here\": 7.73,\n     \"Last_Season_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": []\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": []\n  }\n ],\n \"warnings\": [\n  \"Outside the range seen in the training seasons (1950-2019): Driver's earlier Grand Prix starts, Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races.\"\n ]\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Fernando Alonso a 3% podium probability for the 2023 Bahrain Grand Prix: predicted no podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Driver's recent retirement rate (0.372, +0.0 points), Driver's podium rate at this circuit (0.2, +0.0 points), Years since the last big rule change (1, +0.0 points), Driver's first season (0, +0.0 points), Number of starters (20, +0.0 points).\nPushed it down: Driver's recent podium rate (0.005, -1.6 points), Past podium rate from this grid slot at this circuit (0.136, -1.4 points), Team's points as a share of the leading team's (0.072, -1.3 points), Team's recent podium rate (0.001, -0.8 points), Rank of the driver's podium form in this field (10, -0.8 points).\nThese are the features the model relies on for this row, not causes of the result.\nOutside the range seen in the training seasons (1950-2019): Driver's earlier Grand Prix starts, Season. The forest treats such values like the nearest training value; Milestone 1 (section 7.3) found this effect negligible for the season and the team's earlier races."
+ },
+ {
+  "id": "E08",
+  "label": "Ayrton Senna, 1988 Italian Grand Prix",
+  "why": "pole in a training season (1988), retired; pre-1994 qualifying taken from the grid",
+  "actual_finish": "Not classified (Collision), ranked P10",
+  "actual_podium": false,
+  "probability": 0.7554114952658842,
+  "predicted_podium": true,
+  "shap_additivity_error": 9.992007221626409e-16,
+  "lime_fit_r2": 0.7633546975200894,
+  "lime_shap_same_direction": [
+   "9",
+   9
+  ],
+  "context": {
+   "driver": "Ayrton Senna",
+   "race": "1988 Italian Grand Prix",
+   "team": "McLaren",
+   "circuit": "Autodromo Nazionale di Monza",
+   "probability": 0.7554,
+   "threshold": 0.3366,
+   "predicted_class": "podium",
+   "base_value": 0.1414,
+   "pushed_up": [
+    {
+     "feature": "grid_f",
+     "label": "Starting grid slot",
+     "value": "1",
+     "contribution": 0.102
+    },
+    {
+     "feature": "quali_pos_d",
+     "label": "Qualifying position",
+     "value": "1",
+     "contribution": 0.0951
+    },
+    {
+     "feature": "circuit_grid_prior",
+     "label": "Past podium rate from this grid slot at this circuit",
+     "value": "0.418",
+     "contribution": 0.0917
+    },
+    {
+     "feature": "drv_form_podium",
+     "label": "Driver's recent podium rate",
+     "value": "0.799",
+     "contribution": 0.0619
+    },
+    {
+     "feature": "con_points_share",
+     "label": "Team's points as a share of the leading team's",
+     "value": "1",
+     "contribution": 0.0405
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "circuit_overtaking",
+     "label": "Typical places changed at this circuit",
+     "value": "6.03",
+     "contribution": -0.0038
+    },
+    {
+     "feature": "drv_circuit_podium",
+     "label": "Driver's podium rate at this circuit",
+     "value": "0.667",
+     "contribution": -0.0016
+    },
+    {
+     "feature": "season",
+     "label": "Season",
+     "value": "1988",
+     "contribution": -0.0015
+    },
+    {
+     "feature": "drv_age",
+     "label": "Driver's age on race day",
+     "value": "28.476",
+     "contribution": -0.0013
+    },
+    {
+     "feature": "drv_circuit_starts",
+     "label": "Driver's earlier starts at this circuit",
+     "value": "3",
+     "contribution": -0.0008
+    }
+   ],
+   "feature_values": {
+    "Starting grid slot": "1",
+    "Starts from the pit lane": "0",
+    "Qualifying position": "1",
+    "Places lost or gained from qualifying to grid": "0",
+    "Qualifying position taken from the grid": "1",
+    "Driver's championship position before the race": "1",
+    "Driver's points as a share of the leader's": "1",
+    "Driver's wins so far this season": "7",
+    "Team's championship position before the race": "1",
+    "Team's points as a share of the leading team's": "1",
+    "First race of the season": "0",
+    "Driver's recent podium rate": "0.799",
+    "Driver's recent average finish": "3.182",
+    "Driver's recent retirement rate": "0.146",
+    "Earlier races behind the form values": "10",
+    "Team's recent podium rate": "0.775",
+    "Team's recent best finish": "2.269",
+    "Team's recent mechanical failure rate": "0.103",
+    "Driver's earlier Grand Prix starts": "73",
+    "Driver's age on race day": "28.476",
+    "Driver's first season": "0",
+    "Team's earlier races": "309",
+    "Driver's earlier starts at this circuit": "3",
+    "Driver's podium rate at this circuit": "0.667",
+    "Team's podium rate at this circuit": "0.158",
+    "Driver Elo rating": "1679.223",
+    "Team Elo rating": "1741.462",
+    "Rank of the driver's podium form in this field": "1",
+    "Rank of the driver's average finish in this field": "1",
+    "Rank of the team's podium form in this field": "1.5",
+    "Rank of the driver's Elo in this field": "2",
+    "Rank of the team's Elo in this field": "1.5",
+    "Top-3-rated drivers starting ahead": "0",
+    "Past podium rate from this grid slot at this circuit": "0.418",
+    "Typical places changed at this circuit": "6.03",
+    "Number of starters": "26",
+    "Season": "1988",
+    "Years since the last big rule change": "11"
+   },
+   "lime": [
+    {
+     "rule": "circuit_grid_prior > 0.22",
+     "weight": 0.0824
+    },
+    {
+     "rule": "quali_pos_d <= 6.00",
+     "weight": 0.0683
+    },
+    {
+     "rule": "grid_f <= 6.00",
+     "weight": 0.0676
+    },
+    {
+     "rule": "drv_form_podium > 0.18",
+     "weight": 0.0488
+    },
+    {
+     "rule": "con_points_share > 0.50",
+     "weight": 0.0418
+    },
+    {
+     "rule": "con_form_podium > 0.24",
+     "weight": 0.0279
+    },
+    {
+     "rule": "drv_points_share > 0.38",
+     "weight": 0.0205
+    },
+    {
+     "rule": "con_form_best <= 4.37",
+     "weight": 0.0204
+    },
+    {
+     "rule": "drv_form_podium_rank <= 6.00",
+     "weight": 0.0197
+    },
+    {
+     "rule": "drv_champ_pos <= 6.00",
+     "weight": 0.0176
+    }
+   ],
+   "global_importance": {
+    "group_share_of_mean_abs_shap": {
+     "race context": 0.294,
+     "standings": 0.188,
+     "grid": 0.131,
+     "driver form": 0.129,
+     "qualifying": 0.124,
+     "constructor form": 0.08,
+     "ratings": 0.037,
+     "experience": 0.007,
+     "circuit history": 0.007,
+     "era": 0.003
+    },
+    "notes": [
+     "The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).",
+     "Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.",
+     "The team Elo rating only helps above about 1,600 (top teams).",
+     "The average prediction (SHAP base value) is 0.141, close to the podium rate."
+    ]
+   },
+   "graph_facts": [
+    {
+     "template": "pre_driver_circuit",
+     "rows": [
+      {
+       "Driver": "Ayrton Senna",
+       "Circuit": "Autodromo Nazionale di Monza",
+       "Earlier_Starts_Here": 3,
+       "Wins_Here": 0,
+       "Podiums_Here": 2,
+       "Best_Finish_Here": 2,
+       "Avg_Finish_Here": 10.67,
+       "Last_Season_Here": 1987
+      }
+     ]
+    },
+    {
+     "template": "pre_driver_season",
+     "rows": [
+      {
+       "Driver": "Ayrton Senna",
+       "Season": 1988,
+       "Earlier_Races_This_Season": 11,
+       "Points_So_Far": 75.0,
+       "Wins_So_Far": 7,
+       "Podiums_So_Far": 9,
+       "Avg_Finish_So_Far": 3.55
+      }
+     ]
+    },
+    {
+     "template": "pre_team_season",
+     "rows": [
+      {
+       "Constructor": "McLaren",
+       "Season": 1988,
+       "Earlier_Races_This_Season": 11,
+       "Car_Starts": 22,
+       "Classified": 19,
+       "Mechanical_Failures": 1,
+       "Classified_Rate": 0.864,
+       "Team_Podiums_So_Far": 19
+      }
+     ]
+    }
+   ],
+   "warnings": []
+  },
+  "prompt": {
+   "system": "You are the race-data analyst of a Formula 1 fan website. You explain what a statistical podium model said about one driver before one race, in friendly, plain English for fans who are not data scientists.",
+   "user": "CONTEXT (JSON):\n{\n \"driver\": \"Ayrton Senna\",\n \"race\": \"1988 Italian Grand Prix\",\n \"team\": \"McLaren\",\n \"circuit\": \"Autodromo Nazionale di Monza\",\n \"probability\": 0.7554,\n \"threshold\": 0.3366,\n \"predicted_class\": \"podium\",\n \"base_value\": 0.1414,\n \"pushed_up\": [\n  {\n   \"feature\": \"grid_f\",\n   \"label\": \"Starting grid slot\",\n   \"value\": \"1\",\n   \"contribution\": 0.102\n  },\n  {\n   \"feature\": \"quali_pos_d\",\n   \"label\": \"Qualifying position\",\n   \"value\": \"1\",\n   \"contribution\": 0.0951\n  },\n  {\n   \"feature\": \"circuit_grid_prior\",\n   \"label\": \"Past podium rate from this grid slot at this circuit\",\n   \"value\": \"0.418\",\n   \"contribution\": 0.0917\n  },\n  {\n   \"feature\": \"drv_form_podium\",\n   \"label\": \"Driver's recent podium rate\",\n   \"value\": \"0.799\",\n   \"contribution\": 0.0619\n  },\n  {\n   \"feature\": \"con_points_share\",\n   \"label\": \"Team's points as a share of the leading team's\",\n   \"value\": \"1\",\n   \"contribution\": 0.0405\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"circuit_overtaking\",\n   \"label\": \"Typical places changed at this circuit\",\n   \"value\": \"6.03\",\n   \"contribution\": -0.0038\n  },\n  {\n   \"feature\": \"drv_circuit_podium\",\n   \"label\": \"Driver's podium rate at this circuit\",\n   \"value\": \"0.667\",\n   \"contribution\": -0.0016\n  },\n  {\n   \"feature\": \"season\",\n   \"label\": \"Season\",\n   \"value\": \"1988\",\n   \"contribution\": -0.0015\n  },\n  {\n   \"feature\": \"drv_age\",\n   \"label\": \"Driver's age on race day\",\n   \"value\": \"28.476\",\n   \"contribution\": -0.0013\n  },\n  {\n   \"feature\": \"drv_circuit_starts\",\n   \"label\": \"Driver's earlier starts at this circuit\",\n   \"value\": \"3\",\n   \"contribution\": -0.0008\n  }\n ],\n \"feature_values\": {\n  \"Starting grid slot\": \"1\",\n  \"Starts from the pit lane\": \"0\",\n  \"Qualifying position\": \"1\",\n  \"Places lost or gained from qualifying to grid\": \"0\",\n  \"Qualifying position taken from the grid\": \"1\",\n  \"Driver's championship position before the race\": \"1\",\n  \"Driver's points as a share of the leader's\": \"1\",\n  \"Driver's wins so far this season\": \"7\",\n  \"Team's championship position before the race\": \"1\",\n  \"Team's points as a share of the leading team's\": \"1\",\n  \"First race of the season\": \"0\",\n  \"Driver's recent podium rate\": \"0.799\",\n  \"Driver's recent average finish\": \"3.182\",\n  \"Driver's recent retirement rate\": \"0.146\",\n  \"Earlier races behind the form values\": \"10\",\n  \"Team's recent podium rate\": \"0.775\",\n  \"Team's recent best finish\": \"2.269\",\n  \"Team's recent mechanical failure rate\": \"0.103\",\n  \"Driver's earlier Grand Prix starts\": \"73\",\n  \"Driver's age on race day\": \"28.476\",\n  \"Driver's first season\": \"0\",\n  \"Team's earlier races\": \"309\",\n  \"Driver's earlier starts at this circuit\": \"3\",\n  \"Driver's podium rate at this circuit\": \"0.667\",\n  \"Team's podium rate at this circuit\": \"0.158\",\n  \"Driver Elo rating\": \"1679.223\",\n  \"Team Elo rating\": \"1741.462\",\n  \"Rank of the driver's podium form in this field\": \"1\",\n  \"Rank of the driver's average finish in this field\": \"1\",\n  \"Rank of the team's podium form in this field\": \"1.5\",\n  \"Rank of the driver's Elo in this field\": \"2\",\n  \"Rank of the team's Elo in this field\": \"1.5\",\n  \"Top-3-rated drivers starting ahead\": \"0\",\n  \"Past podium rate from this grid slot at this circuit\": \"0.418\",\n  \"Typical places changed at this circuit\": \"6.03\",\n  \"Number of starters\": \"26\",\n  \"Season\": \"1988\",\n  \"Years since the last big rule change\": \"11\"\n },\n \"lime\": [\n  {\n   \"rule\": \"circuit_grid_prior > 0.22\",\n   \"weight\": 0.0824\n  },\n  {\n   \"rule\": \"quali_pos_d <= 6.00\",\n   \"weight\": 0.0683\n  },\n  {\n   \"rule\": \"grid_f <= 6.00\",\n   \"weight\": 0.0676\n  },\n  {\n   \"rule\": \"drv_form_podium > 0.18\",\n   \"weight\": 0.0488\n  },\n  {\n   \"rule\": \"con_points_share > 0.50\",\n   \"weight\": 0.0418\n  },\n  {\n   \"rule\": \"con_form_podium > 0.24\",\n   \"weight\": 0.0279\n  },\n  {\n   \"rule\": \"drv_points_share > 0.38\",\n   \"weight\": 0.0205\n  },\n  {\n   \"rule\": \"con_form_best <= 4.37\",\n   \"weight\": 0.0204\n  },\n  {\n   \"rule\": \"drv_form_podium_rank <= 6.00\",\n   \"weight\": 0.0197\n  },\n  {\n   \"rule\": \"drv_champ_pos <= 6.00\",\n   \"weight\": 0.0176\n  }\n ],\n \"global_importance\": {\n  \"group_share_of_mean_abs_shap\": {\n   \"race context\": 0.294,\n   \"standings\": 0.188,\n   \"grid\": 0.131,\n   \"driver form\": 0.129,\n   \"qualifying\": 0.124,\n   \"constructor form\": 0.08,\n   \"ratings\": 0.037,\n   \"experience\": 0.007,\n   \"circuit history\": 0.007,\n   \"era\": 0.003\n  },\n  \"notes\": [\n   \"The past podium rate from the grid slot at the circuit (circuit_grid_prior) moves predictions most (up to about +0.13 probability points).\",\n   \"Grid slot and qualifying position act like a step: P1 adds about +0.11, P2 +0.09, P3 +0.08, P4 +0.035, and P5 or lower subtracts 0.02-0.05.\",\n   \"The team Elo rating only helps above about 1,600 (top teams).\",\n   \"The average prediction (SHAP base value) is 0.141, close to the podium rate.\"\n  ]\n },\n \"graph_facts\": [\n  {\n   \"template\": \"pre_driver_circuit\",\n   \"rows\": [\n    {\n     \"Driver\": \"Ayrton Senna\",\n     \"Circuit\": \"Autodromo Nazionale di Monza\",\n     \"Earlier_Starts_Here\": 3,\n     \"Wins_Here\": 0,\n     \"Podiums_Here\": 2,\n     \"Best_Finish_Here\": 2,\n     \"Avg_Finish_Here\": 10.67,\n     \"Last_Season_Here\": 1987\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_driver_season\",\n   \"rows\": [\n    {\n     \"Driver\": \"Ayrton Senna\",\n     \"Season\": 1988,\n     \"Earlier_Races_This_Season\": 11,\n     \"Points_So_Far\": 75.0,\n     \"Wins_So_Far\": 7,\n     \"Podiums_So_Far\": 9,\n     \"Avg_Finish_So_Far\": 3.55\n    }\n   ]\n  },\n  {\n   \"template\": \"pre_team_season\",\n   \"rows\": [\n    {\n     \"Constructor\": \"McLaren\",\n     \"Season\": 1988,\n     \"Earlier_Races_This_Season\": 11,\n     \"Car_Starts\": 22,\n     \"Classified\": 19,\n     \"Mechanical_Failures\": 1,\n     \"Classified_Rate\": 0.864,\n     \"Team_Podiums_So_Far\": 19\n    }\n   ]\n  }\n ],\n \"warnings\": []\n}\n\nTASK:\nWrite the explanation in 2 short paragraphs (at most 150 words in total):\n1. State the predicted podium probability as a percentage and the predicted class (podium if the probability\n   is at least the threshold, otherwise no podium).\n2. Say which features pushed the probability up and which pushed it down, and by roughly how much, using the\n   contributions in percentage points (for example \"+11 points\"). Use the feature labels, not the codes.\n3. Where they help, add the pre-race graph facts (only races before this one) and the global importance.\nRules:\n- Use only the facts in the context. Do not add a feature, a value, a race or a fact that is not there.\n- A contribution shows what the model relies on. Never say a feature caused, guaranteed or will lead to a\n  podium; say \"the model gives weight to\", \"pushed the estimate up\", or similar.\n- If there are warnings, mention them in one short sentence."
+  },
+  "fallback": "The model gives Ayrton Senna a 76% podium probability for the 1988 Italian Grand Prix: predicted podium (threshold 34%; the average prediction is 14%).\nPushed the estimate up: Starting grid slot (1, +10.2 points), Qualifying position (1, +9.5 points), Past podium rate from this grid slot at this circuit (0.418, +9.2 points), Driver's recent podium rate (0.799, +6.2 points), Team's points as a share of the leading team's (1, +4.0 points).\nPushed it down: Typical places changed at this circuit (6.03, -0.4 points), Driver's podium rate at this circuit (0.667, -0.2 points), Season (1988, -0.1 points), Driver's age on race day (28.476, -0.1 points), Driver's earlier starts at this circuit (3, -0.1 points).\nThese are the features the model relies on for this row, not causes of the result."
+ }
+]

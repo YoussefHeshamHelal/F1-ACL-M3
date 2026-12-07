@@ -1,0 +1,9 @@
+id,race_id,driver_id,label,why
+E01,1144,846,"Lando Norris, 2024 Abu Dhabi Grand Prix","Milestone 1 demonstration record (section 8.1): pole, predicted podium (0.7274), won"
+E02,1132,830,"Max Verstappen, 2024 British Grand Prix","Milestone 1 check value 0.544: started P4, predicted podium, finished P2"
+E03,1144,862,"Jack Doohan, 2024 Abu Dhabi Grand Prix","Milestone 1 partial-record case (section 8.2): debut, predicted no podium (0.0066)"
+E04,1126,846,"Lando Norris, 2024 Miami Grand Prix","the brief's example; started P5 and won (a podium the model may miss)"
+E05,1141,830,"Max Verstappen, 2024 São Paulo Grand Prix","started P17 after a penalty and won: strong driver, poor grid slot"
+E06,1128,815,"Sergio Pérez, 2024 Monaco Grand Prix","started P16 and crashed on lap 1: clear no-podium case"
+E07,1098,4,"Fernando Alonso, 2023 Bahrain Grand Prix","started P5 and finished P3 with a new team (borderline case)"
+E08,383,102,"Ayrton Senna, 1988 Italian Grand Prix","pole in a training season (1988), retired; pre-1994 qualifying taken from the grid"

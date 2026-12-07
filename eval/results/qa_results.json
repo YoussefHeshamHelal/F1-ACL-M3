@@ -1,0 +1,3971 @@
+[
+ {
+  "id": "QA01",
+  "conv": "C01",
+  "question": "How many wins did Hamilton have at Silverstone before 2020?",
+  "category": "ambiguous",
+  "status": "clarify",
+  "intent": "driver_performance",
+  "message": "\"Hamilton\" matches more than one driver. Did you mean Lewis Hamilton (2007-2024) or Duncan Hamilton (1951-1953)?",
+  "entities": {
+   "season": "before 2020"
+  },
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA02",
+  "conv": "C01",
+  "question": "Lewis",
+  "category": "ambiguous",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Lewis Hamilton",
+   "circuit": "Silverstone Circuit",
+   "season": "before 2020"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Lewis Hamilton",
+   "circuit": "Silverstone Circuit",
+   "season": "before 2020"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 1,
+     "circuit": 9,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 1950,
+     "season_end": 2019,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Lewis Hamilton",
+      "Races_Started": 13,
+      "Points": 206.0,
+      "Wins": 6,
+      "Podiums": 9,
+      "Poles": 6,
+      "Not_Classified": 0,
+      "Avg_Finish": 3.46,
+      "Best_Finish": 1,
+      "First_Season": 2007,
+      "Last_Season": 2019
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 4143.2
+   }
+  ]
+ },
+ {
+  "id": "QA03",
+  "conv": "C02",
+  "question": "How many podiums did Leclerc get in 2022?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Charles Leclerc",
+   "season": "2022"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Charles Leclerc",
+   "season": "2022"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 844,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2022,
+     "season_end": 2022,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Charles Leclerc",
+      "Races_Started": 22,
+      "Points": 291.0,
+      "Wins": 3,
+      "Podiums": 11,
+      "Poles": 9,
+      "Not_Classified": 3,
+      "Avg_Finish": 5.5,
+      "Best_Finish": 1,
+      "First_Season": 2022,
+      "Last_Season": 2022
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.2
+   }
+  ]
+ },
+ {
+  "id": "QA04",
+  "conv": "C03",
+  "question": "Points scored by Max Verstappen in 2021",
+  "category": "standard",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Max Verstappen",
+   "season": "2021"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Max Verstappen",
+   "season": "2021"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 830,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2021,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Races_Started": 22,
+      "Points": 388.5,
+      "Wins": 10,
+      "Podiums": 18,
+      "Poles": 10,
+      "Not_Classified": 3,
+      "Avg_Finish": 4.14,
+      "Best_Finish": 1,
+      "First_Season": 2021,
+      "Last_Season": 2021
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.7
+   }
+  ]
+ },
+ {
+  "id": "QA05",
+  "conv": "C03",
+  "question": "And in 2020?",
+  "category": "followup",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Max Verstappen",
+   "season": "2020"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Max Verstappen",
+   "season": "2020"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 830,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2020,
+     "season_end": 2020,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Races_Started": 17,
+      "Points": 214.0,
+      "Wins": 2,
+      "Podiums": 11,
+      "Poles": 1,
+      "Not_Classified": 5,
+      "Avg_Finish": 7.12,
+      "Best_Finish": 1,
+      "First_Season": 2020,
+      "Last_Season": 2020
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.2
+   }
+  ]
+ },
+ {
+  "id": "QA06",
+  "conv": "C03",
+  "question": "What about Norris?",
+  "category": "followup",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Lando Norris",
+   "season": "2020"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Lando Norris",
+   "season": "2020"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 846,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2020,
+     "season_end": 2020,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Lando Norris",
+      "Races_Started": 17,
+      "Points": 97.0,
+      "Wins": 0,
+      "Podiums": 1,
+      "Poles": 0,
+      "Not_Classified": 1,
+      "Avg_Finish": 8.29,
+      "Best_Finish": 3,
+      "First_Season": 2020,
+      "Last_Season": 2020
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 6.6
+   }
+  ]
+ },
+ {
+  "id": "QA07",
+  "conv": "C04",
+  "question": "How many wins did Fernando Alonso get in 2006?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Fernando Alonso",
+   "season": "2006"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Fernando Alonso",
+   "season": "2006"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 4,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2006,
+     "season_end": 2006,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Fernando Alonso",
+      "Races_Started": 18,
+      "Points": 134.0,
+      "Wins": 7,
+      "Podiums": 14,
+      "Poles": 6,
+      "Not_Classified": 2,
+      "Avg_Finish": 3.56,
+      "Best_Finish": 1,
+      "First_Season": 2006,
+      "Last_Season": 2006
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.3
+   }
+  ]
+ },
+ {
+  "id": "QA08",
+  "conv": "C04",
+  "question": "How many points did he score in 2005?",
+  "category": "followup",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Fernando Alonso",
+   "season": "2005"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Fernando Alonso",
+   "season": "2005"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 4,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2005,
+     "season_end": 2005,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Fernando Alonso",
+      "Races_Started": 19,
+      "Points": 133.0,
+      "Wins": 7,
+      "Podiums": 15,
+      "Poles": 6,
+      "Not_Classified": 2,
+      "Avg_Finish": 3.63,
+      "Best_Finish": 1,
+      "First_Season": 2005,
+      "Last_Season": 2005
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.3
+   }
+  ]
+ },
+ {
+  "id": "QA09",
+  "conv": "C05",
+  "question": "How many races did Schumacher win?",
+  "category": "ambiguous",
+  "status": "clarify",
+  "intent": "driver_performance",
+  "message": "\"Schumacher\" matches more than one driver. Did you mean Mick Schumacher (2021-2022), Michael Schumacher (1991-2012) or Ralf Schumacher (1997-2007)?",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA10",
+  "conv": "C05",
+  "question": "Michael",
+  "category": "ambiguous",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Michael Schumacher"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Michael Schumacher"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 30,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Michael Schumacher",
+      "Races_Started": 308,
+      "Points": 1566.0,
+      "Wins": 91,
+      "Podiums": 155,
+      "Poles": 68,
+      "Not_Classified": 70,
+      "Avg_Finish": 6.88,
+      "Best_Finish": 1,
+      "First_Season": 1991,
+      "Last_Season": 2012
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.2
+   }
+  ]
+ },
+ {
+  "id": "QA11",
+  "conv": "C06",
+  "question": "How many points did Norris score in 2015?",
+  "category": "empty",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Lando Norris",
+   "season": "2015"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Lando Norris",
+   "season": "2015"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": false,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 846,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": 2015,
+     "season_end": 2015,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [],
+    "subgraph_statements": null,
+    "ms": 5.3
+   }
+  ]
+ },
+ {
+  "id": "QA12",
+  "conv": "C07",
+  "question": "Ferrari points in 2022",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_season_stats",
+  "message": "",
+  "entities": {
+   "constructor": "Ferrari",
+   "season": "2022"
+  },
+  "cache": {
+   "intent": "constructor_season_stats",
+   "constructor": "Ferrari",
+   "season": "2022"
+  },
+  "templates": [
+   "constructor_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "constructor_stats",
+    "params": {
+     "constructor": 6,
+     "season_start": 2022,
+     "season_end": 2022,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c, ra, s, collect(r.positionOrder) AS pos, sum(r.points) AS race_points\nWITH c,\n     count(ra) AS Races,\n     sum(race_points) AS Points,\n     sum(size([p IN pos WHERE p = 1])) AS Wins,\n     sum(size([p IN pos WHERE p <= 3])) AS Podiums,\n     count(CASE WHEN 1 IN pos AND 2 IN pos THEN 1 END) AS One_Two_Finishes,\n     min(reduce(m = 999, p IN pos | CASE WHEN p < m THEN p ELSE m END)) AS Best_Finish,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN c.constructor_name AS Constructor, Races, Points, Wins, Podiums, One_Two_Finishes, Best_Finish,\n       First_Season, Last_Season\nLIMIT 1",
+    "rows": [
+     {
+      "Constructor": "Ferrari",
+      "Races": 22,
+      "Points": 519.0,
+      "Wins": 4,
+      "Podiums": 20,
+      "One_Two_Finishes": 1,
+      "Best_Finish": 1,
+      "First_Season": 2022,
+      "Last_Season": 2022
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 20.5
+   }
+  ]
+ },
+ {
+  "id": "QA13",
+  "conv": "C07",
+  "question": "what's the capital of France?",
+  "category": "out_of_scope",
+  "status": "out_of_scope",
+  "intent": "out_of_scope",
+  "message": "I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying, pit stops and seasons from 1950 to 2024, and predict podium chances.",
+  "entities": {},
+  "cache": {
+   "intent": "constructor_season_stats",
+   "constructor": "Ferrari",
+   "season": "2022"
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA14",
+  "conv": "C07",
+  "question": "And in 2023?",
+  "category": "followup",
+  "status": "ready",
+  "intent": "constructor_season_stats",
+  "message": "",
+  "entities": {
+   "constructor": "Ferrari",
+   "season": "2023"
+  },
+  "cache": {
+   "intent": "constructor_season_stats",
+   "constructor": "Ferrari",
+   "season": "2023"
+  },
+  "templates": [
+   "constructor_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "constructor_stats",
+    "params": {
+     "constructor": 6,
+     "season_start": 2023,
+     "season_end": 2023,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c, ra, s, collect(r.positionOrder) AS pos, sum(r.points) AS race_points\nWITH c,\n     count(ra) AS Races,\n     sum(race_points) AS Points,\n     sum(size([p IN pos WHERE p = 1])) AS Wins,\n     sum(size([p IN pos WHERE p <= 3])) AS Podiums,\n     count(CASE WHEN 1 IN pos AND 2 IN pos THEN 1 END) AS One_Two_Finishes,\n     min(reduce(m = 999, p IN pos | CASE WHEN p < m THEN p ELSE m END)) AS Best_Finish,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN c.constructor_name AS Constructor, Races, Points, Wins, Podiums, One_Two_Finishes, Best_Finish,\n       First_Season, Last_Season\nLIMIT 1",
+    "rows": [
+     {
+      "Constructor": "Ferrari",
+      "Races": 22,
+      "Points": 363.0,
+      "Wins": 1,
+      "Podiums": 9,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 1,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 23.5
+   }
+  ]
+ },
+ {
+  "id": "QA15",
+  "conv": "C08",
+  "question": "how many wins did redbull get in 2023?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_season_stats",
+  "message": "",
+  "entities": {
+   "constructor": "Red Bull",
+   "season": "2023"
+  },
+  "cache": {
+   "intent": "constructor_season_stats",
+   "constructor": "Red Bull",
+   "season": "2023"
+  },
+  "templates": [
+   "constructor_stats"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "constructor_stats",
+    "params": {
+     "constructor": 9,
+     "season_start": 2023,
+     "season_end": 2023,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c, ra, s, collect(r.positionOrder) AS pos, sum(r.points) AS race_points\nWITH c,\n     count(ra) AS Races,\n     sum(race_points) AS Points,\n     sum(size([p IN pos WHERE p = 1])) AS Wins,\n     sum(size([p IN pos WHERE p <= 3])) AS Podiums,\n     count(CASE WHEN 1 IN pos AND 2 IN pos THEN 1 END) AS One_Two_Finishes,\n     min(reduce(m = 999, p IN pos | CASE WHEN p < m THEN p ELSE m END)) AS Best_Finish,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN c.constructor_name AS Constructor, Races, Points, Wins, Podiums, One_Two_Finishes, Best_Finish,\n       First_Season, Last_Season\nLIMIT 1",
+    "rows": [
+     {
+      "Constructor": "Red Bull",
+      "Races": 22,
+      "Points": 790.0,
+      "Wins": 21,
+      "Podiums": 30,
+      "One_Two_Finishes": 6,
+      "Best_Finish": 1,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 22.2
+   }
+  ]
+ },
+ {
+  "id": "QA16",
+  "conv": "C09",
+  "question": "Which team scored the most points in 1988?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_season_stats",
+  "message": "",
+  "entities": {
+   "season": "1988"
+  },
+  "cache": {
+   "intent": "constructor_season_stats",
+   "season": "1988"
+  },
+  "templates": [
+   "constructor_ranking"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "constructor_ranking",
+    "params": {
+     "constructor": null,
+     "top_n": 10,
+     "season_start": 1988,
+     "season_end": 1988,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c, ra, s, collect(r.positionOrder) AS pos, sum(r.points) AS race_points\nWITH c,\n     count(ra) AS Races,\n     sum(race_points) AS Points,\n     sum(size([p IN pos WHERE p = 1])) AS Wins,\n     sum(size([p IN pos WHERE p <= 3])) AS Podiums,\n     count(CASE WHEN 1 IN pos AND 2 IN pos THEN 1 END) AS One_Two_Finishes,\n     min(reduce(m = 999, p IN pos | CASE WHEN p < m THEN p ELSE m END)) AS Best_Finish,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN c.constructor_name AS Constructor, Races, Points, Wins, Podiums, One_Two_Finishes, Best_Finish,\n       First_Season, Last_Season\nORDER BY Points DESC, Wins DESC, Constructor ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Constructor": "McLaren",
+      "Races": 16,
+      "Points": 199.0,
+      "Wins": 15,
+      "Podiums": 25,
+      "One_Two_Finishes": 10,
+      "Best_Finish": 1,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Ferrari",
+      "Races": 16,
+      "Points": 65.0,
+      "Wins": 1,
+      "Podiums": 8,
+      "One_Two_Finishes": 1,
+      "Best_Finish": 1,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Benetton",
+      "Races": 16,
+      "Points": 39.0,
+      "Wins": 0,
+      "Podiums": 7,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 3,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Arrows",
+      "Races": 16,
+      "Points": 23.0,
+      "Wins": 0,
+      "Podiums": 1,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 3,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Team Lotus",
+      "Races": 16,
+      "Points": 23.0,
+      "Wins": 0,
+      "Podiums": 3,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 3,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "March",
+      "Races": 16,
+      "Points": 22.0,
+      "Wins": 0,
+      "Podiums": 2,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 2,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Williams",
+      "Races": 16,
+      "Points": 20.0,
+      "Wins": 0,
+      "Podiums": 2,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 2,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Tyrrell",
+      "Races": 15,
+      "Points": 5.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 5,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Rial",
+      "Races": 16,
+      "Points": 3.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 4,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     },
+     {
+      "Constructor": "Minardi",
+      "Races": 14,
+      "Points": 1.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "One_Two_Finishes": 0,
+      "Best_Finish": 6,
+      "First_Season": 1988,
+      "Last_Season": 1988
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 23.2
+   }
+  ]
+ },
+ {
+  "id": "QA17",
+  "conv": "C10",
+  "question": "How reliable was Williams between 2014 and 2021?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_reliability",
+  "message": "",
+  "entities": {
+   "constructor": "Williams",
+   "season": "2014-2021"
+  },
+  "cache": {
+   "intent": "constructor_reliability",
+   "constructor": "Williams",
+   "season": "2014-2021"
+  },
+  "templates": [
+   "reliability_team"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "reliability_team",
+    "params": {
+     "constructor": 3,
+     "min_starts": 1,
+     "season_start": 2014,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c,\n     count(r) AS Starts,\n     count(CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Classified,\n     count(CASE WHEN st.status IN $mechanical THEN 1 END) AS Mechanical_Failures,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nWHERE Starts >= $min_starts\nRETURN c.constructor_name AS Constructor, Starts, Classified, Starts - Classified AS Not_Classified,\n       Mechanical_Failures,\n       round(toFloat(Classified) / Starts, 3) AS Classified_Rate,\n       round(toFloat(Mechanical_Failures) / Starts, 3) AS Mechanical_Failure_Rate,\n       First_Season, Last_Season\nLIMIT 1",
+    "rows": [
+     {
+      "Constructor": "Williams",
+      "Starts": 319,
+      "Classified": 266,
+      "Not_Classified": 53,
+      "Mechanical_Failures": 24,
+      "Classified_Rate": 0.834,
+      "Mechanical_Failure_Rate": 0.075,
+      "First_Season": 2014,
+      "Last_Season": 2021
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 27.8
+   }
+  ]
+ },
+ {
+  "id": "QA18",
+  "conv": "C11",
+  "question": "Which team had the most mechanical failures from 2022 to 2024?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_reliability",
+  "message": "",
+  "entities": {
+   "season": "2022-2024"
+  },
+  "cache": {
+   "intent": "constructor_reliability",
+   "season": "2022-2024"
+  },
+  "templates": [
+   "reliability_ranking"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "reliability_ranking",
+    "params": {
+     "constructor": null,
+     "min_starts": 40,
+     "season_start": 2022,
+     "season_end": 2024,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c,\n     count(r) AS Starts,\n     count(CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Classified,\n     count(CASE WHEN st.status IN $mechanical THEN 1 END) AS Mechanical_Failures,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nWHERE Starts >= $min_starts\nRETURN c.constructor_name AS Constructor, Starts, Classified, Starts - Classified AS Not_Classified,\n       Mechanical_Failures,\n       round(toFloat(Classified) / Starts, 3) AS Classified_Rate,\n       round(toFloat(Mechanical_Failures) / Starts, 3) AS Mechanical_Failure_Rate,\n       First_Season, Last_Season\nORDER BY toFloat(Classified) / Starts DESC, Constructor ASC\nLIMIT 25",
+    "rows": [
+     {
+      "Constructor": "McLaren",
+      "Starts": 136,
+      "Classified": 127,
+      "Not_Classified": 9,
+      "Mechanical_Failures": 5,
+      "Classified_Rate": 0.934,
+      "Mechanical_Failure_Rate": 0.037,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Sauber",
+      "Starts": 48,
+      "Classified": 44,
+      "Not_Classified": 4,
+      "Mechanical_Failures": 1,
+      "Classified_Rate": 0.917,
+      "Mechanical_Failure_Rate": 0.021,
+      "First_Season": 2024,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Red Bull",
+      "Starts": 136,
+      "Classified": 123,
+      "Not_Classified": 13,
+      "Mechanical_Failures": 5,
+      "Classified_Rate": 0.904,
+      "Mechanical_Failure_Rate": 0.037,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Mercedes",
+      "Starts": 136,
+      "Classified": 122,
+      "Not_Classified": 14,
+      "Mechanical_Failures": 6,
+      "Classified_Rate": 0.897,
+      "Mechanical_Failure_Rate": 0.044,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Aston Martin",
+      "Starts": 135,
+      "Classified": 118,
+      "Not_Classified": 17,
+      "Mechanical_Failures": 7,
+      "Classified_Rate": 0.874,
+      "Mechanical_Failure_Rate": 0.052,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Haas F1 Team",
+      "Starts": 135,
+      "Classified": 116,
+      "Not_Classified": 19,
+      "Mechanical_Failures": 7,
+      "Classified_Rate": 0.859,
+      "Mechanical_Failure_Rate": 0.052,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "RB F1 Team",
+      "Starts": 48,
+      "Classified": 41,
+      "Not_Classified": 7,
+      "Mechanical_Failures": 2,
+      "Classified_Rate": 0.854,
+      "Mechanical_Failure_Rate": 0.042,
+      "First_Season": 2024,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Ferrari",
+      "Starts": 136,
+      "Classified": 115,
+      "Not_Classified": 21,
+      "Mechanical_Failures": 9,
+      "Classified_Rate": 0.846,
+      "Mechanical_Failure_Rate": 0.066,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "AlphaTauri",
+      "Starts": 88,
+      "Classified": 74,
+      "Not_Classified": 14,
+      "Mechanical_Failures": 7,
+      "Classified_Rate": 0.841,
+      "Mechanical_Failure_Rate": 0.08,
+      "First_Season": 2022,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Alpine F1 Team",
+      "Starts": 136,
+      "Classified": 112,
+      "Not_Classified": 24,
+      "Mechanical_Failures": 15,
+      "Classified_Rate": 0.824,
+      "Mechanical_Failure_Rate": 0.11,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     },
+     {
+      "Constructor": "Alfa Romeo",
+      "Starts": 88,
+      "Classified": 71,
+      "Not_Classified": 17,
+      "Mechanical_Failures": 11,
+      "Classified_Rate": 0.807,
+      "Mechanical_Failure_Rate": 0.125,
+      "First_Season": 2022,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Williams",
+      "Starts": 135,
+      "Classified": 102,
+      "Not_Classified": 33,
+      "Mechanical_Failures": 8,
+      "Classified_Rate": 0.756,
+      "Mechanical_Failure_Rate": 0.059,
+      "First_Season": 2022,
+      "Last_Season": 2024
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 109.9
+   }
+  ]
+ },
+ {
+  "id": "QA19",
+  "conv": "C12",
+  "question": "Which team was most reliable in 2023?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_reliability",
+  "message": "",
+  "entities": {
+   "season": "2023"
+  },
+  "cache": {
+   "intent": "constructor_reliability",
+   "season": "2023"
+  },
+  "templates": [
+   "reliability_ranking"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "reliability_ranking",
+    "params": {
+     "constructor": null,
+     "min_starts": 10,
+     "season_start": 2023,
+     "season_end": 2023,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c,\n     count(r) AS Starts,\n     count(CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Classified,\n     count(CASE WHEN st.status IN $mechanical THEN 1 END) AS Mechanical_Failures,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nWHERE Starts >= $min_starts\nRETURN c.constructor_name AS Constructor, Starts, Classified, Starts - Classified AS Not_Classified,\n       Mechanical_Failures,\n       round(toFloat(Classified) / Starts, 3) AS Classified_Rate,\n       round(toFloat(Mechanical_Failures) / Starts, 3) AS Mechanical_Failure_Rate,\n       First_Season, Last_Season\nORDER BY toFloat(Classified) / Starts DESC, Constructor ASC\nLIMIT 25",
+    "rows": [
+     {
+      "Constructor": "Red Bull",
+      "Starts": 44,
+      "Classified": 42,
+      "Not_Classified": 2,
+      "Mechanical_Failures": 0,
+      "Classified_Rate": 0.955,
+      "Mechanical_Failure_Rate": 0.0,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "McLaren",
+      "Starts": 44,
+      "Classified": 40,
+      "Not_Classified": 4,
+      "Mechanical_Failures": 2,
+      "Classified_Rate": 0.909,
+      "Mechanical_Failure_Rate": 0.045,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "AlphaTauri",
+      "Starts": 44,
+      "Classified": 39,
+      "Not_Classified": 5,
+      "Mechanical_Failures": 2,
+      "Classified_Rate": 0.886,
+      "Mechanical_Failure_Rate": 0.045,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Alfa Romeo",
+      "Starts": 44,
+      "Classified": 38,
+      "Not_Classified": 6,
+      "Mechanical_Failures": 4,
+      "Classified_Rate": 0.864,
+      "Mechanical_Failure_Rate": 0.091,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Mercedes",
+      "Starts": 44,
+      "Classified": 38,
+      "Not_Classified": 6,
+      "Mechanical_Failures": 3,
+      "Classified_Rate": 0.864,
+      "Mechanical_Failure_Rate": 0.068,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Aston Martin",
+      "Starts": 43,
+      "Classified": 37,
+      "Not_Classified": 6,
+      "Mechanical_Failures": 3,
+      "Classified_Rate": 0.86,
+      "Mechanical_Failure_Rate": 0.07,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Haas F1 Team",
+      "Starts": 44,
+      "Classified": 37,
+      "Not_Classified": 7,
+      "Mechanical_Failures": 3,
+      "Classified_Rate": 0.841,
+      "Mechanical_Failure_Rate": 0.068,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Ferrari",
+      "Starts": 44,
+      "Classified": 36,
+      "Not_Classified": 8,
+      "Mechanical_Failures": 4,
+      "Classified_Rate": 0.818,
+      "Mechanical_Failure_Rate": 0.091,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Alpine F1 Team",
+      "Starts": 44,
+      "Classified": 34,
+      "Not_Classified": 10,
+      "Mechanical_Failures": 4,
+      "Classified_Rate": 0.773,
+      "Mechanical_Failure_Rate": 0.091,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     },
+     {
+      "Constructor": "Williams",
+      "Starts": 44,
+      "Classified": 33,
+      "Not_Classified": 11,
+      "Mechanical_Failures": 2,
+      "Classified_Rate": 0.75,
+      "Mechanical_Failure_Rate": 0.045,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 39.7
+   }
+  ]
+ },
+ {
+  "id": "QA20",
+  "conv": "C13",
+  "question": "What share of Ferrari's starts ended in a mechanical failure from 2014 to 2021?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "constructor_reliability",
+  "message": "",
+  "entities": {
+   "constructor": "Ferrari",
+   "season": "2014-2021"
+  },
+  "cache": {
+   "intent": "constructor_reliability",
+   "constructor": "Ferrari",
+   "season": "2014-2021"
+  },
+  "templates": [
+   "reliability_team"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "reliability_team",
+    "params": {
+     "constructor": 6,
+     "min_starts": 1,
+     "season_start": 2014,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\n  AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH c,\n     count(r) AS Starts,\n     count(CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Classified,\n     count(CASE WHEN st.status IN $mechanical THEN 1 END) AS Mechanical_Failures,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nWHERE Starts >= $min_starts\nRETURN c.constructor_name AS Constructor, Starts, Classified, Starts - Classified AS Not_Classified,\n       Mechanical_Failures,\n       round(toFloat(Classified) / Starts, 3) AS Classified_Rate,\n       round(toFloat(Mechanical_Failures) / Starts, 3) AS Mechanical_Failure_Rate,\n       First_Season, Last_Season\nLIMIT 1",
+    "rows": [
+     {
+      "Constructor": "Ferrari",
+      "Starts": 320,
+      "Classified": 277,
+      "Not_Classified": 43,
+      "Mechanical_Failures": 22,
+      "Classified_Rate": 0.866,
+      "Mechanical_Failure_Rate": 0.069,
+      "First_Season": 2014,
+      "Last_Season": 2021
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 31.0
+   }
+  ]
+ },
+ {
+  "id": "QA21",
+  "conv": "C14",
+  "question": "Who finished ahead more often, Norris or Ricciardo at McLaren?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "head_to_head",
+  "message": "",
+  "entities": {
+   "driver": "Lando Norris",
+   "driver2": "Daniel Ricciardo",
+   "constructor": "McLaren"
+  },
+  "cache": {
+   "intent": "head_to_head",
+   "driver": "Lando Norris",
+   "driver2": "Daniel Ricciardo",
+   "constructor": "McLaren"
+  },
+  "templates": [
+   "head_to_head"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "head_to_head",
+    "params": {
+     "driver": 846,
+     "driver2": 817,
+     "constructor": 1,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (a:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver2})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(ca:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (r2)-[:HAS_STATUS]->(st2:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded'])) AND NOT (st2.status = 'Did not prequalify' OR st2.status IN ['Did not qualify', '107% Rule'] OR (r2.grid = 0 AND st2.status IN ['Withdrew', 'Excluded']))\n  AND ($constructor IS NULL OR (ca.constructorId = $constructor AND cb.constructorId = $constructor))\nWITH a, b, ra, s, r, r2,\n     CASE WHEN ca = cb THEN ca.constructor_name ELSE 'Different teams' END AS Teams\nWITH a, b, Teams,\n     count(DISTINCT ra) AS Shared_Races,\n     count(CASE WHEN r.positionOrder < r2.positionOrder THEN 1 END) AS Driver_A_Ahead,\n     count(CASE WHEN r2.positionOrder < r.positionOrder THEN 1 END) AS Driver_B_Ahead,\n     sum(r.points) AS Driver_A_Points,\n     sum(r2.points) AS Driver_B_Points,\n     count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Driver_A_Podiums,\n     count(CASE WHEN r2.positionOrder <= 3 THEN 1 END) AS Driver_B_Podiums,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN a.forename + ' ' + a.surname AS Driver_A, b.forename + ' ' + b.surname AS Driver_B, Teams, Shared_Races,\n       Driver_A_Ahead, Driver_B_Ahead, Driver_A_Points, Driver_B_Points, Driver_A_Podiums, Driver_B_Podiums,\n       First_Season, Last_Season\nORDER BY Teams = 'Different teams', Shared_Races DESC\nLIMIT 10",
+    "rows": [
+     {
+      "Driver_A": "Lando Norris",
+      "Driver_B": "Daniel Ricciardo",
+      "Teams": "McLaren",
+      "Shared_Races": 44,
+      "Driver_A_Ahead": 32,
+      "Driver_B_Ahead": 12,
+      "Driver_A_Points": 276.0,
+      "Driver_B_Points": 148.0,
+      "Driver_A_Podiums": 5,
+      "Driver_B_Podiums": 1,
+      "First_Season": 2021,
+      "Last_Season": 2022
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.4
+   }
+  ]
+ },
+ {
+  "id": "QA22",
+  "conv": "C15",
+  "question": "How did Lewis Hamilton and Valtteri Bottas compare as teammates?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "head_to_head",
+  "message": "",
+  "entities": {
+   "driver": "Lewis Hamilton",
+   "driver2": "Valtteri Bottas"
+  },
+  "cache": {
+   "intent": "head_to_head",
+   "driver": "Lewis Hamilton",
+   "driver2": "Valtteri Bottas"
+  },
+  "templates": [
+   "head_to_head"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "head_to_head",
+    "params": {
+     "driver": 1,
+     "driver2": 822,
+     "constructor": null,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (a:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver2})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(ca:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (r2)-[:HAS_STATUS]->(st2:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded'])) AND NOT (st2.status = 'Did not prequalify' OR st2.status IN ['Did not qualify', '107% Rule'] OR (r2.grid = 0 AND st2.status IN ['Withdrew', 'Excluded']))\n  AND ($constructor IS NULL OR (ca.constructorId = $constructor AND cb.constructorId = $constructor))\nWITH a, b, ra, s, r, r2,\n     CASE WHEN ca = cb THEN ca.constructor_name ELSE 'Different teams' END AS Teams\nWITH a, b, Teams,\n     count(DISTINCT ra) AS Shared_Races,\n     count(CASE WHEN r.positionOrder < r2.positionOrder THEN 1 END) AS Driver_A_Ahead,\n     count(CASE WHEN r2.positionOrder < r.positionOrder THEN 1 END) AS Driver_B_Ahead,\n     sum(r.points) AS Driver_A_Points,\n     sum(r2.points) AS Driver_B_Points,\n     count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Driver_A_Podiums,\n     count(CASE WHEN r2.positionOrder <= 3 THEN 1 END) AS Driver_B_Podiums,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN a.forename + ' ' + a.surname AS Driver_A, b.forename + ' ' + b.surname AS Driver_B, Teams, Shared_Races,\n       Driver_A_Ahead, Driver_B_Ahead, Driver_A_Points, Driver_B_Points, Driver_A_Podiums, Driver_B_Podiums,\n       First_Season, Last_Season\nORDER BY Teams = 'Different teams', Shared_Races DESC\nLIMIT 10",
+    "rows": [
+     {
+      "Driver_A": "Lewis Hamilton",
+      "Driver_B": "Valtteri Bottas",
+      "Teams": "Mercedes",
+      "Shared_Races": 100,
+      "Driver_A_Ahead": 75,
+      "Driver_B_Ahead": 25,
+      "Driver_A_Points": 1916.5,
+      "Driver_B_Points": 1316.0,
+      "Driver_A_Podiums": 78,
+      "Driver_B_Podiums": 58,
+      "First_Season": 2017,
+      "Last_Season": 2021
+     },
+     {
+      "Driver_A": "Lewis Hamilton",
+      "Driver_B": "Valtteri Bottas",
+      "Teams": "Different teams",
+      "Shared_Races": 145,
+      "Driver_A_Ahead": 129,
+      "Driver_B_Ahead": 16,
+      "Driver_A_Points": 1966.0,
+      "Driver_B_Points": 468.0,
+      "Driver_A_Podiums": 74,
+      "Driver_B_Podiums": 9,
+      "First_Season": 2013,
+      "Last_Season": 2024
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 17.0
+   }
+  ]
+ },
+ {
+  "id": "QA23",
+  "conv": "C16",
+  "question": "Compare Senna and Prost in the races they both started",
+  "category": "ambiguous",
+  "status": "clarify",
+  "intent": "driver_performance",
+  "message": "\"Senna\" matches more than one driver. Did you mean Bruno Senna (2010-2012) or Ayrton Senna (1984-1994)?",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": false,
+  "error_stage": "intent",
+  "detail": "got clarify/driver_performance, expected clarify/head_to_head",
+  "results": []
+ },
+ {
+  "id": "QA24",
+  "conv": "C16",
+  "question": "Ayrton",
+  "category": "ambiguous",
+  "status": "ready",
+  "intent": "driver_performance",
+  "message": "",
+  "entities": {
+   "driver": "Ayrton Senna",
+   "driver2": "Alain Prost"
+  },
+  "cache": {
+   "intent": "driver_performance",
+   "driver": "Ayrton Senna",
+   "driver2": "Alain Prost"
+  },
+  "templates": [
+   "driver_stats"
+  ],
+  "has_data": true,
+  "ok": false,
+  "error_stage": "intent",
+  "detail": "got ready/driver_performance, expected ready/head_to_head",
+  "results": [
+   {
+    "template": "driver_stats",
+    "params": {
+     "driver": 102,
+     "circuit": null,
+     "circuit_ids": null,
+     "race_names": null,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\n  AND ($circuit_ids IS NULL OR ci.circuitId IN $circuit_ids)\n  AND ($race_names IS NULL OR ra.name IN $race_names)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       sum(r.points) AS Points,\n       count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n       count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN NOT (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 END) AS Not_Classified,\n       round(avg(toFloat(r.positionOrder)), 2) AS Avg_Finish,\n       min(r.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Ayrton Senna",
+      "Races_Started": 161,
+      "Points": 614.0,
+      "Wins": 41,
+      "Podiums": 80,
+      "Poles": 65,
+      "Not_Classified": 64,
+      "Avg_Finish": 8.14,
+      "Best_Finish": 1,
+      "First_Season": 1984,
+      "Last_Season": 1994
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 9.9
+   }
+  ]
+ },
+ {
+  "id": "QA25",
+  "conv": "C17",
+  "question": "Verstappen vs Pérez at Red Bull: who scored more points?",
+  "category": "ambiguous",
+  "status": "clarify",
+  "intent": "head_to_head",
+  "message": "\"Verstappen\" matches more than one driver. Did you mean Max Verstappen (2015-2024) or Jos Verstappen (1994-2003)?",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA26",
+  "conv": "C17",
+  "question": "Max",
+  "category": "ambiguous",
+  "status": "ready",
+  "intent": "head_to_head",
+  "message": "",
+  "entities": {
+   "driver": "Max Verstappen",
+   "driver2": "Sergio Pérez",
+   "constructor": "Red Bull"
+  },
+  "cache": {
+   "intent": "head_to_head",
+   "driver": "Max Verstappen",
+   "driver2": "Sergio Pérez",
+   "constructor": "Red Bull"
+  },
+  "templates": [
+   "head_to_head"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "head_to_head",
+    "params": {
+     "driver": 830,
+     "driver2": 815,
+     "constructor": 9,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (a:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver2})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(ca:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (r2)-[:HAS_STATUS]->(st2:Status)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded'])) AND NOT (st2.status = 'Did not prequalify' OR st2.status IN ['Did not qualify', '107% Rule'] OR (r2.grid = 0 AND st2.status IN ['Withdrew', 'Excluded']))\n  AND ($constructor IS NULL OR (ca.constructorId = $constructor AND cb.constructorId = $constructor))\nWITH a, b, ra, s, r, r2,\n     CASE WHEN ca = cb THEN ca.constructor_name ELSE 'Different teams' END AS Teams\nWITH a, b, Teams,\n     count(DISTINCT ra) AS Shared_Races,\n     count(CASE WHEN r.positionOrder < r2.positionOrder THEN 1 END) AS Driver_A_Ahead,\n     count(CASE WHEN r2.positionOrder < r.positionOrder THEN 1 END) AS Driver_B_Ahead,\n     sum(r.points) AS Driver_A_Points,\n     sum(r2.points) AS Driver_B_Points,\n     count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Driver_A_Podiums,\n     count(CASE WHEN r2.positionOrder <= 3 THEN 1 END) AS Driver_B_Podiums,\n     min(s.year) AS First_Season,\n     max(s.year) AS Last_Season\nRETURN a.forename + ' ' + a.surname AS Driver_A, b.forename + ' ' + b.surname AS Driver_B, Teams, Shared_Races,\n       Driver_A_Ahead, Driver_B_Ahead, Driver_A_Points, Driver_B_Points, Driver_A_Podiums, Driver_B_Podiums,\n       First_Season, Last_Season\nORDER BY Teams = 'Different teams', Shared_Races DESC\nLIMIT 10",
+    "rows": [
+     {
+      "Driver_A": "Max Verstappen",
+      "Driver_B": "Sergio Pérez",
+      "Teams": "Red Bull",
+      "Shared_Races": 90,
+      "Driver_A_Ahead": 79,
+      "Driver_B_Ahead": 11,
+      "Driver_A_Points": 1750.5,
+      "Driver_B_Points": 879.0,
+      "Driver_A_Podiums": 70,
+      "Driver_B_Podiums": 29,
+      "First_Season": 2021,
+      "Last_Season": 2024
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 12.4
+   }
+  ]
+ },
+ {
+  "id": "QA27",
+  "conv": "C18",
+  "question": "Who won the 2019 German Grand Prix?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "race_result",
+  "message": "",
+  "entities": {
+   "race": "2019 German Grand Prix",
+   "season": "2019"
+  },
+  "cache": {
+   "intent": "race_result",
+   "race": "2019 German Grand Prix",
+   "season": "2019"
+  },
+  "templates": [
+   "race_classification"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "race_classification",
+    "params": {
+     "race": 1020,
+     "top_n": 30
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nRETURN r.positionOrder AS Finish_Order,\n       r.positionText AS Finish,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor,\n       r.grid AS Grid,\n       r.points AS Points,\n       st.status AS Status,\n       CASE WHEN r.rank = 1 THEN r.fastestLapTime END AS Fastest_Lap\nORDER BY Finish_Order\nLIMIT $top_n",
+    "rows": [
+     {
+      "Finish_Order": 1,
+      "Finish": "1",
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Grid": 2,
+      "Points": 26.0,
+      "Status": "Finished",
+      "Fastest_Lap": "1:16.645"
+     },
+     {
+      "Finish_Order": 2,
+      "Finish": "2",
+      "Driver": "Sebastian Vettel",
+      "Constructor": "Ferrari",
+      "Grid": 20,
+      "Points": 18.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 3,
+      "Finish": "3",
+      "Driver": "Daniil Kvyat",
+      "Constructor": "Toro Rosso",
+      "Grid": 14,
+      "Points": 15.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 4,
+      "Finish": "4",
+      "Driver": "Lance Stroll",
+      "Constructor": "Racing Point",
+      "Grid": 15,
+      "Points": 12.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 5,
+      "Finish": "5",
+      "Driver": "Carlos Sainz",
+      "Constructor": "McLaren",
+      "Grid": 7,
+      "Points": 10.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 6,
+      "Finish": "6",
+      "Driver": "Alexander Albon",
+      "Constructor": "Toro Rosso",
+      "Grid": 16,
+      "Points": 8.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 7,
+      "Finish": "7",
+      "Driver": "Romain Grosjean",
+      "Constructor": "Haas F1 Team",
+      "Grid": 6,
+      "Points": 6.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 8,
+      "Finish": "8",
+      "Driver": "Kevin Magnussen",
+      "Constructor": "Haas F1 Team",
+      "Grid": 12,
+      "Points": 4.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 9,
+      "Finish": "9",
+      "Driver": "Lewis Hamilton",
+      "Constructor": "Mercedes",
+      "Grid": 1,
+      "Points": 2.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 10,
+      "Finish": "10",
+      "Driver": "Robert Kubica",
+      "Constructor": "Williams",
+      "Grid": 18,
+      "Points": 1.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 11,
+      "Finish": "11",
+      "Driver": "George Russell",
+      "Constructor": "Williams",
+      "Grid": 17,
+      "Points": 0.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 12,
+      "Finish": "12",
+      "Driver": "Kimi Räikkönen",
+      "Constructor": "Alfa Romeo",
+      "Grid": 5,
+      "Points": 0.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 13,
+      "Finish": "13",
+      "Driver": "Antonio Giovinazzi",
+      "Constructor": "Alfa Romeo",
+      "Grid": 11,
+      "Points": 0.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 14,
+      "Finish": "14",
+      "Driver": "Pierre Gasly",
+      "Constructor": "Red Bull",
+      "Grid": 4,
+      "Points": 0.0,
+      "Status": "Collision",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 15,
+      "Finish": "R",
+      "Driver": "Valtteri Bottas",
+      "Constructor": "Mercedes",
+      "Grid": 3,
+      "Points": 0.0,
+      "Status": "Accident",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 16,
+      "Finish": "R",
+      "Driver": "Nico Hülkenberg",
+      "Constructor": "Renault",
+      "Grid": 9,
+      "Points": 0.0,
+      "Status": "Accident",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 17,
+      "Finish": "R",
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Grid": 10,
+      "Points": 0.0,
+      "Status": "Accident",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 18,
+      "Finish": "R",
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Grid": 19,
+      "Points": 0.0,
+      "Status": "Power loss",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 19,
+      "Finish": "R",
+      "Driver": "Daniel Ricciardo",
+      "Constructor": "Renault",
+      "Grid": 13,
+      "Points": 0.0,
+      "Status": "Exhaust",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 20,
+      "Finish": "R",
+      "Driver": "Sergio Pérez",
+      "Constructor": "Racing Point",
+      "Grid": 8,
+      "Points": 0.0,
+      "Status": "Spun off",
+      "Fastest_Lap": null
+     }
+    ],
+    "subgraph_statements": [
+     "(Race)-[:AT_CIRCUIT]->(Circuit)",
+     "(Result)-[:BY_DRIVER]->(Driver)",
+     "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+     "(Result)-[:FOR_RACE]->(Race)"
+    ],
+    "ms": 67.9
+   }
+  ]
+ },
+ {
+  "id": "QA28",
+  "conv": "C19",
+  "question": "Where did Lewis Hamilton finish at the 2008 Brazilian Grand Prix?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "race_result",
+  "message": "",
+  "entities": {
+   "driver": "Lewis Hamilton",
+   "race": "2008 Brazilian Grand Prix",
+   "season": "2008"
+  },
+  "cache": {
+   "intent": "race_result",
+   "driver": "Lewis Hamilton",
+   "race": "2008 Brazilian Grand Prix",
+   "season": "2008"
+  },
+  "templates": [
+   "driver_race"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_race",
+    "params": {
+     "driver": 1,
+     "race": 35
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race {raceId: $race})\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nOPTIONAL MATCH (q:Qualifying)-[:FOR_RACE]->(ra), (q)-[:BY_DRIVER]->(d)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       toString(ra.year) + ' ' + ra.name AS Race,\n       c.constructor_name AS Constructor,\n       r.grid AS Grid,\n       q.position AS Qualifying_Position,\n       r.positionText AS Finish,\n       r.positionOrder AS Finish_Order,\n       r.points AS Points,\n       st.status AS Status,\n       r.laps AS Laps\nORDER BY Finish_Order\nLIMIT 3",
+    "rows": [
+     {
+      "Driver": "Lewis Hamilton",
+      "Race": "2008 Brazilian Grand Prix",
+      "Constructor": "McLaren",
+      "Grid": 4,
+      "Qualifying_Position": 4,
+      "Finish": "5",
+      "Finish_Order": 5,
+      "Points": 4.0,
+      "Status": "Finished",
+      "Laps": 71
+     }
+    ],
+    "subgraph_statements": [
+     "(Race)-[:AT_CIRCUIT]->(Circuit)",
+     "(Race)-[:IN_SEASON]->(Season)",
+     "(Result)-[:BY_DRIVER]->(Driver)",
+     "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+     "(Result)-[:FOR_RACE]->(Race)",
+     "(Result)-[:HAS_STATUS]->(Status)"
+    ],
+    "ms": 14.2
+   }
+  ]
+ },
+ {
+  "id": "QA29",
+  "conv": "C20",
+  "question": "Which drivers retired from the 2021 Abu Dhabi Grand Prix?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "race_result",
+  "message": "",
+  "entities": {
+   "race": "2021 Abu Dhabi Grand Prix",
+   "season": "2021"
+  },
+  "cache": {
+   "intent": "race_result",
+   "race": "2021 Abu Dhabi Grand Prix",
+   "season": "2021"
+  },
+  "templates": [
+   "race_classification"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "race_classification",
+    "params": {
+     "race": 1073,
+     "top_n": 30
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nRETURN r.positionOrder AS Finish_Order,\n       r.positionText AS Finish,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor,\n       r.grid AS Grid,\n       r.points AS Points,\n       st.status AS Status,\n       CASE WHEN r.rank = 1 THEN r.fastestLapTime END AS Fastest_Lap\nORDER BY Finish_Order\nLIMIT $top_n",
+    "rows": [
+     {
+      "Finish_Order": 1,
+      "Finish": "1",
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Grid": 1,
+      "Points": 26.0,
+      "Status": "Finished",
+      "Fastest_Lap": "1:26.103"
+     },
+     {
+      "Finish_Order": 2,
+      "Finish": "2",
+      "Driver": "Lewis Hamilton",
+      "Constructor": "Mercedes",
+      "Grid": 2,
+      "Points": 18.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 3,
+      "Finish": "3",
+      "Driver": "Carlos Sainz",
+      "Constructor": "Ferrari",
+      "Grid": 5,
+      "Points": 15.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 4,
+      "Finish": "4",
+      "Driver": "Yuki Tsunoda",
+      "Constructor": "AlphaTauri",
+      "Grid": 8,
+      "Points": 12.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 5,
+      "Finish": "5",
+      "Driver": "Pierre Gasly",
+      "Constructor": "AlphaTauri",
+      "Grid": 12,
+      "Points": 10.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 6,
+      "Finish": "6",
+      "Driver": "Valtteri Bottas",
+      "Constructor": "Mercedes",
+      "Grid": 6,
+      "Points": 8.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 7,
+      "Finish": "7",
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Grid": 3,
+      "Points": 6.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 8,
+      "Finish": "8",
+      "Driver": "Fernando Alonso",
+      "Constructor": "Alpine F1 Team",
+      "Grid": 11,
+      "Points": 4.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 9,
+      "Finish": "9",
+      "Driver": "Esteban Ocon",
+      "Constructor": "Alpine F1 Team",
+      "Grid": 9,
+      "Points": 2.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 10,
+      "Finish": "10",
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Grid": 7,
+      "Points": 1.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 11,
+      "Finish": "11",
+      "Driver": "Sebastian Vettel",
+      "Constructor": "Aston Martin",
+      "Grid": 15,
+      "Points": 0.0,
+      "Status": "Finished",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 12,
+      "Finish": "12",
+      "Driver": "Daniel Ricciardo",
+      "Constructor": "McLaren",
+      "Grid": 10,
+      "Points": 0.0,
+      "Status": "+1 Lap",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 13,
+      "Finish": "13",
+      "Driver": "Lance Stroll",
+      "Constructor": "Aston Martin",
+      "Grid": 13,
+      "Points": 0.0,
+      "Status": "+1 Lap",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 14,
+      "Finish": "14",
+      "Driver": "Mick Schumacher",
+      "Constructor": "Haas F1 Team",
+      "Grid": 19,
+      "Points": 0.0,
+      "Status": "+1 Lap",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 15,
+      "Finish": "15",
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Grid": 4,
+      "Points": 0.0,
+      "Status": "Engine",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 16,
+      "Finish": "R",
+      "Driver": "Nicholas Latifi",
+      "Constructor": "Williams",
+      "Grid": 16,
+      "Points": 0.0,
+      "Status": "Accident",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 17,
+      "Finish": "R",
+      "Driver": "Antonio Giovinazzi",
+      "Constructor": "Alfa Romeo",
+      "Grid": 14,
+      "Points": 0.0,
+      "Status": "Gearbox",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 18,
+      "Finish": "R",
+      "Driver": "George Russell",
+      "Constructor": "Williams",
+      "Grid": 17,
+      "Points": 0.0,
+      "Status": "Gearbox",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 19,
+      "Finish": "R",
+      "Driver": "Kimi Räikkönen",
+      "Constructor": "Alfa Romeo",
+      "Grid": 18,
+      "Points": 0.0,
+      "Status": "Brakes",
+      "Fastest_Lap": null
+     },
+     {
+      "Finish_Order": 20,
+      "Finish": "W",
+      "Driver": "Nikita Mazepin",
+      "Constructor": "Haas F1 Team",
+      "Grid": 20,
+      "Points": 0.0,
+      "Status": "Illness",
+      "Fastest_Lap": null
+     }
+    ],
+    "subgraph_statements": [
+     "(Race)-[:AT_CIRCUIT]->(Circuit)",
+     "(Result)-[:BY_DRIVER]->(Driver)",
+     "(Result)-[:FOR_CONSTRUCTOR]->(Constructor)",
+     "(Result)-[:FOR_RACE]->(Race)"
+    ],
+    "ms": 39.6
+   }
+  ]
+ },
+ {
+  "id": "QA30",
+  "conv": "C21",
+  "question": "Who won the 2025 Australian Grand Prix?",
+  "category": "empty",
+  "status": "clarify",
+  "intent": "race_result",
+  "message": "The knowledge graph has no Australian Grand Prix in 2025. It was held in 38 seasons between 1985 and 2024 (most recently 2022, 2023, 2024). Which year do you mean?",
+  "entities": {
+   "race_name": "Australian Grand Prix",
+   "season": "2025"
+  },
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA31",
+  "conv": "C22",
+  "question": "Where is the Interlagos circuit located?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "circuit_facts",
+  "message": "",
+  "entities": {
+   "circuit": "Autódromo José Carlos Pace"
+  },
+  "cache": {
+   "intent": "circuit_facts",
+   "circuit": "Autódromo José Carlos Pace"
+  },
+  "templates": [
+   "circuit_info",
+   "circuit_winners"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "circuit_info",
+    "params": {
+     "circuit": 18,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit {circuitId: $circuit})<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH ci, ra, s\nORDER BY s.year\nWITH ci, count(ra) AS Races_Held, min(s.year) AS First_Year, max(s.year) AS Last_Year,\n     collect(DISTINCT ra.name) AS Race_Names\nRETURN ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       ci.lat AS Latitude, ci.lng AS Longitude, Races_Held, First_Year, Last_Year, Race_Names\nLIMIT 1",
+    "rows": [
+     {
+      "Circuit": "Autódromo José Carlos Pace",
+      "Location": "São Paulo",
+      "Country": "Brazil",
+      "Latitude": -23.7036,
+      "Longitude": -46.6997,
+      "Races_Held": 41,
+      "First_Year": 1973,
+      "Last_Year": 2024,
+      "Race_Names": [
+       "Brazilian Grand Prix",
+       "São Paulo Grand Prix"
+      ]
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.3
+   },
+   {
+    "template": "circuit_winners",
+    "params": {
+     "circuit": 18,
+     "top_n": 5,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit {circuitId: $circuit})<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND r.positionOrder = 1\nWITH ci, d, ra, s\nORDER BY s.year\nWITH ci, d, count(DISTINCT ra) AS Wins, collect(s.year) AS years\nRETURN ci.circuit_name AS Circuit, d.forename + ' ' + d.surname AS Driver, Wins,\n       reduce(t = '', y IN years | t + CASE WHEN t = '' THEN '' ELSE ', ' END + toString(y)) AS Winning_Years\nORDER BY Wins DESC, Driver ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Circuit": "Autódromo José Carlos Pace",
+      "Driver": "Michael Schumacher",
+      "Wins": 4,
+      "Winning_Years": "1994, 1995, 2000, 2002"
+     },
+     {
+      "Circuit": "Autódromo José Carlos Pace",
+      "Driver": "Lewis Hamilton",
+      "Wins": 3,
+      "Winning_Years": "2016, 2018, 2021"
+     },
+     {
+      "Circuit": "Autódromo José Carlos Pace",
+      "Driver": "Max Verstappen",
+      "Wins": 3,
+      "Winning_Years": "2019, 2023, 2024"
+     },
+     {
+      "Circuit": "Autódromo José Carlos Pace",
+      "Driver": "Sebastian Vettel",
+      "Wins": 3,
+      "Winning_Years": "2010, 2013, 2017"
+     },
+     {
+      "Circuit": "Autódromo José Carlos Pace",
+      "Driver": "Ayrton Senna",
+      "Wins": 2,
+      "Winning_Years": "1991, 1993"
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.0
+   }
+  ]
+ },
+ {
+  "id": "QA32",
+  "conv": "C23",
+  "question": "How many Grands Prix has Monaco hosted?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "circuit_facts",
+  "message": "",
+  "entities": {
+   "circuit": "Circuit de Monaco"
+  },
+  "cache": {
+   "intent": "circuit_facts",
+   "circuit": "Circuit de Monaco"
+  },
+  "templates": [
+   "circuit_info",
+   "circuit_winners"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "circuit_info",
+    "params": {
+     "circuit": 6,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit {circuitId: $circuit})<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH ci, ra, s\nORDER BY s.year\nWITH ci, count(ra) AS Races_Held, min(s.year) AS First_Year, max(s.year) AS Last_Year,\n     collect(DISTINCT ra.name) AS Race_Names\nRETURN ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       ci.lat AS Latitude, ci.lng AS Longitude, Races_Held, First_Year, Last_Year, Race_Names\nLIMIT 1",
+    "rows": [
+     {
+      "Circuit": "Circuit de Monaco",
+      "Location": "Monte-Carlo",
+      "Country": "Monaco",
+      "Latitude": 43.7347,
+      "Longitude": 7.42056,
+      "Races_Held": 70,
+      "First_Year": 1950,
+      "Last_Year": 2024,
+      "Race_Names": [
+       "Monaco Grand Prix"
+      ]
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 6.6
+   },
+   {
+    "template": "circuit_winners",
+    "params": {
+     "circuit": 6,
+     "top_n": 5,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit {circuitId: $circuit})<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND r.positionOrder = 1\nWITH ci, d, ra, s\nORDER BY s.year\nWITH ci, d, count(DISTINCT ra) AS Wins, collect(s.year) AS years\nRETURN ci.circuit_name AS Circuit, d.forename + ' ' + d.surname AS Driver, Wins,\n       reduce(t = '', y IN years | t + CASE WHEN t = '' THEN '' ELSE ', ' END + toString(y)) AS Winning_Years\nORDER BY Wins DESC, Driver ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Circuit": "Circuit de Monaco",
+      "Driver": "Ayrton Senna",
+      "Wins": 6,
+      "Winning_Years": "1987, 1989, 1990, 1991, 1992, 1993"
+     },
+     {
+      "Circuit": "Circuit de Monaco",
+      "Driver": "Graham Hill",
+      "Wins": 5,
+      "Winning_Years": "1963, 1964, 1965, 1968, 1969"
+     },
+     {
+      "Circuit": "Circuit de Monaco",
+      "Driver": "Michael Schumacher",
+      "Wins": 5,
+      "Winning_Years": "1994, 1995, 1997, 1999, 2001"
+     },
+     {
+      "Circuit": "Circuit de Monaco",
+      "Driver": "Alain Prost",
+      "Wins": 4,
+      "Winning_Years": "1984, 1985, 1986, 1988"
+     },
+     {
+      "Circuit": "Circuit de Monaco",
+      "Driver": "Jackie Stewart",
+      "Wins": 3,
+      "Winning_Years": "1966, 1971, 1973"
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.3
+   }
+  ]
+ },
+ {
+  "id": "QA33",
+  "conv": "C24",
+  "question": "Which circuits in the USA have held Formula 1 races?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "circuit_facts",
+  "message": "",
+  "entities": {
+   "country": "USA"
+  },
+  "cache": {
+   "intent": "circuit_facts",
+   "country": "USA"
+  },
+  "templates": [
+   "circuits_in_country"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "circuits_in_country",
+    "params": {
+     "circuit_ids": [
+      19,
+      33,
+      37,
+      42,
+      43,
+      44,
+      46,
+      60,
+      63,
+      69,
+      79,
+      80
+     ],
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit)<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ci.circuitId IN $circuit_ids AND ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH ci, count(ra) AS Races_Held, min(s.year) AS First_Year, max(s.year) AS Last_Year\nRETURN ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       Races_Held, First_Year, Last_Year\nORDER BY Races_Held DESC, Circuit ASC\nLIMIT 25",
+    "rows": [
+     {
+      "Circuit": "Watkins Glen",
+      "Location": "New York State",
+      "Country": "USA",
+      "Races_Held": 20,
+      "First_Year": 1961,
+      "Last_Year": 1980
+     },
+     {
+      "Circuit": "Indianapolis Motor Speedway",
+      "Location": "Indianapolis",
+      "Country": "USA",
+      "Races_Held": 19,
+      "First_Year": 1950,
+      "Last_Year": 2007
+     },
+     {
+      "Circuit": "Circuit of the Americas",
+      "Location": "Austin",
+      "Country": "USA",
+      "Races_Held": 12,
+      "First_Year": 2012,
+      "Last_Year": 2024
+     },
+     {
+      "Circuit": "Long Beach",
+      "Location": "California",
+      "Country": "USA",
+      "Races_Held": 8,
+      "First_Year": 1976,
+      "Last_Year": 1983
+     },
+     {
+      "Circuit": "Detroit Street Circuit",
+      "Location": "Detroit",
+      "Country": "USA",
+      "Races_Held": 7,
+      "First_Year": 1982,
+      "Last_Year": 1988
+     },
+     {
+      "Circuit": "Miami International Autodrome",
+      "Location": "Miami",
+      "Country": "USA",
+      "Races_Held": 3,
+      "First_Year": 2022,
+      "Last_Year": 2024
+     },
+     {
+      "Circuit": "Phoenix street circuit",
+      "Location": "Phoenix",
+      "Country": "USA",
+      "Races_Held": 3,
+      "First_Year": 1989,
+      "Last_Year": 1991
+     },
+     {
+      "Circuit": "Las Vegas Street Circuit",
+      "Location": "Nevada",
+      "Country": "USA",
+      "Races_Held": 2,
+      "First_Year": 1981,
+      "Last_Year": 1982
+     },
+     {
+      "Circuit": "Las Vegas Strip Street Circuit",
+      "Location": "Las Vegas",
+      "Country": "United States",
+      "Races_Held": 2,
+      "First_Year": 2023,
+      "Last_Year": 2024
+     },
+     {
+      "Circuit": "Fair Park",
+      "Location": "Dallas",
+      "Country": "USA",
+      "Races_Held": 1,
+      "First_Year": 1984,
+      "Last_Year": 1984
+     },
+     {
+      "Circuit": "Riverside International Raceway",
+      "Location": "California",
+      "Country": "USA",
+      "Races_Held": 1,
+      "First_Year": 1960,
+      "Last_Year": 1960
+     },
+     {
+      "Circuit": "Sebring International Raceway",
+      "Location": "Florida",
+      "Country": "USA",
+      "Races_Held": 1,
+      "First_Year": 1959,
+      "Last_Year": 1959
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 8.8
+   }
+  ]
+ },
+ {
+  "id": "QA34",
+  "conv": "C25",
+  "question": "Who has won the most races at Spa?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "circuit_facts",
+  "message": "",
+  "entities": {
+   "circuit": "Circuit de Spa-Francorchamps"
+  },
+  "cache": {
+   "intent": "circuit_facts",
+   "circuit": "Circuit de Spa-Francorchamps"
+  },
+  "templates": [
+   "circuit_info",
+   "circuit_winners"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "circuit_info",
+    "params": {
+     "circuit": 13,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit {circuitId: $circuit})<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH ci, ra, s\nORDER BY s.year\nWITH ci, count(ra) AS Races_Held, min(s.year) AS First_Year, max(s.year) AS Last_Year,\n     collect(DISTINCT ra.name) AS Race_Names\nRETURN ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       ci.lat AS Latitude, ci.lng AS Longitude, Races_Held, First_Year, Last_Year, Race_Names\nLIMIT 1",
+    "rows": [
+     {
+      "Circuit": "Circuit de Spa-Francorchamps",
+      "Location": "Spa",
+      "Country": "Belgium",
+      "Latitude": 50.4372,
+      "Longitude": 5.97139,
+      "Races_Held": 57,
+      "First_Year": 1950,
+      "Last_Year": 2024,
+      "Race_Names": [
+       "Belgian Grand Prix"
+      ]
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 6.2
+   },
+   {
+    "template": "circuit_winners",
+    "params": {
+     "circuit": 13,
+     "top_n": 5,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (ci:Circuit {circuitId: $circuit})<-[:AT_CIRCUIT]-(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND r.positionOrder = 1\nWITH ci, d, ra, s\nORDER BY s.year\nWITH ci, d, count(DISTINCT ra) AS Wins, collect(s.year) AS years\nRETURN ci.circuit_name AS Circuit, d.forename + ' ' + d.surname AS Driver, Wins,\n       reduce(t = '', y IN years | t + CASE WHEN t = '' THEN '' ELSE ', ' END + toString(y)) AS Winning_Years\nORDER BY Wins DESC, Driver ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Circuit": "Circuit de Spa-Francorchamps",
+      "Driver": "Michael Schumacher",
+      "Wins": 6,
+      "Winning_Years": "1992, 1995, 1996, 1997, 2001, 2002"
+     },
+     {
+      "Circuit": "Circuit de Spa-Francorchamps",
+      "Driver": "Ayrton Senna",
+      "Wins": 5,
+      "Winning_Years": "1985, 1988, 1989, 1990, 1991"
+     },
+     {
+      "Circuit": "Circuit de Spa-Francorchamps",
+      "Driver": "Lewis Hamilton",
+      "Wins": 5,
+      "Winning_Years": "2010, 2015, 2017, 2020, 2024"
+     },
+     {
+      "Circuit": "Circuit de Spa-Francorchamps",
+      "Driver": "Jim Clark",
+      "Wins": 4,
+      "Winning_Years": "1962, 1963, 1964, 1965"
+     },
+     {
+      "Circuit": "Circuit de Spa-Francorchamps",
+      "Driver": "Kimi Räikkönen",
+      "Wins": 4,
+      "Winning_Years": "2004, 2005, 2007, 2009"
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.8
+   }
+  ]
+ },
+ {
+  "id": "QA35",
+  "conv": "C26",
+  "question": "Which driver gained the most places from the grid at Monza in 2021?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "qualifying_grid",
+  "message": "",
+  "entities": {
+   "circuit": "Autodromo Nazionale di Monza",
+   "race": "2021 Italian Grand Prix",
+   "season": "2021"
+  },
+  "cache": {
+   "intent": "qualifying_grid",
+   "circuit": "Autodromo Nazionale di Monza",
+   "race": "2021 Italian Grand Prix",
+   "season": "2021"
+  },
+  "templates": [
+   "race_grid"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "race_grid",
+    "params": {
+     "race": 1065,
+     "driver": null,
+     "grid_position": null
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($driver IS NULL OR d.driverId = $driver) AND ($grid_position IS NULL OR r.grid = $grid_position)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nOPTIONAL MATCH (q:Qualifying)-[:FOR_RACE]->(ra), (q)-[:BY_DRIVER]->(d)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor,\n       CASE WHEN r.grid = 0 THEN 'pit lane' ELSE toString(r.grid) END AS Grid,\n       q.position AS Qualifying_Position,\n       CASE WHEN q IS NULL OR ra.year < 2006 THEN null ELSE q.q3 IS NOT NULL END AS Reached_Q3,\n       r.positionText AS Finish,\n       CASE WHEN r.grid > 0 AND (st.status = 'Finished' OR st.status STARTS WITH '+') THEN r.grid - r.positionOrder END AS Places_Gained,\n       st.status AS Status\nORDER BY CASE WHEN r.grid = 0 THEN 999 ELSE r.grid END, Driver\nLIMIT 30",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Grid": "1",
+      "Qualifying_Position": 3,
+      "Reached_Q3": true,
+      "Finish": "R",
+      "Places_Gained": null,
+      "Status": "Collision"
+     },
+     {
+      "Driver": "Daniel Ricciardo",
+      "Constructor": "McLaren",
+      "Grid": "2",
+      "Qualifying_Position": 5,
+      "Reached_Q3": true,
+      "Finish": "1",
+      "Places_Gained": 1,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Grid": "3",
+      "Qualifying_Position": 4,
+      "Reached_Q3": true,
+      "Finish": "2",
+      "Places_Gained": 1,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Lewis Hamilton",
+      "Constructor": "Mercedes",
+      "Grid": "4",
+      "Qualifying_Position": 2,
+      "Reached_Q3": true,
+      "Finish": "R",
+      "Places_Gained": null,
+      "Status": "Collision"
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Grid": "5",
+      "Qualifying_Position": 8,
+      "Reached_Q3": true,
+      "Finish": "4",
+      "Places_Gained": 1,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Carlos Sainz",
+      "Constructor": "Ferrari",
+      "Grid": "6",
+      "Qualifying_Position": 7,
+      "Reached_Q3": true,
+      "Finish": "6",
+      "Places_Gained": 0,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Antonio Giovinazzi",
+      "Constructor": "Alfa Romeo",
+      "Grid": "7",
+      "Qualifying_Position": 10,
+      "Reached_Q3": true,
+      "Finish": "13",
+      "Places_Gained": -6,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Grid": "8",
+      "Qualifying_Position": 9,
+      "Reached_Q3": true,
+      "Finish": "5",
+      "Places_Gained": 3,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Lance Stroll",
+      "Constructor": "Aston Martin",
+      "Grid": "9",
+      "Qualifying_Position": 12,
+      "Reached_Q3": false,
+      "Finish": "7",
+      "Places_Gained": 2,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Fernando Alonso",
+      "Constructor": "Alpine F1 Team",
+      "Grid": "10",
+      "Qualifying_Position": 13,
+      "Reached_Q3": false,
+      "Finish": "8",
+      "Places_Gained": 2,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Sebastian Vettel",
+      "Constructor": "Aston Martin",
+      "Grid": "11",
+      "Qualifying_Position": 11,
+      "Reached_Q3": false,
+      "Finish": "12",
+      "Places_Gained": -1,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Esteban Ocon",
+      "Constructor": "Alpine F1 Team",
+      "Grid": "12",
+      "Qualifying_Position": 14,
+      "Reached_Q3": false,
+      "Finish": "10",
+      "Places_Gained": 2,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Nicholas Latifi",
+      "Constructor": "Williams",
+      "Grid": "13",
+      "Qualifying_Position": 16,
+      "Reached_Q3": false,
+      "Finish": "11",
+      "Places_Gained": 2,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "George Russell",
+      "Constructor": "Williams",
+      "Grid": "14",
+      "Qualifying_Position": 15,
+      "Reached_Q3": false,
+      "Finish": "9",
+      "Places_Gained": 5,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Nikita Mazepin",
+      "Constructor": "Haas F1 Team",
+      "Grid": "16",
+      "Qualifying_Position": 20,
+      "Reached_Q3": false,
+      "Finish": "R",
+      "Places_Gained": null,
+      "Status": "Power Unit"
+     },
+     {
+      "Driver": "Robert Kubica",
+      "Constructor": "Alfa Romeo",
+      "Grid": "17",
+      "Qualifying_Position": 19,
+      "Reached_Q3": false,
+      "Finish": "14",
+      "Places_Gained": 3,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Mick Schumacher",
+      "Constructor": "Haas F1 Team",
+      "Grid": "18",
+      "Qualifying_Position": 18,
+      "Reached_Q3": false,
+      "Finish": "15",
+      "Places_Gained": 3,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Valtteri Bottas",
+      "Constructor": "Mercedes",
+      "Grid": "19",
+      "Qualifying_Position": 1,
+      "Reached_Q3": true,
+      "Finish": "3",
+      "Places_Gained": 16,
+      "Status": "Finished"
+     },
+     {
+      "Driver": "Pierre Gasly",
+      "Constructor": "AlphaTauri",
+      "Grid": "pit lane",
+      "Qualifying_Position": 6,
+      "Reached_Q3": true,
+      "Finish": "R",
+      "Places_Gained": null,
+      "Status": "Suspension"
+     },
+     {
+      "Driver": "Yuki Tsunoda",
+      "Constructor": "AlphaTauri",
+      "Grid": "pit lane",
+      "Qualifying_Position": 17,
+      "Reached_Q3": false,
+      "Finish": "W",
+      "Places_Gained": null,
+      "Status": "Brakes"
+     }
+    ],
+    "subgraph_statements": [
+     "(Qualifying)-[:BY_DRIVER]->(Driver)",
+     "(Qualifying)-[:FOR_RACE]->(Race)",
+     "(Result)-[:BY_DRIVER]->(Driver)",
+     "(Result)-[:FOR_RACE]->(Race)"
+    ],
+    "ms": 15.6
+   }
+  ]
+ },
+ {
+  "id": "QA36",
+  "conv": "C27",
+  "question": "How many pole positions did Senna have in his career?",
+  "category": "ambiguous",
+  "status": "clarify",
+  "intent": "qualifying_grid",
+  "message": "\"Senna\" matches more than one driver. Did you mean Bruno Senna (2010-2012) or Ayrton Senna (1984-1994)?",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA37",
+  "conv": "C27",
+  "question": "Ayrton",
+  "category": "ambiguous",
+  "status": "ready",
+  "intent": "qualifying_grid",
+  "message": "",
+  "entities": {
+   "driver": "Ayrton Senna"
+  },
+  "cache": {
+   "intent": "qualifying_grid",
+   "driver": "Ayrton Senna"
+  },
+  "templates": [
+   "driver_qualifying"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_qualifying",
+    "params": {
+     "driver": 102,
+     "circuit": null,
+     "season_start": null,
+     "season_end": null,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\nOPTIONAL MATCH (q:Qualifying)-[:FOR_RACE]->(ra), (q)-[:BY_DRIVER]->(d)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN r.grid IN [1, 2] THEN 1 END) AS Front_Row_Starts,\n       round(avg(CASE WHEN r.grid > 0 THEN toFloat(r.grid) END), 2) AS Avg_Grid,\n       min(CASE WHEN r.grid > 0 THEN r.grid END) AS Best_Grid,\n       count(CASE WHEN q.position = 1 THEN 1 END) AS Qualified_First,\n       count(CASE WHEN ra.year >= 2006 AND q.q3 IS NOT NULL THEN 1 END) AS Q3_Appearances,\n       count(CASE WHEN ra.year >= 2006 AND q IS NOT NULL THEN 1 END) AS Qualifying_Sessions_Since_2006,\n       round(avg(CASE WHEN r.grid > 0 AND (st.status = 'Finished' OR st.status STARTS WITH '+') THEN toFloat(r.grid - r.positionOrder) END), 2)\n           AS Avg_Places_Gained,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Ayrton Senna",
+      "Races_Started": 161,
+      "Poles": 65,
+      "Front_Row_Starts": 87,
+      "Avg_Grid": 3.15,
+      "Best_Grid": 1,
+      "Qualified_First": 3,
+      "Q3_Appearances": 0,
+      "Qualifying_Sessions_Since_2006": 0,
+      "Avg_Places_Gained": 0.39,
+      "First_Season": 1984,
+      "Last_Season": 1994
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 10.6
+   }
+  ]
+ },
+ {
+  "id": "QA38",
+  "conv": "C28",
+  "question": "Who had the most poles in 2023?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "qualifying_grid",
+  "message": "",
+  "entities": {
+   "season": "2023"
+  },
+  "cache": {
+   "intent": "qualifying_grid",
+   "season": "2023"
+  },
+  "templates": [
+   "pole_ranking"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "pole_ranking",
+    "params": {
+     "constructor": null,
+     "top_n": 10,
+     "season_start": 2023,
+     "season_end": 2023,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND r.grid IN [1, 2]\n  AND ($constructor IS NULL OR c.constructorId = $constructor)\nWITH d, count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles, count(r) AS Front_Row_Starts\nWHERE Poles > 0\nRETURN d.forename + ' ' + d.surname AS Driver, Poles, Front_Row_Starts\nORDER BY Poles DESC, Front_Row_Starts DESC, Driver ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Poles": 12,
+      "Front_Row_Starts": 16
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Poles": 5,
+      "Front_Row_Starts": 7
+     },
+     {
+      "Driver": "Carlos Sainz",
+      "Poles": 2,
+      "Front_Row_Starts": 4
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Poles": 2,
+      "Front_Row_Starts": 4
+     },
+     {
+      "Driver": "Lewis Hamilton",
+      "Poles": 1,
+      "Front_Row_Starts": 1
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.0
+   }
+  ]
+ },
+ {
+  "id": "QA39",
+  "conv": "C29",
+  "question": "Who started from pole at the 2024 Abu Dhabi Grand Prix?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "qualifying_grid",
+  "message": "",
+  "entities": {
+   "race": "2024 Abu Dhabi Grand Prix",
+   "season": "2024",
+   "grid_position": 1
+  },
+  "cache": {
+   "intent": "qualifying_grid",
+   "race": "2024 Abu Dhabi Grand Prix",
+   "season": "2024",
+   "grid_position": 1
+  },
+  "templates": [
+   "race_grid"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "race_grid",
+    "params": {
+     "race": 1144,
+     "driver": null,
+     "grid_position": 1
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWHERE ($driver IS NULL OR d.driverId = $driver) AND ($grid_position IS NULL OR r.grid = $grid_position)\n  AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nOPTIONAL MATCH (q:Qualifying)-[:FOR_RACE]->(ra), (q)-[:BY_DRIVER]->(d)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor,\n       CASE WHEN r.grid = 0 THEN 'pit lane' ELSE toString(r.grid) END AS Grid,\n       q.position AS Qualifying_Position,\n       CASE WHEN q IS NULL OR ra.year < 2006 THEN null ELSE q.q3 IS NOT NULL END AS Reached_Q3,\n       r.positionText AS Finish,\n       CASE WHEN r.grid > 0 AND (st.status = 'Finished' OR st.status STARTS WITH '+') THEN r.grid - r.positionOrder END AS Places_Gained,\n       st.status AS Status\nORDER BY CASE WHEN r.grid = 0 THEN 999 ELSE r.grid END, Driver\nLIMIT 30",
+    "rows": [
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Grid": "1",
+      "Qualifying_Position": 1,
+      "Reached_Q3": true,
+      "Finish": "1",
+      "Places_Gained": 0,
+      "Status": "Finished"
+     }
+    ],
+    "subgraph_statements": [
+     "(Qualifying)-[:BY_DRIVER]->(Driver)",
+     "(Qualifying)-[:FOR_RACE]->(Race)",
+     "(Result)-[:BY_DRIVER]->(Driver)",
+     "(Result)-[:FOR_RACE]->(Race)"
+    ],
+    "ms": 11.0
+   }
+  ]
+ },
+ {
+  "id": "QA40",
+  "conv": "C30",
+  "question": "How many Q3 appearances did Lando Norris have in 2020?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "qualifying_grid",
+  "message": "",
+  "entities": {
+   "driver": "Lando Norris",
+   "season": "2020"
+  },
+  "cache": {
+   "intent": "qualifying_grid",
+   "driver": "Lando Norris",
+   "season": "2020"
+  },
+  "templates": [
+   "driver_qualifying"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "driver_qualifying",
+    "params": {
+     "driver": 846,
+     "circuit": null,
+     "season_start": 2020,
+     "season_end": 2020,
+     "years": null
+    },
+    "cypher": "MATCH (d:Driver {driverId: $driver})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\n  AND ($circuit IS NULL OR ci.circuitId = $circuit)\nOPTIONAL MATCH (q:Qualifying)-[:FOR_RACE]->(ra), (q)-[:BY_DRIVER]->(d)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races_Started,\n       count(CASE WHEN r.grid = 1 THEN 1 END) AS Poles,\n       count(CASE WHEN r.grid IN [1, 2] THEN 1 END) AS Front_Row_Starts,\n       round(avg(CASE WHEN r.grid > 0 THEN toFloat(r.grid) END), 2) AS Avg_Grid,\n       min(CASE WHEN r.grid > 0 THEN r.grid END) AS Best_Grid,\n       count(CASE WHEN q.position = 1 THEN 1 END) AS Qualified_First,\n       count(CASE WHEN ra.year >= 2006 AND q.q3 IS NOT NULL THEN 1 END) AS Q3_Appearances,\n       count(CASE WHEN ra.year >= 2006 AND q IS NOT NULL THEN 1 END) AS Qualifying_Sessions_Since_2006,\n       round(avg(CASE WHEN r.grid > 0 AND (st.status = 'Finished' OR st.status STARTS WITH '+') THEN toFloat(r.grid - r.positionOrder) END), 2)\n           AS Avg_Places_Gained,\n       min(s.year) AS First_Season,\n       max(s.year) AS Last_Season",
+    "rows": [
+     {
+      "Driver": "Lando Norris",
+      "Races_Started": 17,
+      "Poles": 0,
+      "Front_Row_Starts": 0,
+      "Avg_Grid": 8.76,
+      "Best_Grid": 3,
+      "Qualified_First": 0,
+      "Q3_Appearances": 14,
+      "Qualifying_Sessions_Since_2006": 17,
+      "Avg_Places_Gained": 1.0,
+      "First_Season": 2020,
+      "Last_Season": 2020
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 6.3
+   }
+  ]
+ },
+ {
+  "id": "QA41",
+  "conv": "C31",
+  "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "pit_stops",
+  "message": "",
+  "entities": {
+   "race": "2023 Qatar Grand Prix",
+   "season": "2023"
+  },
+  "cache": {
+   "intent": "pit_stops",
+   "race": "2023 Qatar Grand Prix",
+   "season": "2023"
+  },
+  "templates": [
+   "pit_race_summary",
+   "pit_race_stops"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "pit_race_summary",
+    "params": {
+     "race": 1115
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWITH ra, d, count(p) AS stops, min(p.milliseconds) AS best\nWITH ra, count(d) AS Drivers_Who_Stopped, sum(stops) AS Total_Stops,\n     round(avg(toFloat(stops)), 2) AS Avg_Stops_Per_Driver, max(stops) AS Most_Stops_By_One_Driver,\n     min(best) AS fastest_ms\nRETURN toString(ra.year) + ' ' + ra.name AS Race, Total_Stops, Drivers_Who_Stopped, Avg_Stops_Per_Driver,\n       Most_Stops_By_One_Driver, round(fastest_ms / 1000.0, 3) AS Fastest_Stop_s\nLIMIT 1",
+    "rows": [
+     {
+      "Race": "2023 Qatar Grand Prix",
+      "Total_Stops": 54,
+      "Drivers_Who_Stopped": 18,
+      "Avg_Stops_Per_Driver": 3.0,
+      "Most_Stops_By_One_Driver": 4,
+      "Fastest_Stop_s": 27.489
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 25.7
+   },
+   {
+    "template": "pit_race_stops",
+    "params": {
+     "race": 1115,
+     "driver": null,
+     "constructor": null,
+     "top_n": 10
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nWHERE ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nRETURN d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor, p.stop AS Stop,\n       p.lap AS Lap, round(p.milliseconds / 1000.0, 3) AS Duration_s\nORDER BY p.milliseconds ASC, Driver ASC, Lap ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Oscar Piastri",
+      "Constructor": "McLaren",
+      "Stop": 3,
+      "Lap": 43,
+      "Duration_s": 27.489
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Stop": 3,
+      "Lap": 43,
+      "Duration_s": 27.513
+     },
+     {
+      "Driver": "Yuki Tsunoda",
+      "Constructor": "AlphaTauri",
+      "Stop": 2,
+      "Lap": 22,
+      "Duration_s": 27.596
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Stop": 2,
+      "Lap": 27,
+      "Duration_s": 27.611
+     },
+     {
+      "Driver": "Lando Norris",
+      "Constructor": "McLaren",
+      "Stop": 3,
+      "Lap": 44,
+      "Duration_s": 27.677
+     },
+     {
+      "Driver": "Yuki Tsunoda",
+      "Constructor": "AlphaTauri",
+      "Stop": 1,
+      "Lap": 9,
+      "Duration_s": 27.781
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Stop": 1,
+      "Lap": 17,
+      "Duration_s": 27.808
+     },
+     {
+      "Driver": "Yuki Tsunoda",
+      "Constructor": "AlphaTauri",
+      "Stop": 3,
+      "Lap": 40,
+      "Duration_s": 27.809
+     },
+     {
+      "Driver": "Oscar Piastri",
+      "Constructor": "McLaren",
+      "Stop": 2,
+      "Lap": 25,
+      "Duration_s": 27.868
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Stop": 2,
+      "Lap": 25,
+      "Duration_s": 27.873
+     }
+    ],
+    "subgraph_statements": [
+     "(PitStop)-[:BY_DRIVER]->(Driver)",
+     "(PitStop)-[:FOR_RACE]->(Race)"
+    ],
+    "ms": 27.7
+   }
+  ]
+ },
+ {
+  "id": "QA42",
+  "conv": "C32",
+  "question": "What was the average number of pit stops per driver in 2023?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "pit_stops",
+  "message": "",
+  "entities": {
+   "season": "2023"
+  },
+  "cache": {
+   "intent": "pit_stops",
+   "season": "2023"
+  },
+  "templates": [
+   "pit_season_overview",
+   "pit_season_fastest"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "pit_season_overview",
+    "params": {
+     "season_start": 2023,
+     "season_end": 2023,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH s, ra, d, count(p) AS stops\nWITH count(DISTINCT ra) AS Races, count(DISTINCT d) AS Drivers, sum(stops) AS Total_Stops,\n     round(avg(toFloat(stops)), 2) AS Avg_Stops_Per_Driver_Per_Race,\n     min(s.year) AS First_Season, max(s.year) AS Last_Season\nWHERE Races > 0\nRETURN Races, Drivers, Total_Stops, Avg_Stops_Per_Driver_Per_Race, First_Season, Last_Season",
+    "rows": [
+     {
+      "Races": 22,
+      "Drivers": 22,
+      "Total_Stops": 912,
+      "Avg_Stops_Per_Driver_Per_Race": 2.19,
+      "First_Season": 2023,
+      "Last_Season": 2023
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 9.3
+   },
+   {
+    "template": "pit_season_fastest",
+    "params": {
+     "driver": null,
+     "constructor": null,
+     "top_n": 5,
+     "season_start": 2023,
+     "season_end": 2023,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nRETURN d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor, toString(ra.year) + ' ' + ra.name AS Race,\n       p.lap AS Lap, round(p.milliseconds / 1000.0, 3) AS Duration_s\nORDER BY p.milliseconds ASC, Driver ASC, Lap ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Yuki Tsunoda",
+      "Constructor": "AlphaTauri",
+      "Race": "2023 Austrian Grand Prix",
+      "Lap": 2,
+      "Duration_s": 16.246
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Race": "2023 Austrian Grand Prix",
+      "Lap": 2,
+      "Duration_s": 16.369
+     },
+     {
+      "Driver": "Carlos Sainz",
+      "Constructor": "Ferrari",
+      "Race": "2023 Austrian Grand Prix",
+      "Lap": 2,
+      "Duration_s": 16.38
+     },
+     {
+      "Driver": "Pierre Gasly",
+      "Constructor": "Alpine F1 Team",
+      "Race": "2023 Austrian Grand Prix",
+      "Lap": 2,
+      "Duration_s": 16.38
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Race": "2023 Austrian Grand Prix",
+      "Lap": 2,
+      "Duration_s": 16.393
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 23.3
+   }
+  ]
+ },
+ {
+  "id": "QA43",
+  "conv": "C33",
+  "question": "How many pit stops did Red Bull make in 2022?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "pit_stops",
+  "message": "",
+  "entities": {
+   "constructor": "Red Bull",
+   "season": "2022"
+  },
+  "cache": {
+   "intent": "pit_stops",
+   "constructor": "Red Bull",
+   "season": "2022"
+  },
+  "templates": [
+   "pit_season_drivers",
+   "pit_season_fastest"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "pit_season_drivers",
+    "params": {
+     "driver": null,
+     "constructor": 9,
+     "season_start": 2022,
+     "season_end": 2022,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nWITH d, ra, count(p) AS stops, min(p.milliseconds) AS best\nWITH d, count(ra) AS Races_With_Stops, sum(stops) AS Total_Stops,\n     round(avg(toFloat(stops)), 2) AS Avg_Stops_Per_Race, min(best) AS best\nRETURN d.forename + ' ' + d.surname AS Driver, Races_With_Stops, Total_Stops, Avg_Stops_Per_Race,\n       round(best / 1000.0, 3) AS Fastest_Stop_s\nORDER BY Total_Stops DESC, Driver ASC\nLIMIT 25",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Races_With_Stops": 22,
+      "Total_Stops": 47,
+      "Avg_Stops_Per_Race": 2.14,
+      "Fastest_Stop_s": 14.113
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Races_With_Stops": 21,
+      "Total_Stops": 42,
+      "Avg_Stops_Per_Race": 2.0,
+      "Fastest_Stop_s": 14.113
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 26.4
+   },
+   {
+    "template": "pit_season_fastest",
+    "params": {
+     "driver": null,
+     "constructor": 9,
+     "top_n": 5,
+     "season_start": 2022,
+     "season_end": 2022,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nRETURN d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor, toString(ra.year) + ' ' + ra.name AS Race,\n       p.lap AS Lap, round(p.milliseconds / 1000.0, 3) AS Duration_s\nORDER BY p.milliseconds ASC, Driver ASC, Lap ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Race": "2022 Dutch Grand Prix",
+      "Lap": 57,
+      "Duration_s": 14.113
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Race": "2022 Dutch Grand Prix",
+      "Lap": 57,
+      "Duration_s": 14.113
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Race": "2022 Australian Grand Prix",
+      "Lap": 20,
+      "Duration_s": 17.434
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Race": "2022 Australian Grand Prix",
+      "Lap": 18,
+      "Duration_s": 18.281
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Race": "2022 Miami Grand Prix",
+      "Lap": 41,
+      "Duration_s": 18.433
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 25.0
+   }
+  ]
+ },
+ {
+  "id": "QA44",
+  "conv": "C34",
+  "question": "How many pit stops did Lewis Hamilton make at the 2008 British Grand Prix?",
+  "category": "empty",
+  "status": "ready",
+  "intent": "pit_stops",
+  "message": "",
+  "entities": {
+   "driver": "Lewis Hamilton",
+   "race": "2008 British Grand Prix",
+   "season": "2008"
+  },
+  "cache": {
+   "intent": "pit_stops",
+   "driver": "Lewis Hamilton",
+   "race": "2008 British Grand Prix",
+   "season": "2008"
+  },
+  "templates": [
+   "pit_race_summary",
+   "pit_race_stops"
+  ],
+  "has_data": false,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "pit_race_summary",
+    "params": {
+     "race": 26
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nWITH ra, d, count(p) AS stops, min(p.milliseconds) AS best\nWITH ra, count(d) AS Drivers_Who_Stopped, sum(stops) AS Total_Stops,\n     round(avg(toFloat(stops)), 2) AS Avg_Stops_Per_Driver, max(stops) AS Most_Stops_By_One_Driver,\n     min(best) AS fastest_ms\nRETURN toString(ra.year) + ' ' + ra.name AS Race, Total_Stops, Drivers_Who_Stopped, Avg_Stops_Per_Driver,\n       Most_Stops_By_One_Driver, round(fastest_ms / 1000.0, 3) AS Fastest_Stop_s\nLIMIT 1",
+    "rows": [],
+    "subgraph_statements": null,
+    "ms": 6.3
+   },
+   {
+    "template": "pit_race_stops",
+    "params": {
+     "race": 26,
+     "driver": 1,
+     "constructor": null,
+     "top_n": 10
+    },
+    "cypher": "MATCH (ra:Race {raceId: $race})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nWHERE ($driver IS NULL OR d.driverId = $driver)\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(rr:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (rr)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH p, d, ra, s, head(collect(c)) AS c\nWHERE ($constructor IS NULL OR c.constructorId = $constructor)\nRETURN d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor, p.stop AS Stop,\n       p.lap AS Lap, round(p.milliseconds / 1000.0, 3) AS Duration_s\nORDER BY p.milliseconds ASC, Driver ASC, Lap ASC\nLIMIT $top_n",
+    "rows": [],
+    "subgraph_statements": null,
+    "ms": 6.0
+   }
+  ]
+ },
+ {
+  "id": "QA45",
+  "conv": "C35",
+  "question": "Which drivers changed teams between 2020 and 2021?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "season_history",
+  "message": "",
+  "entities": {
+   "season": "2020-2021"
+  },
+  "cache": {
+   "intent": "season_history",
+   "season": "2020-2021"
+  },
+  "templates": [
+   "team_changes"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "team_changes",
+    "params": {
+     "season_a": 2020,
+     "season_b": 2021
+    },
+    "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE s.year IN [$season_a, $season_b]\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH d, s.year AS season, c, count(r) AS entries\nORDER BY entries DESC, c.constructorId ASC\nWITH d, season, collect(c)[0] AS team\nWITH d, collect({season: season, team: team}) AS teams\nWITH d, [t IN teams WHERE t.season = $season_a | t.team][0] AS ta,\n        [t IN teams WHERE t.season = $season_b | t.team][0] AS tb\nWHERE ta IS NOT NULL AND tb IS NOT NULL AND ta <> tb\nWITH d, ta, tb,\n     coalesce([x IN $lineage_a WHERE x[0] = ta.constructorId | x[1]][0], 'id' + toString(ta.constructorId)) AS la,\n     coalesce([x IN $lineage_b WHERE x[0] = tb.constructorId | x[1]][0], 'id' + toString(tb.constructorId)) AS lb\nWHERE la <> lb\nWITH d.forename + ' ' + d.surname AS driver, ta.constructor_name AS from_team, tb.constructor_name AS to_team\nORDER BY driver\nWITH collect(driver + ': ' + from_team + ' -> ' + to_team) AS changes\nMATCH (sa:Season {year: $season_a}) WHERE EXISTS { (sa)<-[:IN_SEASON]-(:Race) }\nMATCH (sb:Season {year: $season_b}) WHERE EXISTS { (sb)<-[:IN_SEASON]-(:Race) }\nRETURN sa.year AS First_Season, sb.year AS Second_Season, size(changes) AS Drivers_Changed,\n       changes AS Changes\nLIMIT 1",
+    "rows": [
+     {
+      "First_Season": 2020,
+      "Second_Season": 2021,
+      "Drivers_Changed": 4,
+      "Changes": [
+       "Carlos Sainz: McLaren -> Ferrari",
+       "Daniel Ricciardo: Renault -> McLaren",
+       "Sebastian Vettel: Ferrari -> Aston Martin",
+       "Sergio Pérez: Racing Point -> Red Bull"
+      ]
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 87.1
+   }
+  ]
+ },
+ {
+  "id": "QA46",
+  "conv": "C36",
+  "question": "Who led the championship in 2021?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "season_history",
+  "message": "",
+  "entities": {
+   "season": "2021"
+  },
+  "cache": {
+   "intent": "season_history",
+   "season": "2021"
+  },
+  "templates": [
+   "season_overview",
+   "season_standings"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "season_overview",
+    "params": {
+     "season_start": 2021,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH s, count(DISTINCT ra) AS Races, count(DISTINCT d) AS Drivers, count(DISTINCT c) AS Constructors,\n     min(ra.date) AS First_Race_Date, max(ra.date) AS Last_Race_Date\nRETURN s.year AS Season, Races, Drivers, Constructors, First_Race_Date, Last_Race_Date\nORDER BY Season\nLIMIT 80",
+    "rows": [
+     {
+      "Season": 2021,
+      "Races": 22,
+      "Drivers": 21,
+      "Constructors": 10,
+      "First_Race_Date": "2021-03-28",
+      "Last_Race_Date": "2021-12-12"
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 21.8
+   },
+   {
+    "template": "season_standings",
+    "params": {
+     "top_n": 10,
+     "season_start": 2021,
+     "season_end": 2021,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH d, sum(r.points) AS Points,\n     count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n     count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums\nWHERE Points > 0 OR Wins > 0\nRETURN d.forename + ' ' + d.surname AS Driver, Points, Wins, Podiums\nORDER BY Points DESC, Wins DESC, Driver ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Max Verstappen",
+      "Points": 388.5,
+      "Wins": 10,
+      "Podiums": 18
+     },
+     {
+      "Driver": "Lewis Hamilton",
+      "Points": 385.5,
+      "Wins": 8,
+      "Podiums": 17
+     },
+     {
+      "Driver": "Valtteri Bottas",
+      "Points": 219.0,
+      "Wins": 1,
+      "Podiums": 11
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Points": 190.0,
+      "Wins": 1,
+      "Podiums": 5
+     },
+     {
+      "Driver": "Carlos Sainz",
+      "Points": 163.5,
+      "Wins": 0,
+      "Podiums": 4
+     },
+     {
+      "Driver": "Lando Norris",
+      "Points": 160.0,
+      "Wins": 0,
+      "Podiums": 4
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Points": 159.0,
+      "Wins": 0,
+      "Podiums": 1
+     },
+     {
+      "Driver": "Daniel Ricciardo",
+      "Points": 114.0,
+      "Wins": 1,
+      "Podiums": 1
+     },
+     {
+      "Driver": "Pierre Gasly",
+      "Points": 110.0,
+      "Wins": 0,
+      "Podiums": 1
+     },
+     {
+      "Driver": "Fernando Alonso",
+      "Points": 81.0,
+      "Wins": 0,
+      "Podiums": 1
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 7.1
+   }
+  ]
+ },
+ {
+  "id": "QA47",
+  "conv": "C37",
+  "question": "How many races were there in 1950?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "season_history",
+  "message": "",
+  "entities": {
+   "season": "1950"
+  },
+  "cache": {
+   "intent": "season_history",
+   "season": "1950"
+  },
+  "templates": [
+   "season_overview",
+   "season_standings"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "season_overview",
+    "params": {
+     "season_start": 1950,
+     "season_end": 1950,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years) AND NOT (st.status = 'Did not prequalify' OR st.status IN ['Did not qualify', '107% Rule'] OR (r.grid = 0 AND st.status IN ['Withdrew', 'Excluded']))\nWITH s, count(DISTINCT ra) AS Races, count(DISTINCT d) AS Drivers, count(DISTINCT c) AS Constructors,\n     min(ra.date) AS First_Race_Date, max(ra.date) AS Last_Race_Date\nRETURN s.year AS Season, Races, Drivers, Constructors, First_Race_Date, Last_Race_Date\nORDER BY Season\nLIMIT 80",
+    "rows": [
+     {
+      "Season": 1950,
+      "Races": 7,
+      "Drivers": 81,
+      "Constructors": 24,
+      "First_Race_Date": "1950-05-13",
+      "Last_Race_Date": "1950-09-03"
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 19.7
+   },
+   {
+    "template": "season_standings",
+    "params": {
+     "top_n": 10,
+     "season_start": 1950,
+     "season_end": 1950,
+     "years": null
+    },
+    "cypher": "MATCH (s:Season)<-[:IN_SEASON]-(ra:Race)<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)\nWHERE ($season_start IS NULL OR s.year >= $season_start) AND ($season_end IS NULL OR s.year <= $season_end) AND ($years IS NULL OR s.year IN $years)\nWITH d, sum(r.points) AS Points,\n     count(CASE WHEN r.positionOrder = 1 THEN 1 END) AS Wins,\n     count(CASE WHEN r.positionOrder <= 3 THEN 1 END) AS Podiums\nWHERE Points > 0 OR Wins > 0\nRETURN d.forename + ' ' + d.surname AS Driver, Points, Wins, Podiums\nORDER BY Points DESC, Wins DESC, Driver ASC\nLIMIT $top_n",
+    "rows": [
+     {
+      "Driver": "Nino Farina",
+      "Points": 30.0,
+      "Wins": 3,
+      "Podiums": 3
+     },
+     {
+      "Driver": "Luigi Fagioli",
+      "Points": 28.0,
+      "Wins": 0,
+      "Podiums": 5
+     },
+     {
+      "Driver": "Juan Fangio",
+      "Points": 27.0,
+      "Wins": 3,
+      "Podiums": 3
+     },
+     {
+      "Driver": "Louis Rosier",
+      "Points": 13.0,
+      "Wins": 0,
+      "Podiums": 2
+     },
+     {
+      "Driver": "Alberto Ascari",
+      "Points": 11.0,
+      "Wins": 0,
+      "Podiums": 2
+     },
+     {
+      "Driver": "Johnnie Parsons",
+      "Points": 9.0,
+      "Wins": 1,
+      "Podiums": 1
+     },
+     {
+      "Driver": "Bill Holland",
+      "Points": 6.0,
+      "Wins": 0,
+      "Podiums": 1
+     },
+     {
+      "Driver": "Prince Bira",
+      "Points": 5.0,
+      "Wins": 0,
+      "Podiums": 0
+     },
+     {
+      "Driver": "Louis Chiron",
+      "Points": 4.0,
+      "Wins": 0,
+      "Podiums": 1
+     },
+     {
+      "Driver": "Mauri Rose",
+      "Points": 4.0,
+      "Wins": 0,
+      "Podiums": 1
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 6.5
+   }
+  ]
+ },
+ {
+  "id": "QA48",
+  "conv": "C38",
+  "question": "Which drivers switched teams for 2024?",
+  "category": "standard",
+  "status": "ready",
+  "intent": "season_history",
+  "message": "",
+  "entities": {
+   "season": "2024"
+  },
+  "cache": {
+   "intent": "season_history",
+   "season": "2024"
+  },
+  "templates": [
+   "team_changes"
+  ],
+  "has_data": true,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": [
+   {
+    "template": "team_changes",
+    "params": {
+     "season_a": 2023,
+     "season_b": 2024
+    },
+    "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE s.year IN [$season_a, $season_b]\nMATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH d, s.year AS season, c, count(r) AS entries\nORDER BY entries DESC, c.constructorId ASC\nWITH d, season, collect(c)[0] AS team\nWITH d, collect({season: season, team: team}) AS teams\nWITH d, [t IN teams WHERE t.season = $season_a | t.team][0] AS ta,\n        [t IN teams WHERE t.season = $season_b | t.team][0] AS tb\nWHERE ta IS NOT NULL AND tb IS NOT NULL AND ta <> tb\nWITH d, ta, tb,\n     coalesce([x IN $lineage_a WHERE x[0] = ta.constructorId | x[1]][0], 'id' + toString(ta.constructorId)) AS la,\n     coalesce([x IN $lineage_b WHERE x[0] = tb.constructorId | x[1]][0], 'id' + toString(tb.constructorId)) AS lb\nWHERE la <> lb\nWITH d.forename + ' ' + d.surname AS driver, ta.constructor_name AS from_team, tb.constructor_name AS to_team\nORDER BY driver\nWITH collect(driver + ': ' + from_team + ' -> ' + to_team) AS changes\nMATCH (sa:Season {year: $season_a}) WHERE EXISTS { (sa)<-[:IN_SEASON]-(:Race) }\nMATCH (sb:Season {year: $season_b}) WHERE EXISTS { (sb)<-[:IN_SEASON]-(:Race) }\nRETURN sa.year AS First_Season, sb.year AS Second_Season, size(changes) AS Drivers_Changed,\n       changes AS Changes\nLIMIT 1",
+    "rows": [
+     {
+      "First_Season": 2023,
+      "Second_Season": 2024,
+      "Drivers_Changed": 0,
+      "Changes": []
+     }
+    ],
+    "subgraph_statements": null,
+    "ms": 13.8
+   }
+  ]
+ },
+ {
+  "id": "QA49",
+  "conv": "C39",
+  "question": "What tyres did Verstappen use at the 2023 Monaco Grand Prix?",
+  "category": "out_of_scope",
+  "status": "out_of_scope",
+  "intent": "out_of_scope",
+  "message": "I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying, pit stops and seasons from 1950 to 2024, and predict podium chances.",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA50",
+  "conv": "C40",
+  "question": "Who won the 2022 football World Cup?",
+  "category": "out_of_scope",
+  "status": "out_of_scope",
+  "intent": "out_of_scope",
+  "message": "I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying, pit stops and seasons from 1950 to 2024, and predict podium chances.",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA51",
+  "conv": "C41",
+  "question": "What is the weather like at Silverstone today?",
+  "category": "out_of_scope",
+  "status": "out_of_scope",
+  "intent": "out_of_scope",
+  "message": "I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying, pit stops and seasons from 1950 to 2024, and predict podium chances.",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA52",
+  "conv": "C42",
+  "question": "Who won the sprint race in Brazil in 2023?",
+  "category": "out_of_scope",
+  "status": "out_of_scope",
+  "intent": "out_of_scope",
+  "message": "I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying, pit stops and seasons from 1950 to 2024, and predict podium chances.",
+  "entities": {},
+  "cache": {
+   "intent": null
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA53",
+  "conv": "C43",
+  "question": "Predict Norris at the 2024 Miami Grand Prix",
+  "category": "prediction",
+  "status": "ready",
+  "intent": "podium_prediction",
+  "message": "",
+  "entities": {
+   "driver": "Lando Norris",
+   "race": "2024 Miami Grand Prix",
+   "season": "2024"
+  },
+  "cache": {
+   "intent": "podium_prediction",
+   "driver": "Lando Norris",
+   "race": "2024 Miami Grand Prix",
+   "season": "2024"
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA54",
+  "conv": "C44",
+  "question": "What are Leclerc's chances of a podium at the 2024 Monaco Grand Prix?",
+  "category": "prediction",
+  "status": "ready",
+  "intent": "podium_prediction",
+  "message": "",
+  "entities": {
+   "driver": "Charles Leclerc",
+   "race": "2024 Monaco Grand Prix",
+   "season": "2024"
+  },
+  "cache": {
+   "intent": "podium_prediction",
+   "driver": "Charles Leclerc",
+   "race": "2024 Monaco Grand Prix",
+   "season": "2024"
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ },
+ {
+  "id": "QA55",
+  "conv": "C45",
+  "question": "Will Lewis Hamilton finish on the podium at the 2024 British Grand Prix?",
+  "category": "prediction",
+  "status": "ready",
+  "intent": "podium_prediction",
+  "message": "",
+  "entities": {
+   "driver": "Lewis Hamilton",
+   "race": "2024 British Grand Prix",
+   "season": "2024"
+  },
+  "cache": {
+   "intent": "podium_prediction",
+   "driver": "Lewis Hamilton",
+   "race": "2024 British Grand Prix",
+   "season": "2024"
+  },
+  "templates": [],
+  "has_data": null,
+  "ok": true,
+  "error_stage": null,
+  "detail": "",
+  "results": []
+ }
+]
