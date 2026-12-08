@@ -16,3 +16,6 @@ logs/
 
 # local Windows helper scripts (not part of the project; the README gives the equivalent commands)
 *.bat
+
+# local editor settings
+.vscode/
