@@ -94,7 +94,7 @@ Milestone 2 included them. The scope note says so. The prediction side excludes 
 
 ### Checking the templates
 
-`python -m eval.check_templates` (or `run_template_checks.bat`) runs 61 template calls from 44 cases on
+`python -m eval.check_templates` runs 61 template calls from 44 cases on
 Neo4j. It compares every row with an independent pandas computation on the CSVs
 (`eval/template_reference.py`). Result: **61/61 identical, all 25 templates covered, graph unchanged**.
 
