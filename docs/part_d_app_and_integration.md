@@ -55,7 +55,7 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 | 4 | **Non-graphical results show the value table only**; every result also has a "Cypher and parameters" tab and a "Raw results" tab | "If they are not graphical (for example a maximum or an average), just return the value"; "the Cypher query and its parameters"; "the raw results" | Each item of the trace list has its own place. The trace sits in a "Retrieval trace" expander under each in-domain answer and stays in the history. |
 | 5 | **Out-of-scope, clarifying and rephrase replies have no trace** | "Receive an out-of-domain refusal with no retrieval trace" | Nothing was retrieved. A "no data" reply keeps its trace (intent, entities, Cypher, empty result), because a query did run. |
 | 6 | **Both models are called at the same time** (two threads), on one context object | "compare their answers to the same question" | Same rows and same prompt for both. The wait is the slower call, not the sum. The client's key rotation is already guarded by a lock. Streamlit drawing stays on the main thread. |
-| 7 | **Context of a clarified question**: the original question plus the reply; the template router reads the original question | Part C's context rules; the router reads the wording ("changed teams") | "Lewis" alone says nothing about what was asked. |
+| 7 | **Context of a clarified question**: the original question plus the reply; the template router reads the original question. The "yes" to "Do you want the team results for Ferrari instead? (yes / no)" is passed as the follow-up it is (with the previous question), not as a choice between candidates | Part C's context rules; "Support follow-up questions with the entity cache"; the router reads the wording ("changed teams") | "Lewis" alone says nothing about what was asked. After "What about Ferrari?" → "yes", the useful context is the earlier question ("... Sainz ... in 2019?"), not "the user answered yes". |
 | 8 | **The turn log is `logs/turns.jsonl`** (not committed; `F1_APP_LOG` changes it); a committed sample from `eval/check_app.py` is in `eval/results/app_logs/sample_turns.jsonl` | "Log every turn: the user message, the intent, the entities, the template, the Cypher, the retrieved results, the prompt, the answer, the model, the latency, and the token counts" | The live log can hold anything a user types. The sample shows the exact format. Every turn is logged, including clarifications, refusals, no-data replies and predictions (scored and refused). Only the key slot is logged, never a key; organisation ids in API error texts are replaced by `org_[redacted]`. |
 | 9 | **Gray defaults**: the value of every field the user did not supply is drawn in gray (CSS on Streamlit's `st-key-<key>` class), with a caption saying where it came from: "default: this driver's real pre-race value for this race", "default: typical value (training median)", "from your message", "computed from other fields (read-only)", "re-read for this grid slot from the same race"; once edited, a field turns black and says "your value" | "Features the user did not supply are filled with some default values and shown in gray. The user can edit any value" | Streamlit has no gray option for an input. The caption also says where the default comes from (Part B decision 2). |
 | 10 | **No hard min/max on the number inputs**: the valid range is shown under every field and in its help, and `PodiumModel.validate` refuses at Predict with a message naming the field and its range | "A value that is missing or outside the valid range is refused with a clear message, and no probability is returned"; "how the form guides the user (labels, units, help text, limits)" | Found while testing: with min/max set on the widget, Streamlit silently drops a value outside them, so the user saw "a value is required" instead of the range. Without them, the refusal is the clear message the brief asks for. Inputs keep their step, unit (in the label), help text and the data range. |
@@ -64,6 +64,9 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 | 13 | **Shared objects are loaded once** (`st.cache_resource`: the Neo4j connection, the Milestone 1 model, the race tables, the Groq client); everything of one conversation is in `st.session_state` (the chat session with its entity cache and thread, the two models, the form, the last prediction) | "Keep an entity cache for the session"; "Load your saved Milestone 1 model ... from file" | The model and the graph connection are read-only and costly to load; the entity cache must belong to one conversation. "New conversation" starts a new chat session (empty cache). |
 | 14 | **The explanation call runs only on Predict**; a result that no longer matches the form is marked "the form has changed since this result" | "The user can edit any value, then press the Predict button" | One model call per prediction, and a shown probability always belongs to the values it says. |
 | 15 | **If Neo4j is not reachable**, the chat says so for that question (no model call); a prediction is still scored, without graph facts | – | The chat cannot answer without the graph; the podium model does not need it. |
+| 16 | **The entity cache holds the entities of the last answered question**: a new question replaces the cache with its own entities (including the required ones it took from the cache); a follow-up keeps the cached entities it does not name (`nlu/pipeline.py`, `_updated_cache`) | "Keep an entity cache for the session. Store the last identified entities. A follow-up reuses that cache and replaces only the slot the new message names." | Found in the Part D audit: the cache used to collect every entity named since the start of the chat, so in a long conversation "2021?" after "How many points did Lewis Hamilton score in 2019?" also kept Williams, Silverstone and the German Grand Prix from older questions and answered a different question. The brief says "the last identified entities". Member 4 owns "the session cache from 1.b and follow-up handling". The classifier is not touched. |
+| 17 | **A question that names its own race never takes the cached race** (`nlu/entities.py`, `_fill_required_from_cache`) | "A follow-up reuses that cache"; a new question is not a follow-up | Found in the Part D audit: "Who won the 2021 Monaco Grand Prix?" right after "Who won the 2019 German Grand Prix?" answered about the 2019 German Grand Prix, because the "race" slot was filled from the cache before the message's own Grand Prix name was resolved. Part A's rule is that a new question takes only its *missing* required slots from the cache; a race named in the message is not missing. |
+| 18 | **The season / race / driver pickers of the form reset to the first valid choice** when the season or race changes | – | Otherwise the race box keeps a race of the old season that is not in the new list. |
 
 ## 3. Requirement checklist
 
@@ -80,15 +83,19 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 | Not graphical: the value | `render_trace` | Williams reliability 2014-2021: value table, no subgraph |
 | Cypher and its parameters; raw results | tabs of each result | code block with the Cypher, JSON parameters, JSON rows |
 | **Chat 4.** Out-of-domain refusal with no trace (graph cannot answer, and non-F1) | `kind == "out_of_scope"` | "capital of France" and "What tyres did ... use" → refusal, no trace expander |
-| **Chat 5 / 1.b.** Entity cache shown; "And in 2020?" visibly uses the previous driver | sidebar "Entity cache" | after "And in 2020?" the sidebar shows driver Fernando Alonso, season 2020; "What about Norris?" keeps 2020; two refusals leave the cache unchanged; "he" then reuses Norris |
+| **Chat 5 / 1.b.** Entity cache shown; "And in 2020?" visibly uses the previous driver | sidebar "Entity cache" | after "And in 2020?" the sidebar shows driver Carlos Sainz, season 2020, and the entities are exactly {driver, season}; "What about Norris?" keeps 2020; two refusals leave the cache unchanged; "he" then reuses Norris; "2021?" after a Hamilton question keeps only Hamilton (no entity of older questions) |
+| Follow-up handling and clarification turns (Member 4) | `ChatSession.handle`, `NLUSession` | "What about Ferrari?" after a driver question asks "(yes / no)", "yes" gives the team answer; "How reliable was Alpine in 2015?" asks "Use Lotus F1?", "yes" answers for Lotus F1; a race not held ("2025 Miami") asks, the reply "2024" opens the prediction view; a second race question uses its own race; an unclear first message ("Hamilton") asks to rephrase, with no trace |
+| Changing the models | sidebar pickers | model B never offers model A; the next answer is labelled with the new pair |
 | Empty result → "no data", no model | `Retrieval.has_data`, `answer()` | Norris 2015 → "The knowledge graph has no data for that question.", no model answer |
 | **Prediction 1.** Arrive from the chat pre-filled, defaults gray; or enter the features | `prefill_from_slots`, `from_prefill`, `manual_form`, race picker | "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th" → view switches, grid 17 "from your message" (not gray), other fields gray |
 | Form design: input type, valid range from the data, labels, units, help, limits; "no history" box; read-only derived fields | `widget_spec` (from `prediction/feature_info.py` and `meta.json`) | range caption and help on every field; step 0.1 and "(years)" on age; derived fields disabled |
 | Missing or out-of-range value refused with a clear message, no probability | `PodiumModel.validate` via `run_prediction` | empty championship position and age 99 → both named with the reason, no probability shown |
-| **Prediction 2.** Probability, predicted class (threshold 0.3366), actual finish when known | `show_prediction` | Verstappen São Paulo 2024: probability, class, actual finish P1; Norris Abu Dhabi 2024 = 0.7274 (the Milestone 1 check value) |
+| Manual input from a driver and race in the data; grid change re-reads the grid-based features | race picker, `resync_grid` | Leclerc, 2024 Monaco: real pre-race values, actual finish P1; grid 1 → 10 re-reads "past podium rate from this grid slot" from the same race; changing the season lists that season's races |
+| **Prediction 2.** Probability, predicted class (threshold 0.3366), actual finish when known | `show_prediction` | Verstappen São Paulo 2024: probability, class, actual finish P1; Norris Abu Dhabi 2024 = 0.7274 (the Milestone 1 check value); "Predict Lando Norris" (no race): typical values, actual finish "unknown", no graph facts |
 | **Prediction 3.** Local explanation plot beside the language-model explanation | two columns: SHAP waterfall, explanation | SHAP image and the qwen3.8-27b explanation side by side; LIME plot and rules below |
 | **3.b log.** Every turn: message, intent, entities, template, Cypher, results, prompt, answer, model, latency, tokens | `integration/turnlog.py` | every message sent is one record, in order; answered turns have every field; predictions logged scored and refused; no key and no account id in the log |
 | No screenshot upload, photo, voice or generated-chart path | – | none exists |
+| The view itself in a browser | – | rendered in Microsoft Edge (headless): the subgraph drawing with coloured nodes and labelled edges, the tables and statements; the prediction form with the message value bright and every default gray; probability, class, actual finish, SHAP plot beside the explanation |
 
 ## 4. Problems found while building Part D, and the fixes
 
@@ -103,6 +110,18 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
    presses Predict a minute apart, as a person would. In normal use this does not happen; see limitations.
 4. **An organisation id appeared in a logged API error text.** The log now replaces it with `org_[redacted]`, and
    the check fails if one is ever written.
+5. **Old entities leaked into later follow-ups** (audit, long conversation). The cache collected every entity
+   since the start of the chat, so "2021?" kept a team, a circuit and a Grand Prix from older questions and
+   answered something else; one stale Grand Prix name later trapped the conversation in a loop of "no German Grand
+   Prix in 2021" questions. The cache now holds the last question's entities (decision 16). Part A's evaluation
+   is unaffected: the QA evaluation gives the same 60/62 with identical intents, entities, cache and rows for all
+   62 items (each conversation there is short and starts fresh, which is why it never showed), and every test passes.
+6. **A second race question answered the first race** (audit): "Who won the 2021 Monaco Grand Prix?" after the 2019
+   German Grand Prix returned the German Grand Prix (decision 17). Same verification as 5.
+7. **The race picker kept a race of the previous season** after the season changed (decision 18).
+8. **Edge labels of the drawing were hard to read on the dark theme**; they are now mid-gray on both themes.
+9. The scripted check now asserts the *whole* entity set of each follow-up, not only the driver and season, so a
+   stale slot can no longer pass unseen (this is how 5 was found).
 
 ## 5. Limitations
 
@@ -122,12 +141,13 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 1. Start the app (`python -m streamlit run app.py`). Point at the sidebar: view switch, model pickers, entity cache.
 2. Ask "How many wins did Hamilton have at Silverstone before 2020?" → the clarifying question in the thread →
    "Lewis" → two labelled answers. Open the retrieval trace: intent, entities, Cypher and parameters, raw results.
-3. "How many points did Fernando Alonso score in 2019?" → "And in 2020?" → the cache shows the season change;
-   "What is the capital of France?" → refusal, no trace, cache unchanged.
+3. "How many points did Carlos Sainz score in 2019?" → "And in 2020?" → the cache shows the season change;
+   "What about Norris?" → the driver changes; "What is the capital of France?" → refusal, no trace, cache
+   unchanged; "2021?" → Norris in 2021. (Fernando Alonso did not race in 2019-2020, so the graph has no data for him.)
 4. "Who won the 2019 German Grand Prix?" → the subgraph drawing, node table, edge table and statements.
 5. "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th" → the prediction view opens, grid 17 in
-   black, everything else gray → Predict → probability, class, actual finish (32.6%, just under the 0.3366 threshold, so "no podium"; he won: a miss of the model), SHAP plot beside
-   the explanation.
+   black, everything else gray → Predict → probability, class, actual finish (32.6%, just under the 0.3366
+   threshold, so "no podium"; he won: a miss of the model), SHAP plot beside the explanation.
 6. Type an age of 99 → Predict → refused with the range, no probability.
 7. Show `integration/chat.py` (`ChatSession.handle`: the whole pipeline of one turn in one method) and a line of
    `logs/turns.jsonl`.

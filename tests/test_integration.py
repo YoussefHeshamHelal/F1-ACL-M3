@@ -114,6 +114,18 @@ def test_clarification_is_in_the_thread_and_the_answer_uses_the_original_questio
     assert ctx["question"].startswith("How many wins did Hamilton") and "\"Lewis\"" in ctx["conversation"]
 
 
+def test_yes_to_a_team_switch_is_answered_as_a_follow_up(log_file):
+    chat, graph = ChatSession(), FakeGraph()
+    chat.handle("How many points did Fernando Alonso score in 2019?", graph, FakeClient(), MODELS)
+    e = chat.handle("What about Ferrari?", graph, FakeClient(parallel=1), MODELS)
+    assert e["kind"] == "clarify" and "(yes / no)" in e["text"]
+    e = chat.handle("yes", graph, FakeClient(), MODELS)
+    assert e["kind"] == "answer" and e["trace"]["intent"] == "constructor_season_stats"
+    assert graph.calls[-1][2] == "What about Ferrari?"
+    ctx = read_log(log_file)[-1]["context"]
+    assert ctx["question"] == "What about Ferrari?" and "Fernando Alonso score in 2019" in ctx["conversation"]
+
+
 def test_no_rows_gives_the_no_data_message_and_calls_no_model(log_file):
     chat, client = ChatSession(), FakeClient(parallel=1)
     e = chat.handle("How many points did Lando Norris score in 2015?", FakeGraph(rows=[]), client, MODELS)

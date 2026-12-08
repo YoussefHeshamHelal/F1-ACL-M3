@@ -22,6 +22,18 @@ def log_path():
     return os.environ.get("F1_APP_LOG") or DEFAULT_PATH
 
 
+def display_path():
+    """The log path for the interface: relative to the project when it is inside it; breakable at '/'."""
+    path = os.path.abspath(log_path())
+    try:
+        rel = os.path.relpath(path, ROOT)
+        if not rel.startswith(".."):
+            path = rel
+    except ValueError:           # another drive
+        pass
+    return path.replace("\\", "/").replace("/", "/​")
+
+
 def _plain(v):
     if isinstance(v, dict):
         return {str(k): _plain(x) for k, x in v.items()}

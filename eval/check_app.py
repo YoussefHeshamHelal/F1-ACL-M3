@@ -39,6 +39,10 @@ sent = []
 
 
 def say(at, text):
+    """Send a chat message. Messages are 7 s apart, as a person would type them: on the free plan qwen3.8-27b
+    takes 7,000 input tokens a minute and each answered question sends it about 650."""
+    import time
+    time.sleep(7)
     sent.append(text)
     at.chat_input[0].set_value(text).run()
     assert not at.exception, [e.value for e in at.exception]
@@ -64,6 +68,13 @@ def chat_scenarios():
           (at.sidebar.selectbox(key="model_a").value, at.sidebar.selectbox(key="model_b").value)
           == ("openai/gpt-oss-120b", "qwen/qwen3.8-27b"))
 
+    # 0. a first message the classifier cannot place: ask to rephrase, no trace. (Later in a conversation a
+    #    bare name is a follow-up of the cached intent, as the brief asks.)
+    say(at, "Hamilton")
+    e = last_entry(at)
+    check("unclear first message -> ask to rephrase, no trace", e["kind"] == "rephrase" and e["trace"] is None,
+          e["kind"])
+
     # 1. clarifying question in the same thread, then the answer
     say(at, "How many wins did Hamilton have at Silverstone before 2020?")
     e = last_entry(at)
@@ -74,7 +85,7 @@ def chat_scenarios():
     e = last_entry(at)
     roles = [m["role"] for m in at.session_state["chat"].messages]
     check("the reply to the clarification is answered, same thread",
-          e["kind"] == "answer" and roles == ["user", "assistant", "user", "assistant"], str(roles))
+          e["kind"] == "answer" and roles[-4:] == ["user", "assistant", "user", "assistant"], str(roles))
     check("context of the answer names the original question",
           e["trace"]["clarified"] and e["trace"]["question"].startswith("How many wins did Hamilton"))
     labels = [m.value for m in at.markdown if m.value.startswith("**`")]
@@ -84,23 +95,23 @@ def chat_scenarios():
           str([a["user_message"] for a in e["answers"]]))
 
     # 2. follow-ups and the entity cache
-    say(at, "How many points did Fernando Alonso score in 2019?")
-    check("cache after a new question", cache(at).get("driver") == "Fernando Alonso" and cache(at).get("season") == "2019",
+    say(at, "How many points did Carlos Sainz score in 2019?")
+    check("cache after a new question", cache(at).get("driver") == "Carlos Sainz" and cache(at).get("season") == "2019",
           str(cache(at)))
     say(at, "And in 2020?")
     e = last_entry(at)
-    check("'And in 2020?' keeps the driver and replaces the season",
-          e["trace"]["followup"] and e["trace"]["entities"].get("driver") == "Fernando Alonso"
-          and e["trace"]["entities"].get("season") == "2020", str(e["trace"]["entities"]))
+    check("'And in 2020?' keeps the driver and replaces the season (and nothing else)",
+          e["kind"] == "answer" and e["trace"]["followup"]
+          and e["trace"]["entities"] == {"driver": "Carlos Sainz", "season": "2020"},
+          str(e["trace"]["entities"]))
     side = [d.value.to_dict("records") for d in at.sidebar.dataframe]
     check("the entity cache is shown in the interface (sidebar)",
           side and {"slot": "season", "value": "2020"} in side[0] and
-          {"slot": "driver", "value": "Fernando Alonso"} in side[0], str(side))
+          {"slot": "driver", "value": "Carlos Sainz"} in side[0], str(side))
     say(at, "What about Norris?")
     e = last_entry(at)
-    check("'What about Norris?' keeps the season and replaces the driver",
-          e["trace"]["entities"].get("driver") == "Lando Norris" and e["trace"]["entities"].get("season") == "2020",
-          str(e["trace"]["entities"]))
+    check("'What about Norris?' keeps the season and replaces the driver (and nothing else)",
+          e["trace"]["entities"] == {"driver": "Lando Norris", "season": "2020"}, str(e["trace"]["entities"]))
     before = dict(cache(at))
 
     # 3. out-of-domain refusals: no trace, cache unchanged
@@ -147,6 +158,57 @@ def chat_scenarios():
     check("empty result -> 'no data' message, no model answer",
           e["kind"] == "no_data" and e["text"] == "The knowledge graph has no data for that question."
           and not e["answers"])
+
+    # 6b. a bare year as a follow-up ("2021?") reuses the cached driver (brief 1.b)
+    say(at, "How many points did Lewis Hamilton score in 2019?")
+    say(at, "2021?")
+    e = last_entry(at)
+    check("'2021?' reuses the cached driver and replaces the season (no entity of older questions)",
+          e["kind"] == "answer" and e["trace"]["entities"] == {"driver": "Lewis Hamilton", "season": "2021"},
+          str(e["trace"]["entities"]))
+
+    # 6c. a driver-to-team switch asks first; "yes" answers the team question as a follow-up
+    say(at, "What about Ferrari?")
+    e = last_entry(at)
+    check("'What about Ferrari?' after a driver question asks before switching",
+          e["kind"] == "clarify" and "(yes / no)" in e["text"])
+    say(at, "yes")
+    e = last_entry(at)
+    check("'yes' gives the team answer", e["kind"] == "answer" and e["trace"]["intent"] == "constructor_season_stats"
+          and e["trace"]["entities"].get("constructor") == "Ferrari", str(e["trace"]["entities"]))
+
+    # 6d. renamed team: the clarification uses the Milestone 1 lineage
+    say(at, "How reliable was Alpine in 2015?")
+    e = last_entry(at)
+    check("renamed team -> clarifying question naming the 2015 team", e["kind"] == "clarify" and "Lotus F1" in e["text"],
+          e["text"][:150])
+    say(at, "yes")
+    e = last_entry(at)
+    check("'yes' answers for Lotus F1", e["kind"] == "answer" and e["trace"]["entities"].get("constructor") == "Lotus F1",
+          str(e["trace"]["entities"]))
+
+    # 6f. changing the models: model B never offers model A; the next answer uses the new pair
+    at.sidebar.selectbox(key="model_a").set_value("openai/gpt-oss-20b").run()
+    check("model B does not offer the model chosen as A",
+          "openai/gpt-oss-20b" not in at.sidebar.selectbox(key="model_b").options)
+    say(at, "Who won the 2021 Monaco Grand Prix?")
+    e = last_entry(at)
+    check("a second race question uses its own race, not the cached one",
+          e["trace"]["entities"].get("race") == "2021 Monaco Grand Prix", str(e["trace"]["entities"]))
+    check("answers are labelled with the newly chosen models",
+          [a["model"] for a in e["answers"]] == ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"],
+          str([a["model"] for a in e["answers"]]))
+    at.sidebar.selectbox(key="model_a").set_value("openai/gpt-oss-120b").run()
+
+    # 6g. a prediction for a race that was not held asks, and does not open the prediction view
+    say(at, "Predict Lando Norris at the 2025 Miami Grand Prix")
+    e = last_entry(at)
+    check("prediction for a race not in the data -> clarifying question, view stays on the chat",
+          e["kind"] == "clarify" and at.session_state["view"] == "Chat", e["text"][:120])
+    say(at, "2024")
+    check("answering it with a year opens the prediction view for that race",
+          at.session_state["view"] == "Prediction" and at.session_state["form"].context.race_label == "2024 Miami Grand Prix")
+    at.sidebar.radio(key="view").set_value("Chat").run()
 
     # 7. prediction request from the chat
     say(at, "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th")
@@ -224,6 +286,58 @@ def prediction_scenarios(at):
     at.sidebar.radio(key="view").set_value("Prediction").run()
     check("form values kept after switching views", at.number_input(key="f_drv_elo").value == 1650.0,
           str(at.number_input(key="f_drv_elo").value))
+
+    # a driver and race chosen in the form itself (manual input mode, real pre-race values)
+    from prediction.prefill import RaceInfo
+    races = RaceInfo().races
+    monaco = int(races[(races["year"] == 2024) & (races["name"] == "Monaco Grand Prix")]["raceId"].iloc[0])
+    at.selectbox(key="pick_year").set_value(2024).run()
+    at.selectbox(key="pick_race").set_value(monaco).run()
+    at.selectbox(key="pick_driver").set_value(844).run()
+    [b for b in at.button if b.label == "Fill with this driver's pre-race values"][0].click().run()
+    form = at.session_state["form"]
+    check("form filled from a driver and race picked in the form (Leclerc, 2024 Monaco, actual finish P1)",
+          form.context.driver == "Charles Leclerc" and form.context.race_label == "2024 Monaco Grand Prix"
+          and form.context.actual_finish == "P1", f"{form.context.driver} {form.context.race_label} "
+                                                   f"{form.context.actual_finish}")
+    at.selectbox(key="pick_year").set_value(1988).run()
+    check("changing the season in the picker lists that season's races",
+          not at.exception and at.selectbox(key="pick_race").value in set(races[races["year"] == 1988]["raceId"])
+          and len(at.selectbox(key="pick_race").options) == int((races["year"] == 1988).sum()))
+
+    # changing the grid slot for a race in the data re-reads the grid-based features from that race
+    prior0 = at.number_input(key="f_circuit_grid_prior").value
+    at.number_input(key="f_grid_f").set_value(10).run()          # Leclerc started the 2024 Monaco GP from pole
+    caps = [c.value for c in at.caption]
+    check("grid change re-reads 'past podium rate from this grid slot' from the same race",
+          at.number_input(key="f_circuit_grid_prior").value != prior0
+          and "re-read for this grid slot from the same race" in caps,
+          f"{prior0} -> {at.number_input(key='f_circuit_grid_prior').value}")
+
+    # a prediction with a driver but no race: typical values, actual finish unknown, no graph facts
+    say_to_chat(at, "Predict Lando Norris")
+    check("prediction without a race opens the view with typical values",
+          at.session_state["view"] == "Prediction" and at.session_state["form"].context.race_id is None)
+    predict(at)
+    metrics = {m.label: m.value for m in at.metric}
+    p = at.session_state["pred"]
+    check("without a race: probability shown, actual finish 'unknown', no graph facts",
+          "Podium probability" in metrics and metrics.get("Actual finish") == "unknown" and not p["graph_facts"],
+          str(metrics))
+
+    # an earlier prediction message can reopen its pre-filled form
+    at.sidebar.radio(key="view").set_value("Chat").run()
+    idx = [i for i, m in enumerate(at.session_state["chat"].messages) if m.get("kind") == "prediction"
+           and m.get("prefill") is not None and m["prefill"].context.race_label == "2024 São Paulo Grand Prix"][0]
+    at.button(key=f"open_pred_{idx}").click().run()
+    check("'Open the prediction view' on an earlier message reloads its pre-filled form",
+          at.session_state["view"] == "Prediction" and at.number_input(key="f_grid_f").value == 17)
+
+    # a new conversation empties the entity cache
+    [b for b in at.sidebar.button if b.label == "New conversation"][0].click().run()
+    check("'New conversation' empties the entity cache and the thread",
+          at.session_state["chat"].cache() == {"intent": None} and not at.session_state["chat"].messages,
+          str(at.session_state["chat"].cache()))
 
 
 _last_scored = [0.0]

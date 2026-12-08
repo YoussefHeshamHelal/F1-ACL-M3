@@ -108,14 +108,20 @@ class NLUSession:
             self.pending = _Pending(text, intent, followup, clar, forced, classification)
             return Turn("clarify", clar.question, intent=intent, slots=slots, clarification=clar,
                         classification=classification, followup=followup, masked=ext.masked, notes=slots.notes)
-        self.cache = self._updated_cache(slots)
+        self.cache = self._updated_cache(slots, followup)
         self.cached_intent = intent
         return Turn("ready", intent=intent, slots=slots, classification=classification, followup=followup,
                     masked=ext.masked, notes=slots.notes)
 
-    def _updated_cache(self, slots):
-        """Store the last identified entities; slots this turn did not name keep their cached value."""
-        if self.cache is None:
+    def _updated_cache(self, slots, followup=True):
+        """Store the last identified entities (brief 1.b).
+
+        A new question's slots already hold everything it uses, including the required slots it took from the
+        cache, so they become the cache: entities of older, unrelated questions must not reach a later
+        follow-up ("2021?" after a points question must not keep a circuit from three questions earlier).
+        A follow-up keeps the cached slots it did not name.
+        """
+        if self.cache is None or not followup:
             return slots
         merged = Slots(**{f: getattr(self.cache, f) for f in Slots.ENTITY_FIELDS})
         for f in Slots.ENTITY_FIELDS:

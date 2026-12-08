@@ -62,6 +62,9 @@ class ChatSession:
         self.messages.append({"role": "user", "text": text})
         pending = self.nlu.pending
         pending_text = pending.text if pending is not None else None
+        # "What about Ferrari?" after a driver question asks "team results instead? (yes / no)": the "yes" makes
+        # the follow-up go ahead, so its context is the follow-up's, not a choice between candidates.
+        switch = pending is not None and pending.clarification.kind == "switch_intent"
         turn = self.nlu.process(text)
         clarified = turn.status == "ready" and pending_text is not None
         question = pending_text if clarified else text          # the question this turn answers
@@ -91,7 +94,12 @@ class ChatSession:
             else:
                 entry["text"] = "Opening the prediction view."
         elif turn.status == "ready":
-            earlier = pending_text if clarified else (self.last_question if turn.followup else None)
+            if clarified and switch:
+                earlier, clarified_by = self.last_question, None
+            elif clarified:
+                earlier, clarified_by = pending_text, text
+            else:
+                earlier, clarified_by = (self.last_question if turn.followup else None), None
             try:
                 retrieval = graph.retrieve(turn.intent, turn.slots, question)
             except Exception as exc:          # Neo4j not running, connection lost, ...
@@ -108,8 +116,8 @@ class ChatSession:
                     entry["kind"] = "no_data"
                     entry["text"] = retrieval.message
                 else:
-                    ctx = build_context(text, turn.intent, turn.slots.display(), retrieval.results,
-                                        earlier_question=earlier, clarified_by=text if clarified else None)
+                    ctx = build_context(question if switch else text, turn.intent, turn.slots.display(),
+                                        retrieval.results, earlier_question=earlier, clarified_by=clarified_by)
                     outs = answer_both(client, models, ctx)
                     entry["kind"] = "answer"
                     entry["answers"] = [_answer_view(o) for o in outs]

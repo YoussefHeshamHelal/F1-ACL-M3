@@ -540,6 +540,8 @@ def _fill_required_from_cache(s, cache, intent, gaz):
         options = req.split("|")
         if any(s.is_set(o) for o in options):
             continue
+        if "race" in options and (s.race_name is not None or s.circuit is not None):
+            continue        # the message names its own race (Grand Prix or circuit); it is resolved below
         for o in options:
             value = getattr(cache, o)
             if o == "race" and value is None and cache.race_name is not None:

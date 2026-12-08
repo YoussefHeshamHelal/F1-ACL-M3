@@ -75,6 +75,12 @@ The cache keeps the last identified entities. A follow-up keeps every cached slo
 ones it names; a new question takes only its *missing required* slots from the cache (so an unrelated new
 question never inherits a stale driver). An out-of-scope question leaves the cache untouched.
 
+*Corrected in Part D (session state, Member 4):* the code did not follow this rule in two places, which only
+show in conversations longer than the test conversations. After a new question the cache kept the entities of
+all earlier questions, and a new question that named its own race could take the cached race instead. Both are
+fixed (`docs/part_d_app_and_integration.md`, section 4, items 5 and 6). The classifier is unchanged, and the
+QA evaluation gives identical results for all 62 items.
+
 | Turn | Result |
 |---|---|
 | "How many points did Fernando Alonso score in 2019?" | driver = Alonso, season = 2019 |

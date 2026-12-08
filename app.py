@@ -118,7 +118,7 @@ with st.sidebar:
         st.caption("Empty: no question answered yet.")
     st.caption("A follow-up such as \"And in 2020?\" keeps these entities and replaces only the one it names.")
     st.button("New conversation", on_click=new_conversation, width="stretch")
-    st.caption(f"Turn log: {turnlog.log_path()}")
+    st.caption("Turn log: " + turnlog.display_path())
 
 
 # ================================================================================ chat view
@@ -270,9 +270,13 @@ def race_picker():
         year = c1.selectbox("Season", years, key="pick_year")
         races = info.races[info.races["year"] == year].sort_values("round")
         race_opts = dict(zip(races["raceId"].tolist(), races["name"].tolist()))
+        if ss.get("pick_race") not in race_opts:          # a new season: start from its first race
+            ss["pick_race"] = next(iter(race_opts), None)
         c2.selectbox("Race", list(race_opts), format_func=lambda r: race_opts[r], key="pick_race")
         res = info.results[info.results["raceId"] == ss.get("pick_race")]
         drivers = {int(d): info.drivers.get(int(d), str(d)) for d in res["driverId"].tolist()}
+        if ss.get("pick_driver") not in drivers:          # a new race: start from its first driver
+            ss["pick_driver"] = next(iter(drivers), None)
         c3.selectbox("Driver", list(drivers), format_func=lambda d: drivers[d], key="pick_driver")
         b1, b2 = st.columns(2)
         b1.button("Fill with this driver's pre-race values", on_click=load_from_data, width="stretch")
