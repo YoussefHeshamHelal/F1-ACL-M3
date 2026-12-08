@@ -238,6 +238,19 @@ def test_sheet_takes_four_different_questions_per_intent():
         assert len({kinds[it["id"]] for it in qa if it["sheet_intent"] == intent}) >= 4, intent
 
 
+def test_saved_sheet_has_four_items_for_each_of_the_11_intents():
+    import csv
+    from collections import Counter
+    from nlu.intents import INTENTS
+    path = os.path.join(ROOT, "eval", "results", "llm", "run2", "qualitative_sheet.csv")
+    with open(path, encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    items = {(r["sheet_item"], r["intent"]) for r in rows}
+    assert Counter(intent for _, intent in items) == {intent: 4 for intent in INTENTS}
+    assert len(items) == 44 and len(rows) == 44 * 4
+    assert all(r["answer"] for r in rows)
+
+
 def test_every_qa_item_with_rows_has_gold_values():
     from eval.eval_llm import load_explanation_items, load_probe_items, load_qa_items
     qa = load_qa_items()

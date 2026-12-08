@@ -426,11 +426,18 @@ def write_outputs(run, rows, items):
 
 # =============================================================================================== sheet
 def write_sheet(run, rows, style, explain_version="v1", question_kind=None):
-    """The qualitative sheet: 4 items per intent (40), every model's answer, empty rater columns.
+    """The qualitative sheet: 4 items for each of the 11 intents (44), every model's answer, empty rater columns.
 
-    Items: for each knowledge-graph intent, the first four QA items in id order that ask different
-    questions (a different template, gold rule or set of entities; "And in 2020?" after a 2021 points
-    question asks the same question again), and the first four explanation cases. Model order is
+    Items, numbered in this order:
+      1-36  for each knowledge-graph intent, the first four QA items in id order that ask different questions
+            (a different template, gold rule or set of entities; "And in 2020?" after a 2021 points question
+            asks the same question again);
+      37-40 podium_prediction: the first four explanation cases (2 predicted podiums, 2 not);
+      41-44 out_of_scope: the first four insufficient-context probes. In the app an out-of-scope question
+            gets a fixed refusal and never reaches a model, so there is no model answer to rate; the probes
+            are questions the graph cannot answer that a model does answer, which is where a model either
+            says the facts are missing or invents them.
+    Items 41-44 come last so that adding them left items 1-40 and their answer codes unchanged. Model order is
     shuffled per item (fixed seed) and the model ids are kept in a separate key file, so the raters do not
     know which model wrote an answer.
     """
@@ -450,6 +457,9 @@ def write_sheet(run, rows, style, explain_version="v1", question_kind=None):
         chosen += [(intent, i, [r for r in qa[intent] if r["item"] == i]) for i in ids]
     for i in sorted({r["item"] for r in expl})[:4]:
         chosen.append(("podium_prediction", i, [r for r in expl if r["item"] == i]))
+    probes = [r for r in rows if r["part"] == "probe" and r["style"] == style]
+    for i in sorted({r["item"] for r in probes})[:4]:
+        chosen.append(("out_of_scope", i, [r for r in probes if r["item"] == i]))
     sheet, key = [], []
     for n, (intent, item, answers) in enumerate(chosen, 1):
         answers = sorted(answers, key=lambda r: MODEL_IDS.index(r["model"]))

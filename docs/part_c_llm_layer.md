@@ -332,13 +332,24 @@ The brief: "a 1-5 fluency rubric for two raters, and a flag for causal language,
 every compared model to the 4 questions per intent (40 in total). The script prints the items. The scores
 are filled in by hand."
 
-* `python -m eval.eval_llm --run run2 --sheet zero --sheet-explain v2` prints the 40 items and
-  writes `eval/results/llm/run2/qualitative_sheet.csv`: for each of the 9 knowledge-graph intents the first 4
-  QA items in id order that ask **different** questions (an item with the same templates, main gold column
-  and entities as an earlier one asks the same question for other values, e.g. "And in 2020?" after the 2021
-  points question, so it is skipped), and the first 4 explanation cases (2 predicted podiums, 2 not), each
-  with all four models' answers in the deployed settings (zero-shot answers, explanation prompt v2):
-  **160 answers**.
+* `python -m eval.eval_llm --run run2 --sheet zero --sheet-explain v2` prints the items and writes
+  `eval/results/llm/run2/qualitative_sheet.csv`: **4 questions for each of the project's 11 intents, 44
+  items**, each with all four models' answers in the deployed settings (zero-shot answers, explanation
+  prompt v2): **176 answers**.
+  * Items 1-36, the 9 knowledge-graph intents: the first 4 QA items of each in id order that ask
+    **different** questions (an item with the same templates, main gold column and entities as an earlier
+    one asks the same question for other values, e.g. "And in 2020?" after the 2021 points question, so it
+    is skipped).
+  * Items 37-40, `podium_prediction`: the first 4 explanation cases (2 predicted podiums, 2 not).
+  * Items 41-44, `out_of_scope`: the first 4 insufficient-context probes (tyres, a sprint winner, team
+    spending, a lap time). In the app an out-of-scope question gets Part A's fixed refusal and never
+    reaches a model, so all four "answers" would be the same sentence written by us, with nothing to compare.
+    The probes are questions the graph cannot answer (the brief's out-of-scope definition) that a model
+    *does* answer, so the raters judge how each model refuses.
+* **Why 44 and not 40.** The brief counts 10 intents ("The table lists 7 intents. Adding the out-of-scope
+  intent and the podium-prediction intent gives 9, so you must define one more intent to reach the required
+  10") and so 4 × 10 = 40. This project has 11 intents (Part A split two table rows), so 4 per intent is 44.
+  The out-of-scope items were added last (41-44), so items 1-40 and their answer codes did not change.
 * The answers of one item appear in a shuffled order as A-D; which model wrote which is in a separate file,
   `qualitative_sheet_key.csv`, so the raters do not know the model.
 * Columns to fill: `fluency_rater1`, `fluency_rater2` (1 = hard to read or broken, 3 = understandable but
@@ -363,6 +374,7 @@ are filled in by hand."
 | 9 | **Temperature 0, seed, response cache** | "the same prompts and the same retrieved context" | Repeatable runs and no repeated calls on a free plan; every number can be rescored. |
 | 10 | **Weakest metric picked from the first run's numbers** | "pick the weakest metric on your first run" | The improvement was chosen after the first run (refusal without invention in the few-shot style, 0.57), not in advance. A second, smaller improvement (explanation top-3) was added on request. |
 | 11 | **The rule-based intent classifier stays frozen**; QA23/QA24 are reported, not fixed | Part A's protocol | Changing the classifier would change Part A's test numbers after the fact. |
+| 12 | **The qualitative sheet covers all 11 intents (44 items)**; the 4 out-of-scope items are insufficient-context probes | "4 questions per intent (40 in total)", with 10 intents in the brief's count | This project has 11 intents, so 4 each is 44. Out-of-scope questions never reach a model in the app (fixed refusal), so the probes, questions the graph cannot answer that each model does answer, are the only out-of-scope answers that differ between models. |
 
 ## 13. Problems found while building Part C, and the fixes
 
@@ -435,7 +447,7 @@ model was called again for it.
 | Failed call: only "API connection error", fallback to a direct reading | `LLMResult.user_message`, `direct_reading` | `test_failed_call_falls_back_to_the_direct_reading` |
 | The explanation is written by a language model from Part B's prompt, with the same fallback | `llm/explanation.py` | `test_explanation_falls_back_to_the_part_b_text` |
 | Metrics: correctness, faithfulness, out-of-scope refusal, explanation fidelity, mean latency, mean input and output tokens | `eval/llm_metrics.py`, `eval/eval_llm.py` | `summary.md` |
-| Qualitative sheet: 1-5 fluency for two raters, causal flag, 4 questions per intent (40), printed by the script | `--sheet`, `eval/score_sheet.py` | `qualitative_sheet.csv` |
+| Qualitative sheet: 1-5 fluency for two raters, causal flag, 4 questions per intent (40 for the brief's 10 intents; 44 for this project's 11), printed by the script | `--sheet`, `eval/score_sheet.py` | `qualitative_sheet.csv` (44 items, 176 answers) |
 | Error analysis by stage incl. "misread the rows" and "hallucination" | section 10 | `answers.csv` |
 | Before-and-after: zero vs few on the same models and rows; weakest metric improved and rerun, both numbers recorded | section 8 | `run1/` and `run2/` |
 | Log every turn (prompt, answer, model, latency, tokens) | every call returns these in `LLMResult`; the turn log itself is written by the app (Part D) | |
