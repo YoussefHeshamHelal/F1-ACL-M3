@@ -1,0 +1,134 @@
+# Part D: session state, integration and the Streamlit application (brief sections 1.b, 3.b, 4.a, 5)
+
+Owner: Member 4. This part connects the stages into one working system: the session cache and follow-up
+handling, clarification turns, the turn log and the retrieval trace, and the Streamlit application with its
+two views, including the validation of the manual feature input.
+
+Code: `app.py` (the interface only draws) and `integration/` (the logic, testable without a browser):
+
+| File | What it does |
+|---|---|
+| `integration/chat.py` | One chat turn: Part A → Part B → Part C, the clarification and follow-up context, the two models in parallel, the log record |
+| `integration/prediction.py` | The prediction form's state: pre-fill, gray defaults, read-only fields, data ranges, validation, scoring and the explanation call |
+| `integration/subgraph.py` | The subgraph of a graphical result as a Graphviz drawing, a node table and an edge table |
+| `integration/turnlog.py` | The turn log (one JSON line per turn) |
+| `eval/check_app.py` | Drives the real app (Streamlit's own test runner, real graph, real models) through every requirement below |
+| `tests/test_integration.py` | The same logic offline, with a fake graph and a fake model client |
+
+Run the app from the project folder (Neo4j started, `.env` and `config.txt` in place):
+
+```
+python -m streamlit run app.py
+```
+
+## 1. How a message flows through the system
+
+```
+chat input
+  │
+  ▼  ChatSession.handle (integration/chat.py)
+  │    saves the pending clarification (if any), then
+  ▼  Part A  NLUSession.process ─ intent + entities + entity cache
+  │    clarify       → the question is added to the thread; the next message answers it
+  │    out_of_scope  → the refusal message; no retrieval, no trace, cache unchanged
+  │    rephrase      → ask to rephrase
+  │    ready + podium_prediction → Part B prefill → the app switches to the prediction view
+  ▼  Part B  Graph.retrieve ─ parameterised Cypher templates on the Milestone 2 graph
+  │    no rows → "The knowledge graph has no data for that question." (no model call)
+  ▼  Part C  build_context (+ earlier question / clarification) → answer() for model A and model B,
+  │          in two threads, on the same context
+  ▼  thread entry (two labelled answers + retrieval trace) and one log record
+```
+
+The prediction view: the form (pre-filled from the chat, from a driver and race in the data, or from typical
+values) → **Predict** → `PodiumModel.validate` (refuse, no probability) → Part B `score_and_explain` (probability,
+class, SHAP and LIME live, pre-race graph facts) → Part C `explain` (qwen3.8-27b, prompt v2) → probability,
+class, actual finish, SHAP plot beside the explanation, LIME and the facts below, one log record.
+
+## 2. Decisions taken in Part D
+
+| # | Decision | What the brief says | Why |
+|---|---|---|---|
+| 1 | **A view switch in the sidebar** (Chat / Prediction), with the two model pickers and the entity cache in the sidebar | "Build a Streamlit application with two views"; "The app then switches to the prediction view"; "See the entity cache" | Setting one session value switches the view, so the automatic switch for `podium_prediction` is certain. Only the active view runs. The cache stays visible in both views. With tabs, both views would run on every message. |
+| 2 | **Two model pickers, defaulting to gpt-oss-120b and qwen3.8-27b**; model B cannot be the same as model A | "Choose two language models and compare their answers" | The default pair is Part C's choice (section 9 there). Two identical columns would compare nothing. |
+| 3 | **The subgraph is drawn with Streamlit's `graphviz_chart`** from a DOT string, with the node table, edge table and Part B's relationship statements below it | "a drawing, a node table, an edge table, and the relationship statements ... not only as JSON" | No new package (the DOT string is drawn in the browser), clear for the 7-11 nodes these templates return. Nodes are coloured by Milestone 2 label and named readably ("Driver: Max Verstappen"); edges carry the relationship type. |
+| 4 | **Non-graphical results show the value table only**; every result also has a "Cypher and parameters" tab and a "Raw results" tab | "If they are not graphical (for example a maximum or an average), just return the value"; "the Cypher query and its parameters"; "the raw results" | Each item of the trace list has its own place. The trace sits in a "Retrieval trace" expander under each in-domain answer and stays in the history. |
+| 5 | **Out-of-scope, clarifying and rephrase replies have no trace** | "Receive an out-of-domain refusal with no retrieval trace" | Nothing was retrieved. A "no data" reply keeps its trace (intent, entities, Cypher, empty result), because a query did run. |
+| 6 | **Both models are called at the same time** (two threads), on one context object | "compare their answers to the same question" | Same rows and same prompt for both. The wait is the slower call, not the sum. The client's key rotation is already guarded by a lock. Streamlit drawing stays on the main thread. |
+| 7 | **Context of a clarified question**: the original question plus the reply; the template router reads the original question | Part C's context rules; the router reads the wording ("changed teams") | "Lewis" alone says nothing about what was asked. |
+| 8 | **The turn log is `logs/turns.jsonl`** (not committed; `F1_APP_LOG` changes it); a committed sample from `eval/check_app.py` is in `eval/results/app_logs/sample_turns.jsonl` | "Log every turn: the user message, the intent, the entities, the template, the Cypher, the retrieved results, the prompt, the answer, the model, the latency, and the token counts" | The live log can hold anything a user types. The sample shows the exact format. Every turn is logged, including clarifications, refusals, no-data replies and predictions (scored and refused). Only the key slot is logged, never a key; organisation ids in API error texts are replaced by `org_[redacted]`. |
+| 9 | **Gray defaults**: the value of every field the user did not supply is drawn in gray (CSS on Streamlit's `st-key-<key>` class), with a caption saying where it came from: "default: this driver's real pre-race value for this race", "default: typical value (training median)", "from your message", "computed from other fields (read-only)", "re-read for this grid slot from the same race"; once edited, a field turns black and says "your value" | "Features the user did not supply are filled with some default values and shown in gray. The user can edit any value" | Streamlit has no gray option for an input. The caption also says where the default comes from (Part B decision 2). |
+| 10 | **No hard min/max on the number inputs**: the valid range is shown under every field and in its help, and `PodiumModel.validate` refuses at Predict with a message naming the field and its range | "A value that is missing or outside the valid range is refused with a clear message, and no probability is returned"; "how the form guides the user (labels, units, help text, limits)" | Found while testing: with min/max set on the widget, Streamlit silently drops a value outside them, so the user saw "a value is required" instead of the range. Without them, the refusal is the clear message the brief asks for. Inputs keep their step, unit (in the label), help text and the data range. |
+| 11 | **Form values are kept in the session** (`FormState`) and put back into the widgets when the view returns | – | Streamlit forgets the value of a widget that was not drawn in a run, so going to the chat and back would otherwise reset the form. |
+| 12 | **Manual input can start from a driver and race in the data or from typical values** | "enter the pre-race features through the input you designed" | Picking a real driver and race makes a manual case realistic (and shows the actual finish); "typical values" is the fully manual form. A manual row with no driver is explained as "the driver". |
+| 13 | **Shared objects are loaded once** (`st.cache_resource`: the Neo4j connection, the Milestone 1 model, the race tables, the Groq client); everything of one conversation is in `st.session_state` (the chat session with its entity cache and thread, the two models, the form, the last prediction) | "Keep an entity cache for the session"; "Load your saved Milestone 1 model ... from file" | The model and the graph connection are read-only and costly to load; the entity cache must belong to one conversation. "New conversation" starts a new chat session (empty cache). |
+| 14 | **The explanation call runs only on Predict**; a result that no longer matches the form is marked "the form has changed since this result" | "The user can edit any value, then press the Predict button" | One model call per prediction, and a shown probability always belongs to the values it says. |
+| 15 | **If Neo4j is not reachable**, the chat says so for that question (no model call); a prediction is still scored, without graph facts | – | The chat cannot answer without the graph; the podium model does not need it. |
+
+## 3. Requirement checklist
+
+`python -m eval.check_app` runs the real app (real graph, real models) and checks each item; the result is in
+`eval/results/app_logs/check_app.md`. `tests/test_integration.py` checks the same logic offline.
+
+| Brief requirement | Where | Checked by |
+|---|---|---|
+| **Chat 1.** Ask a question and see the history, including clarifying questions, in the same thread | `ChatSession.messages`, `chat_view` | "Hamilton" → "Which driver ...?" → "Lewis" → answer, four messages in one thread |
+| **Chat 2.** Choose two models; both answers to the same question, each labelled with the model id | sidebar pickers, `answer_both` | both answers shown under `**openai/gpt-oss-120b**` and `**qwen/qwen3.8-27b**`; offline test proves one shared prompt and parallel calls |
+| Missing key or failed call: both columns still show the wording from the results; only "API connection error" | `llm.answer.answer` fallback, `render_assistant` | check run with the keys removed: both columns "API connection error" + "Here is what the knowledge graph returned: ... Podiums: 11"; no other error text |
+| **Chat 3.** Trace: intent and entities | `render_trace` | every in-domain answer |
+| Graphical: drawing, node table, edge table, relationship statements | `integration/subgraph.py` | 2019 German GP: Graphviz chart, "Nodes", "Edges", `(Result)-[:BY_DRIVER]->(Driver)` |
+| Not graphical: the value | `render_trace` | Williams reliability 2014-2021: value table, no subgraph |
+| Cypher and its parameters; raw results | tabs of each result | code block with the Cypher, JSON parameters, JSON rows |
+| **Chat 4.** Out-of-domain refusal with no trace (graph cannot answer, and non-F1) | `kind == "out_of_scope"` | "capital of France" and "What tyres did ... use" → refusal, no trace expander |
+| **Chat 5 / 1.b.** Entity cache shown; "And in 2020?" visibly uses the previous driver | sidebar "Entity cache" | after "And in 2020?" the sidebar shows driver Fernando Alonso, season 2020; "What about Norris?" keeps 2020; two refusals leave the cache unchanged; "he" then reuses Norris |
+| Empty result → "no data", no model | `Retrieval.has_data`, `answer()` | Norris 2015 → "The knowledge graph has no data for that question.", no model answer |
+| **Prediction 1.** Arrive from the chat pre-filled, defaults gray; or enter the features | `prefill_from_slots`, `from_prefill`, `manual_form`, race picker | "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th" → view switches, grid 17 "from your message" (not gray), other fields gray |
+| Form design: input type, valid range from the data, labels, units, help, limits; "no history" box; read-only derived fields | `widget_spec` (from `prediction/feature_info.py` and `meta.json`) | range caption and help on every field; step 0.1 and "(years)" on age; derived fields disabled |
+| Missing or out-of-range value refused with a clear message, no probability | `PodiumModel.validate` via `run_prediction` | empty championship position and age 99 → both named with the reason, no probability shown |
+| **Prediction 2.** Probability, predicted class (threshold 0.3366), actual finish when known | `show_prediction` | Verstappen São Paulo 2024: probability, class, actual finish P1; Norris Abu Dhabi 2024 = 0.7274 (the Milestone 1 check value) |
+| **Prediction 3.** Local explanation plot beside the language-model explanation | two columns: SHAP waterfall, explanation | SHAP image and the qwen3.8-27b explanation side by side; LIME plot and rules below |
+| **3.b log.** Every turn: message, intent, entities, template, Cypher, results, prompt, answer, model, latency, tokens | `integration/turnlog.py` | every message sent is one record, in order; answered turns have every field; predictions logged scored and refused; no key and no account id in the log |
+| No screenshot upload, photo, voice or generated-chart path | – | none exists |
+
+## 4. Problems found while building Part D, and the fixes
+
+1. **Out-of-range values were dropped, not refused.** With `min_value`/`max_value` on a number input, a value
+   outside them never reached the app, so the refusal said "a value is required". The widget limits were removed;
+   the range is shown under each field and the app's own check refuses with the range (decision 10).
+2. **The form was reset after visiting the chat.** Streamlit discards the state of widgets that were not drawn.
+   The values are now kept in the session's `FormState` and restored (decision 11).
+3. **Three predictions within a few seconds exceeded the free plan's per-minute token limit.** qwen3.8-27b allows
+   7,000 input tokens a minute on the free plan, and one explanation prompt is about 2,600 tokens. The app behaved
+   as the brief requires (only "API connection error" and Part B's fallback text), but the scripted check now
+   presses Predict a minute apart, as a person would. In normal use this does not happen; see limitations.
+4. **An organisation id appeared in a logged API error text.** The log now replaces it with `org_[redacted]`, and
+   the check fails if one is ever written.
+
+## 5. Limitations
+
+* **Free-plan rate limits.** Several predictions (or many questions) within one minute can exceed a model's
+  tokens-per-minute limit; the call then fails and the user sees "API connection error" with the direct reading
+  or Part B's text. The app does not retry (Part C: 30-second timeout, no retries, so a failure shows quickly).
+* **One process, in-memory sessions.** Sessions live in the Streamlit server's memory; restarting the app starts
+  every conversation again. The turn log is kept.
+* **The drawing shows the top rows only.** Part B's subgraph queries return the nodes of the first rows of a
+  result (for example the top 10 finishers), so the drawing stays readable; the raw results tab has every row.
+* **Range-only form checks** (Part B): the values are checked one by one, not for consistency with each other.
+* **The actual finish** is the real result of that race; it does not change when the user edits the inputs, and
+  the interface says so.
+
+## 6. Walkthrough for the evaluation (Member 4)
+
+1. Start the app (`python -m streamlit run app.py`). Point at the sidebar: view switch, model pickers, entity cache.
+2. Ask "How many wins did Hamilton have at Silverstone before 2020?" → the clarifying question in the thread →
+   "Lewis" → two labelled answers. Open the retrieval trace: intent, entities, Cypher and parameters, raw results.
+3. "How many points did Fernando Alonso score in 2019?" → "And in 2020?" → the cache shows the season change;
+   "What is the capital of France?" → refusal, no trace, cache unchanged.
+4. "Who won the 2019 German Grand Prix?" → the subgraph drawing, node table, edge table and statements.
+5. "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th" → the prediction view opens, grid 17 in
+   black, everything else gray → Predict → probability, class, actual finish (32.6%, just under the 0.3366 threshold, so "no podium"; he won: a miss of the model), SHAP plot beside
+   the explanation.
+6. Type an age of 99 → Predict → refused with the range, no probability.
+7. Show `integration/chat.py` (`ChatSession.handle`: the whole pipeline of one turn in one method) and a line of
+   `logs/turns.jsonl`.
+8. Rename `.env` and restart: both columns show "API connection error" and the direct reading.
