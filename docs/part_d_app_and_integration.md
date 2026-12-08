@@ -152,3 +152,61 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 7. Show `integration/chat.py` (`ChatSession.handle`: the whole pipeline of one turn in one method) and a line of
    `logs/turns.jsonl`.
 8. Rename `.env` and restart: both columns show "API connection error" and the direct reading.
+
+## 7. Changes to Part A files
+
+The Part D audit changed two Part A files, `nlu/entities.py` (2 lines) and `nlu/pipeline.py` (one method). The
+frozen classifier is untouched: `nlu/rule_classifier.py`, `nlu/intents.py`, `eval/intent_test_set.csv` and
+`eval/intent_dev_set.csv` are identical to their Part A versions. The classifier reads only the message and the
+cached *intent*, and neither change alters those, so **no message is classified differently**. `extract()` (what
+the message names) is unchanged too. Both changes act only on the entity cache, so they can matter only from the
+second question of a conversation onwards.
+
+**1. A new question that names its own race keeps it** (`nlu/entities.py`, `_fill_required_from_cache`).
+A new question (not a follow-up) takes its *missing* required slots from the cache. The race slot was filled from
+the cache before the Grand Prix or circuit named in the message was looked up, so the message's own race was
+ignored. Now, if the message names a Grand Prix or a circuit, the race is not taken from the cache and is resolved
+from the message as usual.
+
+| Conversation | Before | After |
+|---|---|---|
+| "Who won the 2019 German Grand Prix?" → "Who won the 2021 Monaco Grand Prix?" | the 2019 German Grand Prix | the 2021 Monaco Grand Prix |
+| ... → "Who won at Monza in 2020?" | the 2019 German Grand Prix | the 2020 Italian Grand Prix |
+| ... → "Who won the 2021 German Grand Prix?" | the 2019 German Grand Prix, answered | asks: "The knowledge graph has no German Grand Prix in 2021 ..." |
+
+Why Part D needed it: in the app, a user asks several race questions in a row, and the second one was answered
+about the first race. Effect: the entities extracted from the message are unchanged; the resolved race can differ,
+and the last row shows it can now ask a clarifying question where a wrong race was answered before. This is Part
+A's own clarification for a race that was not held, now reached because the named race is looked up.
+
+**2. The cache holds the last answered question's entities** (`nlu/pipeline.py`, `_updated_cache`).
+Before, every answered turn was merged into the cache, so the cache collected every entity named since the start
+of the conversation. Now a new question replaces the cache with its own slots (which already include the required
+slots it took from the cache); a follow-up still keeps the cached slots it does not name, as before.
+
+| Conversation | Before | After |
+|---|---|---|
+| "How reliable was Williams from 2014 to 2021?" → "Who won the 2019 German Grand Prix?" → "How many points did Lewis Hamilton score in 2019?" → "2021?" | Hamilton, Williams, German Grand Prix, 2021 | Hamilton, 2021 |
+| "How many wins did Lewis Hamilton get in 2019?" → "Who won the 2019 German Grand Prix?" → "How many podiums did he get in 2020?" | Hamilton, 2020 | asks "Which driver do you mean?" |
+| "How many wins did Carlos Sainz get in 2019?" → "And in 2020?" → "What about Lando Norris?" | same | same |
+
+Why Part D needed it: the brief asks to "Store the last identified entities"; in a long conversation in the app
+the old cache answered a different question than the one asked (first row), and once trapped the conversation in
+repeated "no German Grand Prix in 2021" questions. Effect: classification and extraction are unchanged; the
+entities of a later follow-up can differ, and the second row shows a side effect: "he" after a question with no
+driver now asks which driver is meant, because the driver of the question before that is no longer in the cache.
+After a race question, "he" is genuinely unclear (the earlier driver or the winner just shown), so asking is
+the safe reading.
+
+**Part A's and Part B's results are unchanged.** After both changes: `python -m eval.eval_intents --test` gives
+rule-based 0.986 (69/70) and embedding 0.843 (59/70) with every prediction identical; `python -m
+eval.check_templates` passes 61/61; `python -m eval.eval_qa` gives 60/62 with only QA23 and QA24 failing at the
+intent stage, and no item's status, intent, entities, templates or rows changes (only timings). These sets never
+show the difference because each conversation in them is short and starts with an empty cache. The rows above
+were produced by running each conversation through the code before and after the change. Five fast tests in
+`tests/test_pipeline.py` (no Neo4j needed) fix the new behaviour: the named race beats the cached race; a race not
+held that year asks; a new question replaces the cache; "he" right after a driver question uses that driver; "he"
+after an unrelated race question asks which driver. Four of them fail on the code before the change (the "he right
+after" case behaved the same before). The 2021 Monaco question and the "2021?" follow-up are also checked on every
+run of `eval/check_app.py`. The rule as Member 1 states it is in `docs/part_a_intent_and_entities.md`, section 3
+("Entity cache").

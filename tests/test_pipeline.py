@@ -99,3 +99,44 @@ def test_prediction_prefill():
     assert t.intent == "podium_prediction" and t.status == "ready"
     assert name(t.slots.driver) == "Oscar Piastri" and G.race_label(t.slots.race) == "2024 British Grand Prix"
     assert t.slots.grid_position == 3
+
+
+# ---- the two entity-cache rules corrected in Part D (docs/part_d_app_and_integration.md, section 7) ----------
+
+def test_new_question_naming_its_own_race_does_not_take_the_cached_race():
+    s = NLUSession()
+    s.process("Who won the 2019 German Grand Prix?")
+    t = s.process("Who won the 2021 Monaco Grand Prix?")
+    assert t.status == "ready" and not t.followup
+    assert G.race_label(t.slots.race) == "2021 Monaco Grand Prix"
+
+
+def test_new_question_naming_a_race_not_held_that_year_asks():
+    s = NLUSession()
+    s.process("Who won the 2019 German Grand Prix?")
+    t = s.process("Who won the 2021 German GP?")
+    assert t.status == "clarify" and "no German Grand Prix in 2021" in t.message
+
+
+def test_new_question_replaces_the_cache():
+    s = NLUSession()
+    s.process("How many wins did Lewis Hamilton get in 2019?")
+    t = s.process("Who won the 2019 German Grand Prix?")
+    assert t.status == "ready" and not t.followup
+    assert s.cache.driver is None                                   # the earlier driver does not stay behind
+    assert s.cache_display() == {"intent": "race_result", "race": "2019 German Grand Prix", "season": "2019"}
+
+
+def test_he_right_after_a_driver_question_uses_that_driver():
+    s = NLUSession()
+    s.process("How many wins did Lewis Hamilton get in 2019?")
+    t = s.process("How many podiums did he get in 2020?")
+    assert t.status == "ready" and name(t.slots.driver) == "Lewis Hamilton" and t.slots.season.start == 2020
+
+
+def test_he_after_an_unrelated_race_question_asks_which_driver():
+    s = NLUSession()
+    s.process("How many wins did Lewis Hamilton get in 2019?")
+    s.process("Who won the 2019 German Grand Prix?")                 # "he" could now be Hamilton or the winner
+    t = s.process("How many podiums did he get in 2020?")
+    assert t.status == "clarify" and t.message == "Which driver do you mean?"

@@ -71,15 +71,20 @@ Edge cases handled on purpose:
 
 ### Entity cache (follow-ups)
 
-The cache keeps the last identified entities. A follow-up keeps every cached slot and replaces only the
-ones it names; a new question takes only its *missing required* slots from the cache (so an unrelated new
-question never inherits a stale driver). An out-of-scope question leaves the cache untouched.
+The cache holds the entities of the last answered question.
 
-*Corrected in Part D (session state, Member 4):* the code did not follow this rule in two places, which only
-show in conversations longer than the test conversations. After a new question the cache kept the entities of
-all earlier questions, and a new question that named its own race could take the cached race instead. Both are
-fixed (`docs/part_d_app_and_integration.md`, section 4, items 5 and 6). The classifier is unchanged, and the
-QA evaluation gives identical results for all 62 items.
+* **Follow-up** (no new intent named): keeps every cached slot and replaces only the ones the message names.
+* **New question**: takes only its *missing required* slots from the cache (never a race, if it names its own
+  Grand Prix or circuit), and its slots then **replace** the cache. Entities of older questions do not stay behind.
+* **Out-of-scope question**: leaves the cache untouched.
+* **"he" / "his"** means the cached driver. Right after a driver question that is that driver. After a question
+  with no driver (for example "Who won the 2019 German Grand Prix?") the cache has no driver, so the assistant
+  asks "Which driver do you mean?": "he" could be the earlier driver or the winner just shown.
+
+*Corrected in Part D (Member 4):* two of these rules were not followed by the code; it only showed in conversations
+longer than the test conversations. The cache used to collect the entities of every earlier question, and a new
+question that named its own race took the cached race. Both are fixed (`docs/part_d_app_and_integration.md`,
+section 7). The classifier is unchanged, and the Part A test set and the QA evaluation give identical results.
 
 | Turn | Result |
 |---|---|
@@ -89,6 +94,9 @@ QA evaluation gives identical results for all 62 items.
 | "What is the capital of France?" | out of scope, cache unchanged |
 | "2021?" / "How many points did he score in 2019?" | reuse Norris |
 | "Who won the 2019 German Grand Prix?" → "Who was on pole?" → "And the 2018 edition?" | the race carries over to the pole question, then the same Grand Prix one year earlier |
+| "Who won the 2019 German Grand Prix?" → "Who won the 2021 Monaco Grand Prix?" | a new question with its own race: the 2021 Monaco Grand Prix |
+| "How many wins did Lewis Hamilton get in 2019?" → "Who won the 2019 German Grand Prix?" | the cache now holds only the race and 2019 (no Hamilton) |
+| ... → "How many podiums did he get in 2020?" | no driver in the cache: asks "Which driver do you mean?" |
 | "How many points did Fernando Alonso score in 2019?" → "What about Ferrari?" | the cached intent is kept, so the assistant asks "Do you want the team results for Ferrari instead? (yes / no)" and switches only on "yes" |
 
 ## 4. Classifiers
