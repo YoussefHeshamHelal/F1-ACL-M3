@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# frozen test set: eval/eval_intents.py checks its SHA-256, so its bytes are never converted
+eval/intent_test_set.csv -text
