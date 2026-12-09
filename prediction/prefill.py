@@ -34,7 +34,7 @@ class RaceContext:
     driver: str = None
     constructor_id: int = None
     constructor: str = None
-    actual_finish: str = None          # e.g. "P1" or "Retired (Engine)"; None if the race is not in the data
+    actual_finish: str = None          # e.g. "P1" or "Retired (Engine), ranked P17"; None if no result
     actual_podium: bool = None
 
 
@@ -45,6 +45,22 @@ class Prefill:
     no_history: set = field(default_factory=set)
     context: RaceContext = None
     note: str = ""
+
+
+# Milestone 1 (section 1.4): a driver is classified when positionText is a number; a letter means not classified.
+NOT_CLASSIFIED = {"R": "Retired", "D": "Disqualified", "E": "Excluded", "W": "Withdrawn", "F": "Did not qualify",
+                  "N": "Not classified"}
+SAME_AS_LABEL = {"Retired", "Disqualified", "Excluded", "Withdrew", "Did not qualify", "Not classified"}
+
+
+def finish_text(position_text, status, position_order):
+    """"P3" for a classified driver; otherwise the official outcome, its reason and the order used by the podium
+    target, e.g. "Retired (Engine), ranked P17". positionOrder is the Milestone 1 target column."""
+    if position_text.isdigit():
+        return f"P{position_order}"
+    label = NOT_CLASSIFIED.get(position_text, "Not classified")
+    reason = "" if not status or status in SAME_AS_LABEL else f" ({status})"
+    return f"{label}{reason}, ranked P{position_order}"
 
 
 class RaceInfo:
@@ -74,10 +90,8 @@ class RaceInfo:
             r = res.sort_values("positionOrder").iloc[0]
             ctx.constructor_id = int(r["constructorId"])
             ctx.constructor = self.constructors.get(ctx.constructor_id)
-            status = self.status.get(int(r["statusId"]), "")
-            classified = status == "Finished" or str(status).startswith("+")
-            ctx.actual_finish = (f"P{int(r['positionOrder'])}" if classified
-                                 else f"Not classified ({status}), ranked P{int(r['positionOrder'])}")
+            ctx.actual_finish = finish_text(str(r["positionText"]), self.status.get(int(r["statusId"]), ""),
+                                            int(r["positionOrder"]))
             ctx.actual_podium = int(r["positionOrder"]) <= 3
         return ctx
 

@@ -3,7 +3,7 @@
 import pytest
 
 from prediction.model import PodiumModel
-from prediction.prefill import RaceInfo, prefill, sync_grid_features
+from prediction.prefill import RaceInfo, finish_text, prefill, sync_grid_features
 
 
 @pytest.fixture(scope="module")
@@ -58,6 +58,25 @@ def test_chat_prefill_uses_real_values_and_marks_the_message_values():
     assert pf.source["drv_elo"] == "data"
     assert pf.context.actual_finish == "P1"
     assert pf.record["grid_penalty_d"] == pf.record["grid_f"] - pf.record["quali_pos_d"]
+
+
+def test_actual_finish_follows_the_milestone1_classification():
+    """Milestone 1 (section 1.4): classified when positionText is a number. A driver who retired late but was
+    classified keeps his position; a letter code gives the official outcome."""
+    info = RaceInfo()
+    races = info.races
+
+    def finish(year, name, driver_id):
+        race_id = int(races[(races["year"] == year) & (races["name"] == name)]["raceId"].iloc[0])
+        return info.context(race_id, driver_id)
+
+    baku = finish(2024, "Azerbaijan Grand Prix", 815)            # Pérez: last-lap crash, classified P17
+    assert baku.actual_finish == "P17" and baku.actual_podium is False
+    assert finish(1988, "Italian Grand Prix", 102).actual_finish == "P10"     # Senna: 49 of 51 laps, classified
+    assert finish(2024, "Monaco Grand Prix", 815).actual_finish == "Retired (Collision), ranked P18"
+    assert finish_text("D", "Disqualified", 20) == "Disqualified, ranked P20"
+    assert finish_text("N", "+11 Laps", 19) == "Not classified (+11 Laps), ranked P19"
+    assert finish_text("F", "Did not prequalify", 30) == "Did not qualify (Did not prequalify), ranked P30"
 
 
 def test_grid_sync_reproduces_the_milestone1_values(model):
