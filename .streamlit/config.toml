@@ -1,0 +1,90 @@
+# Theme of F1 Assistant: light and dark (switch in the app's settings menu), one red accent.
+# Adapted from Streamlit's "shadcn-dual" theme template. White button text on the accent: light 5.9:1, dark 4.8:1.
+# Code font without ligatures, so "->" in Cypher and relationship statements is shown as typed.
+# Headings (the app name, titles) use Titillium Web, so the name reads as the title.
+# The fonts come from Google Fonts; without a connection the browser's sans-serif font is used.
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Titillium Web':https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+codeFontSize = "0.82rem"
+baseFontSize = 15
+headingFontSizes = ["30px", "22px", "18px", "16px", "15px", "14px"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 650
+baseRadius = "0.6rem"
+buttonRadius = "0.6rem"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+[theme.sidebar]
+paddingTop = "0rem"
+headingFontSizes = ["28px", "20px", "17px", "15px", "14px", "13px"]
+paddingBottom = "1rem"
+
+[theme.light]
+primaryColor = "#C8102E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F7F9"
+codeBackgroundColor = "#F3F4F6"
+textColor = "#111827"
+linkColor = "#B0102A"
+borderColor = "#E5E7EB"
+codeTextColor = "#1F2937"
+grayColor = "#6B7280"
+redColor = "#C8102E"
+blueColor = "#2563EB"
+greenColor = "#15803D"
+orangeColor = "#C2410C"
+yellowColor = "#A16207"
+violetColor = "#7C3AED"
+dataframeBorderColor = "#E5E7EB"
+dataframeHeaderBackgroundColor = "#F6F7F9"
+
+[theme.dark]
+primaryColor = "#DA2C3C"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#161A22"
+codeBackgroundColor = "#1B2029"
+textColor = "#F3F4F6"
+linkColor = "#F87171"
+borderColor = "#262B36"
+codeTextColor = "#E5E7EB"
+grayColor = "#9CA3AF"
+redColor = "#F87171"
+blueColor = "#60A5FA"
+greenColor = "#4ADE80"
+orangeColor = "#FB923C"
+yellowColor = "#FACC15"
+violetColor = "#A78BFA"
+dataframeBorderColor = "#262B36"
+dataframeHeaderBackgroundColor = "#161A22"
+dataframeHeaderTextColor = "#D1D5DB"
+
+[theme.light.sidebar]
+backgroundColor = "#F6F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+borderColor = "#E5E7EB"
+primaryColor = "#C8102E"
+linkColor = "#B0102A"
+codeBackgroundColor = "#EEF0F3"
+codeTextColor = "#1F2937"
+
+[theme.dark.sidebar]
+backgroundColor = "#0A0D12"
+secondaryBackgroundColor = "#161A22"
+textColor = "#F3F4F6"
+borderColor = "#262B36"
+primaryColor = "#DA2C3C"
+linkColor = "#F87171"
+codeBackgroundColor = "#1B2029"
+codeTextColor = "#E5E7EB"

@@ -57,8 +57,43 @@ def cache(at):
     return at.session_state["chat"].cache()
 
 
+def styles(at):
+    """The CSS of the gray defaults (st.html)."""
+    return "".join(h.proto.body for h in at.get("html"))
+
+
+def switch(at, view):
+    """Open the Chat or the Prediction tab, as a click on the tab does."""
+    at.session_state["view"] = view
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    return at
+
+
+def field_help(at, f):
+    """The help of a feature's label: its definition, valid range and where the value comes from."""
+    label = at.number_input(key=f"f_{f}").label
+    return [m.proto.help for m in at.markdown if m.value == label][0]
+
+
 def texts(at):
     return [m.value for m in at.markdown]
+
+
+def example_scenario():
+    """The start screen: a clicked example question is answered like a typed one, and the examples go away."""
+    import time
+    at = new_app()
+    pills = at.pills
+    check("the start screen offers example questions", len(pills) == 1 and len(pills[0].options) >= 4)
+    q = "How reliable was Williams between 2014 and 2021?"
+    time.sleep(7)
+    sent.append(q)
+    pills[0].set_value(q).run()
+    msgs = at.session_state["chat"].messages
+    check("a clicked example question is sent once and answered like a typed one, and the examples disappear",
+          not at.exception and [m.get("text") for m in msgs if m["role"] == "user"] == [q]
+          and msgs[-1]["kind"] == "answer" and not at.pills, str([m.get("kind") for m in msgs]))
 
 
 def chat_scenarios():
@@ -88,9 +123,9 @@ def chat_scenarios():
           e["kind"] == "answer" and roles[-4:] == ["user", "assistant", "user", "assistant"], str(roles))
     check("context of the answer names the original question",
           e["trace"]["clarified"] and e["trace"]["question"].startswith("How many wins did Hamilton"))
-    labels = [m.value for m in at.markdown if m.value.startswith("**`")]
+    badges = " ".join(m.value for m in at.markdown if "-badge[" in m.value)
     check("two answers side by side, each labelled with its model id",
-          len(e["answers"]) == 2 and "**`openai/gpt-oss-120b`**" in labels and "**`qwen/qwen3.8-27b`**" in labels)
+          len(e["answers"]) == 2 and "[openai/gpt-oss-120b]" in badges and "[qwen/qwen3.8-27b]" in badges)
     check("both answers ok", all(not a["fallback"] for a in e["answers"]),
           str([a["user_message"] for a in e["answers"]]))
 
@@ -120,7 +155,7 @@ def chat_scenarios():
         e = last_entry(at)
         check(f"out of scope refused without a trace: {q}",
               e["kind"] == "out_of_scope" and e["trace"] is None and "don't have the knowledge" in e["text"])
-    n_exp = len(at.expander)
+    n_exp = len([x for x in at.expander if x.label == "Retrieval trace"])
     check("refusals add no retrieval-trace expander", n_exp == sum(
         1 for m in at.session_state["chat"].messages if m["role"] == "assistant" and m.get("trace") is not None
         and m["kind"] in ("answer", "no_data", "prediction")))
@@ -138,7 +173,7 @@ def chat_scenarios():
     check("subgraph drawn (graphviz chart)", len(at.get("graphviz_chart")) >= 1)
     md = texts(at)
     check("node table, edge table and relationship statements shown",
-          "Nodes" in md and "Edges" in md and "Relationship statements" in md)
+          {"**Nodes**", "**Edges**", "**Relationship statements**"} <= set(md))
     codes = [c.value for c in at.code]
     check("relationship statement (Result)-[:BY_DRIVER]->(Driver) shown",
           any("(Result)-[:BY_DRIVER]->(Driver)" in c for c in codes))
@@ -208,7 +243,7 @@ def chat_scenarios():
     say(at, "2024")
     check("answering it with a year opens the prediction view for that race",
           at.session_state["view"] == "Prediction" and at.session_state["form"].context.race_label == "2024 Miami Grand Prix")
-    at.sidebar.radio(key="view").set_value("Chat").run()
+    switch(at, "Chat")
 
     # 7. prediction request from the chat
     say(at, "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th")
@@ -219,20 +254,18 @@ def chat_scenarios():
 def prediction_scenarios(at):
     ni = {n.key: n for n in at.number_input}
     check("grid slot from the message is pre-filled", ni["f_grid_f"].value == 17)
-    caps = [c.value for c in at.caption]
-    check("message value marked 'from your message'", "from your message" in caps)
-    css = "".join(m.value for m in at.markdown if m.value.startswith("<style>"))
+    check("message value marked 'from your message'", "Source: from your message." in field_help(at, "grid_f"))
+    css = styles(at)
     check("defaults shown in gray, the message value not", ".st-key-f_drv_elo input" in css
           and ".st-key-f_grid_f input" not in css)
     check("read-only derived fields are disabled", ni["f_grid_penalty_d"].disabled and
           ni["f_years_since_reg_change"].disabled)
     from prediction.model import PodiumModel
     lo, hi = PodiumModel().valid_range("grid_f")
-    check("each field shows its valid range from the data (caption and help)",
-          f"valid range {lo:g} to {hi:g}" in caps and "Valid range" in (ni["f_grid_f"].help or ""),
-          f"{lo:g}-{hi:g}")
-    check("number inputs have a step and a unit in the label", ni["f_drv_age"].step == 0.1
-          and "(years)" in ni["f_drv_age"].label)
+    check("each field shows its valid range from the data (field help)",
+          f"Valid range: {lo:g} to {hi:g}" in field_help(at, "grid_f"), f"{lo:g}-{hi:g}")
+    check("number inputs have a step, the unit in the help and the scale in the label", ni["f_drv_age"].step == 0.1
+          and "Unit: years." in field_help(at, "drv_age") and ni["f_drv_form_podium"].label.endswith("(0-1)"))
     predict(at)
     metrics = {m.label: m.value for m in at.metric}
     check("probability, predicted class and actual finish shown",
@@ -256,10 +289,9 @@ def prediction_scenarios(at):
 
     # an edited field turns from gray to the user's value
     at.number_input(key="f_drv_elo").set_value(1700.0).run()
-    caps = [c.value for c in at.caption]
-    css = "".join(m.value for m in at.markdown if m.value.startswith("<style>"))
+    css = styles(at)
     check("an edited field is no longer gray and is marked 'your value'",
-          "your value" in caps and ".st-key-f_drv_elo input" not in css)
+          "Source: your value." in field_help(at, "drv_elo") and ".st-key-f_drv_elo input" not in css)
     check("a stale result is flagged after an edit", any("changed since this result" in i.value for i in at.info))
 
     # manual entry: typical values, then a missing value and an out-of-range value are refused
@@ -282,8 +314,8 @@ def prediction_scenarios(at):
 
     # the form survives a trip to the chat view and back
     at.number_input(key="f_drv_elo").set_value(1650.0).run()
-    at.sidebar.radio(key="view").set_value("Chat").run()
-    at.sidebar.radio(key="view").set_value("Prediction").run()
+    switch(at, "Chat")
+    switch(at, "Prediction")
     check("form values kept after switching views", at.number_input(key="f_drv_elo").value == 1650.0,
           str(at.number_input(key="f_drv_elo").value))
 
@@ -308,10 +340,9 @@ def prediction_scenarios(at):
     # changing the grid slot for a race in the data re-reads the grid-based features from that race
     prior0 = at.number_input(key="f_circuit_grid_prior").value
     at.number_input(key="f_grid_f").set_value(10).run()          # Leclerc started the 2024 Monaco GP from pole
-    caps = [c.value for c in at.caption]
     check("grid change re-reads 'past podium rate from this grid slot' from the same race",
           at.number_input(key="f_circuit_grid_prior").value != prior0
-          and "re-read for this grid slot from the same race" in caps,
+          and "Source: re-read for this grid slot from the same race." in field_help(at, "circuit_grid_prior"),
           f"{prior0} -> {at.number_input(key='f_circuit_grid_prior').value}")
 
     # a prediction with a driver but no race: typical values, actual finish unknown, no graph facts
@@ -326,7 +357,7 @@ def prediction_scenarios(at):
           str(metrics))
 
     # an earlier prediction message can reopen its pre-filled form
-    at.sidebar.radio(key="view").set_value("Chat").run()
+    switch(at, "Chat")
     idx = [i for i, m in enumerate(at.session_state["chat"].messages) if m.get("kind") == "prediction"
            and m.get("prefill") is not None and m["prefill"].context.race_label == "2024 São Paulo Grand Prix"][0]
     at.button(key=f"open_pred_{idx}").click().run()
@@ -357,7 +388,7 @@ def predict(at, paced=True):
 
 
 def say_to_chat(at, text):
-    at.sidebar.radio(key="view").set_value("Chat").run()
+    switch(at, "Chat")
     say(at, text)
 
 
@@ -414,6 +445,7 @@ def main():
     if os.path.exists(LOG):
         os.remove(LOG)
     os.environ["F1_APP_LOG"] = LOG
+    example_scenario()
     at = chat_scenarios()
     prediction_scenarios(at)
     failure_scenario()

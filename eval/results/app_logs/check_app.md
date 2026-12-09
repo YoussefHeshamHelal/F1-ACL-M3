@@ -1,9 +1,11 @@
 # App check (`python -m eval.check_app`)
 
-71 of 71 checks passed. Turn log: `sample_turns.jsonl`.
+73 of 73 checks passed. Turn log: `sample_turns.jsonl`.
 
 | Check | Result |
 |---|---|
+| the start screen offers example questions | pass |
+| a clicked example question is sent once and answered like a typed one, and the examples disappear | pass |
 | app starts without an exception | pass |
 | two model pickers default to the deployed pair | pass |
 | unclear first message -> ask to rephrase, no trace | pass |
@@ -45,8 +47,8 @@
 | message value marked 'from your message' | pass |
 | defaults shown in gray, the message value not | pass |
 | read-only derived fields are disabled | pass |
-| each field shows its valid range from the data (caption and help) | pass |
-| number inputs have a step and a unit in the label | pass |
+| each field shows its valid range from the data (field help) | pass |
+| number inputs have a step, the unit in the help and the scale in the label | pass |
 | probability, predicted class and actual finish shown | pass |
 | actual finish of Verstappen at the 2024 São Paulo GP is P1 | pass |
 | SHAP plot shown beside the explanation | pass |

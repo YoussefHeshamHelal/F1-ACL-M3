@@ -14,6 +14,7 @@ field and its range, and no probability is computed. Otherwise Part B scores the
 pre-race graph facts, and Part C's explanation model writes the explanation.
 """
 
+import re
 from dataclasses import dataclass, field
 
 from prediction.feature_info import FEATURES as INFO, GROUP_LABELS, apply_derived
@@ -90,16 +91,22 @@ def prefill_from_slots(model, info, slots):
                    quali_position=slots.quali_position, season=season)
 
 
+RANGE_IN_LABEL = re.compile(r"\d+-\d+|max \d+")
+
+
 def widget_spec(model, f):
     """Input type, limits (smallest to largest value in the 1950-2024 data), step, unit and help text."""
     info = INFO[f]
     lo, hi = model.valid_range(f)
     kind = info["kind"]
     unit = info.get("unit")
-    help_text = info["help"] + f" Valid range: {lo:g} to {hi:g} (smallest and largest value in the 1950-2024 data)."
+    help_text = info["help"] + (f" Unit: {unit}." if unit else "")
+    help_text += f" Valid range: {lo:g} to {hi:g} (smallest and largest value in the 1950-2024 data)."
     if info.get("no_history"):
         help_text += f" Tick 'no history' for: {info['no_history']}."
-    spec = {"kind": kind, "label": info["label"] + (f" ({unit})" if unit else ""), "help": help_text,
+    # The label shows only the scale of the field ("0-1", "0-3", "max 10"); the unit is in the help.
+    scale = [p for p in (unit or "").split(", ") if RANGE_IN_LABEL.fullmatch(p)]
+    spec = {"kind": kind, "label": info["label"] + (f" ({scale[0]})" if scale else ""), "help": help_text,
             "group": info["group"], "group_label": GROUP_LABELS[info["group"]],
             "nullable": bool(info.get("no_history")), "derived": bool(info.get("derived"))}
     if kind in ("int", "bool"):
@@ -156,3 +163,20 @@ def run_prediction(model, record, no_history, ctx, graph=None, client=None, expl
         out["explanation"] = {"model": None, "prompt": out["prompt"], "result": None, "text": out["fallback"],
                               "fallback": True, "user_message": "API connection error"}
     return out
+
+
+def finish_label(ctx):
+    """The actual finish as it fits the card: "P3", the official outcome alone ("Retired", "Disqualified", ...; the
+    reason and the rank are in the help) or "unknown"."""
+    if not ctx.actual_finish:
+        return "unknown"
+    return ctx.actual_finish.split(" (")[0].split(",")[0]
+
+
+def finish_help(ctx):
+    if ctx.actual_finish:
+        detail = f"{ctx.actual_finish}. " if finish_label(ctx) != ctx.actual_finish else ""
+        return detail + "The real result of this race in the data; it does not change when you edit the fields."
+    if ctx.race_id is None:
+        return "No race was chosen, so there is no real result to show."
+    return f"{ctx.driver or 'This driver'} did not take part in the {ctx.race_label} in the data."

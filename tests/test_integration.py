@@ -11,7 +11,8 @@ import pytest
 
 from integration import turnlog
 from integration.chat import ChatSession
-from integration.prediction import current_record, from_prefill, manual_form, run_prediction, widget_spec
+from integration.prediction import (current_record, finish_help, finish_label, from_prefill, manual_form, run_prediction,
+                                    widget_spec)
 from integration.subgraph import edge_table, node_table, to_dot
 from llm.client import LLMResult
 from nlu.pipeline import OUT_OF_SCOPE_MESSAGE
@@ -205,7 +206,7 @@ def test_manual_form_starts_from_typical_values(model):
 def test_widget_spec_comes_from_feature_info_and_the_data_range(model):
     s = widget_spec(model, "drv_age")
     lo, hi = model.valid_range("drv_age")
-    assert s["min"] == lo and s["max"] == hi and s["step"] == 0.1 and "(years)" in s["label"]
+    assert s["min"] == lo and s["max"] == hi and s["step"] == 0.1 and "Unit: years." in s["help"] and "(" not in s["label"]
     assert "Valid range" in s["help"]
     assert widget_spec(model, "drv_champ_pos")["nullable"] and widget_spec(model, "grid_penalty_d")["derived"]
 
@@ -243,3 +244,20 @@ def test_turn_log_writes_one_json_line_per_record(tmp_path):
     turnlog.write({"type": "chat", "message": "two"}, path=str(path))
     recs = read_log(path)
     assert [r["message"] for r in recs] == ["São Paulo", "two"] and recs[0]["v"] is None and "time" in recs[0]
+
+
+def test_actual_finish_card_shows_the_outcome_alone_and_the_reason_for_unknown():
+    from prediction.prefill import RaceContext
+    out = RaceContext(driver="Sergio Pérez", race_id=1, race_label="2024 Monaco Grand Prix",
+                      actual_finish="Retired (Collision), ranked P18")
+    assert finish_label(out) == "Retired"
+    assert finish_help(out).startswith("Retired (Collision), ranked P18.")             # the detail stays in the help
+    dsq = RaceContext(race_id=4, actual_finish="Disqualified, ranked P20")
+    assert finish_label(dsq) == "Disqualified" and finish_help(dsq).startswith("Disqualified, ranked P20.")
+    won = RaceContext(driver="Max Verstappen", race_id=2, race_label="2024 São Paulo Grand Prix", actual_finish="P1")
+    assert finish_label(won) == "P1" and "does not change when you edit" in finish_help(won)
+    absent = RaceContext(driver="Lando Norris", race_id=3, race_label="2015 Abu Dhabi Grand Prix")
+    assert finish_label(absent) == "unknown"
+    assert finish_help(absent) == "Lando Norris did not take part in the 2015 Abu Dhabi Grand Prix in the data."
+    no_race = RaceContext(driver="Lando Norris")
+    assert finish_label(no_race) == "unknown" and finish_help(no_race).startswith("No race was chosen")

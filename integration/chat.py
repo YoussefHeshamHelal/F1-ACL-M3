@@ -87,8 +87,7 @@ class ChatSession:
             if pf is not None:
                 where = f" at the {pf.context.race_label}" if pf.context.race_label else ""
                 entry["text"] = (f"Opening the prediction view for {pf.context.driver}{where}. "
-                                 "Values from your message are shown in black, defaults in gray. "
-                                 "Change any value, then press Predict.")
+                                 "Gray values are defaults; change any value, then press Predict.")
                 record["prefill"] = {"record": pf.record, "source": pf.source, "no_history": sorted(pf.no_history),
                                      "note": pf.note}
             else:

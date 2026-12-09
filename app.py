@@ -7,24 +7,55 @@ The logic lives in integration/ (chat turn, prediction form, subgraph, turn log)
 Shared, read-only objects are loaded once for all sessions (st.cache_resource): the Neo4j connection, the
 saved Milestone 1 model, the race tables and the Groq client. Everything that belongs to one conversation
 is in st.session_state: the chat session (with its entity cache and thread), the two chosen models, the
-prediction form and the last prediction.
+prediction form and the last prediction. Colours, fonts and the light/dark modes are in .streamlit/config.toml.
+
+The two views are two tabs that are both drawn on every run, so switching between them shows content that is
+already on the page. The prediction view is a fragment: editing a field reruns only that view.
 """
 
 import io
+import os
 
 import pandas as pd
 import streamlit as st
 
 from integration import turnlog
 from integration.chat import ChatSession
-from integration.prediction import (SOURCE_CAPTION, current_record, from_prefill, manual_form, prefill_from_slots,
-                                    resync_grid, run_prediction, widget_spec)
+from integration.prediction import (SOURCE_CAPTION, current_record, finish_help, finish_label, from_prefill,
+                                    manual_form, prefill_from_slots, resync_grid, run_prediction, widget_spec)
 from integration.subgraph import edge_table, node_table, to_dot
 from llm.models import DEFAULT_PAIR, EXPLANATION_MODEL, MODEL_IDS
 from prediction.feature_info import FEATURES as INFO, GROUP_LABELS
 from prediction.prefill import prefill
 
-st.set_page_config(page_title="F1 Graph-RAG assistant", page_icon="🏁", layout="wide")
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "logo.svg")
+st.set_page_config(page_title="F1 Assistant", page_icon=LOGO, layout="wide")
+st.logo(LOGO, size="large")
+
+# The layout rules the theme cannot express: no clear (x) button in the number fields (deleting the text still
+# empties a field, so a missing value is still refused), the send button kept beside a message of several lines (so
+# each new line adds one line of height), the chat input at the very bottom of the window (the same small margin below
+# it as above it), the result cards' values scaled to the card width on narrow windows (so the longest actual finish,
+# "Did not qualify", is never cut off), and the example questions centred.
+st.html("""<style>
+[data-testid="stNumberInputClearButton"] { display: none; }
+[data-testid="stChatInput"] > div > div:has(textarea) { flex-direction: row !important; align-items: flex-end; }
+[data-testid="stChatInput"] > div > div:has(textarea) > div:last-child { width: auto !important; flex: 0 0 auto; }
+[data-testid="stBottomBlockContainer"] { padding-bottom: 1rem; }
+[data-testid="stMetric"] { container-type: inline-size; }
+[data-testid="stMetricValue"] { font-size: min(1.9rem, 11cqi) !important; }
+[class*="st-key-examples_"] [data-testid="stButtonGroup"] > div { justify-content: center; }
+</style>""")
+
+VIEWS = ["Chat", "Prediction"]
+FIELD_COLS = [8, 6, 4, 1, 8, 6, 4]          # label, input, "no history", gap, label, input, "no history"
+USER, ASSISTANT = ":material/person:", LOGO
+EXAMPLES = [
+    "How many points did Carlos Sainz score in 2019?",
+    "Who won the 2019 German Grand Prix?",
+    "How reliable was Williams between 2014 and 2021?",
+    "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th",
+]
 
 
 # ================================================================================ shared resources
@@ -70,6 +101,8 @@ ss.setdefault("form", None)
 ss.setdefault("pred", None)
 if ss.get("switch_to"):                       # set by the chat for a podium_prediction message
     ss.view = ss.pop("switch_to")
+if ss.view not in VIEWS:
+    ss.view = "Chat"
 
 
 def field_key(f):
@@ -95,68 +128,78 @@ def md(text):
     return (text or "").replace("$", "\\$")
 
 
+def badge(text):
+    """A value as a gray Markdown badge (square brackets would end it)."""
+    return ":gray-badge[" + str(text).replace("[", "(").replace("]", ")") + "]"
+
+
 # ================================================================================ sidebar
 with st.sidebar:
-    st.title("🏁 F1 Graph-RAG assistant")
-    st.radio("View", ["Chat", "Prediction"], key="view", horizontal=True)
-
-    st.subheader("Language models")
-    st.selectbox("Model A", MODEL_IDS, key="model_a")
+    st.title("F1 Assistant", anchor=False)
+    st.tabs(VIEWS, key="view", on_change="rerun")
+    st.selectbox("Model A", MODEL_IDS, key="model_a", filter_mode=None)
     options_b = [m for m in MODEL_IDS if m != ss.model_a]
     if ss.model_b not in options_b:
         ss.model_b = DEFAULT_PAIR[1] if DEFAULT_PAIR[1] in options_b else options_b[0]
-    st.selectbox("Model B", options_b, key="model_b")
-    st.caption("Both models answer every question from the same retrieved rows.")
-
-    st.subheader("Entity cache")
+    st.selectbox("Model B", options_b, key="model_b", filter_mode=None)
+    st.button("New conversation", on_click=new_conversation, width="stretch")
+    st.markdown("**Entity cache**", help="The entities of the last answered question. A follow-up such as "
+                                         "\"And in 2020?\" keeps them and replaces only the one it names.")
     cache = ss.chat.cache()
     shown = {k: v for k, v in cache.items() if v is not None}
     if shown:
         st.dataframe(pd.DataFrame([{"slot": k, "value": str(v)} for k, v in shown.items()]),
-                     hide_index=True, width="stretch", key="cache_table")
-    else:
-        st.caption("Empty: no question answered yet.")
-    st.caption("A follow-up such as \"And in 2020?\" keeps these entities and replaces only the one it names.")
-    st.button("New conversation", on_click=new_conversation, width="stretch")
-    st.caption("Turn log: " + turnlog.display_path())
+                     hide_index=True, width="stretch", key="cache_table",
+                     alt="The entities of the last answered question, reused by a follow-up")
+    # Every dropdown list (models, season, race, driver) also closes when its field is clicked again, not only its
+    # arrow. Fixed code, no user input; the listener is added once per page.
+    st.html("""<script>
+if (!window.__f1DropdownToggle) {
+  window.__f1DropdownToggle = true;
+  document.addEventListener("pointerdown", (e) => {
+    const field = e.target.closest && e.target.closest('input[role="combobox"]');
+    if (!field || field.getAttribute("aria-expanded") !== "true") return;
+    const arrow = field.parentElement.querySelector('button[aria-haspopup="listbox"]');
+    if (!arrow) return;
+    e.preventDefault();
+    e.stopPropagation();
+    arrow.click();
+  }, true);
+}
+</script>""", unsafe_allow_javascript=True)
 
 
 # ================================================================================ chat view
 def render_trace(trace, idx):
-    st.markdown(f"**Intent:** `{trace['intent']}`")
-    ents = trace["entities"]
-    if ents:
-        st.dataframe(pd.DataFrame([{"entity": k, "value": str(v)} for k, v in ents.items()]), hide_index=True,
-                     key=f"ents_{idx}")
-    notes = []
-    if trace.get("followup"):
-        notes.append("Follow-up: the entities it did not name were taken from the entity cache.")
-    if trace.get("clarified"):
-        notes.append(f"Answer to a clarifying question; the question answered is: \"{trace['question']}\"")
-    notes.extend(trace.get("notes") or [])
-    for n in notes:
-        st.caption(n)
+    st.markdown("**Intent** &nbsp;" + badge(trace["intent"]))
+    if trace["entities"]:
+        st.markdown("**Entities** &nbsp;" + " ".join(badge(f"{k}: {v}") for k, v in trace["entities"].items()))
+    many = len(trace["results"]) > 1
     for j, r in enumerate(trace["results"]):
-        st.markdown(f"**Template `{r['template']}`** · {len(r['rows'])} row(s) · {r['ms']:.0f} ms")
-        tabs = (["Subgraph", "Cypher and parameters", "Raw results"] if r["graphical"] and r["subgraph"]
-                else ["Value", "Cypher and parameters", "Raw results"])
-        t_main, t_cypher, t_raw = st.tabs(tabs)
+        if many:
+            st.markdown(f"**`{r['template']}`**")
+        graphical = r["graphical"] and r["subgraph"]
+        t_main, t_cypher, t_raw = st.tabs(["Subgraph" if graphical else "Value", "Cypher and parameters",
+                                           "Raw results"])
         with t_main:
-            if r["graphical"] and r["subgraph"]:
+            if graphical:
                 sg = r["subgraph"]
-                st.graphviz_chart(to_dot(sg), width="stretch")
-                st.markdown("Nodes")
-                st.dataframe(pd.DataFrame(node_table(sg)), hide_index=True, key=f"nodes_{idx}_{j}")
-                st.markdown("Edges")
-                st.dataframe(pd.DataFrame(edge_table(sg)), hide_index=True, key=f"edges_{idx}_{j}")
-                st.markdown("Relationship statements")
+                names = [n["name"] for n in node_table(sg)]
+                st.graphviz_chart(to_dot(sg), width="stretch",
+                                  alt=f"Subgraph behind this answer, {len(names)} nodes: " + ", ".join(names[:6]))
+                st.markdown("**Nodes**")
+                st.dataframe(pd.DataFrame(node_table(sg)), hide_index=True, key=f"nodes_{idx}_{j}",
+                             alt="Nodes of the subgraph with their label and properties")
+                st.markdown("**Edges**")
+                st.dataframe(pd.DataFrame(edge_table(sg)), hide_index=True, key=f"edges_{idx}_{j}",
+                             alt="Edges of the subgraph: from node, relationship type, to node")
+                st.markdown("**Relationship statements**")
                 st.code("\n".join(sg["statements"]), language=None)
             elif r["rows"]:            # not graphical (a count, a maximum, an average): just the values
-                st.dataframe(pd.DataFrame(r["rows"]), hide_index=True, key=f"value_{idx}_{j}")
+                st.dataframe(pd.DataFrame(r["rows"]), hide_index=True, key=f"value_{idx}_{j}",
+                             alt="The value the knowledge graph returned for this question")
             else:
-                st.caption("No rows.")
-            for s in r["scope"]:
-                st.caption("Scope: " + s)
+                st.caption("No rows")
         with t_cypher:
             st.code(r["cypher"], language="cypher")
             st.json(r["params"], expanded=False)
@@ -167,19 +210,12 @@ def render_trace(trace, idx):
 def render_assistant(entry, idx):
     kind = entry["kind"]
     if kind == "answer":
-        cols = st.columns(len(entry["answers"]))
-        for col, a in zip(cols, entry["answers"]):
+        for col, a in zip(st.columns(len(entry["answers"]), border=True), entry["answers"]):
             with col:
-                st.markdown(f"**`{a['model']}`**")
+                st.markdown(badge(a["model"]))
                 if a["user_message"]:
                     st.error(a["user_message"])
                 st.markdown(md(a["text"]))
-                if a["latency_s"] is not None and not a["fallback"]:
-                    st.caption(f"{a['latency_s']:.2f} s · {a['input_tokens']} tokens in · "
-                               f"{a['output_tokens']} tokens out")
-    elif kind == "clarify":
-        st.markdown(md(entry["text"]))
-        st.caption("Clarifying question: your next message is read as the answer.")
     else:
         st.markdown(md(entry["text"]))
     if kind == "prediction" and entry.get("prefill") is not None:
@@ -195,30 +231,38 @@ def open_prediction(entry):
     ss.view = "Prediction"
 
 
-def chat_view():
-    st.header("Chat")
-    st.caption("Ask about Formula 1 results 1950-2024: drivers, teams, reliability, head-to-head, races, circuits, "
-               "qualifying, pit stops and seasons. Or ask for a podium prediction, for example "
-               "\"Predict Norris at the 2024 Miami Grand Prix\".")
-    for idx, m in enumerate(ss.chat.messages):
-        with st.chat_message(m["role"]):
+def chat_view(text):
+    examples_key = f"examples_{ss.chat.id}"
+    history = st.container()
+    if text is None and not ss.chat.messages and ss.get(examples_key):
+        text = ss[examples_key]                 # a clicked example is sent like a typed question
+    with history:
+        if not ss.chat.messages and text is None:
+            st.space(150)
+            with st.container(horizontal_alignment="center", gap="small"):
+                st.image(LOGO, width=64)
+                st.title("Ask about Formula 1", anchor=False, text_alignment="center")
+                st.space("small")
+                st.pills("Examples", EXAMPLES, label_visibility="collapsed", key=examples_key)
+        for idx, m in enumerate(ss.chat.messages):
             if m["role"] == "user":
-                st.markdown(md(m["text"]))
+                with st.chat_message("user", avatar=USER):
+                    st.markdown(md(m["text"]))
             else:
-                render_assistant(m, idx)
-    text = st.chat_input("Ask a question")
-    if text:
-        with st.chat_message("user"):
-            st.markdown(md(text))
-        with st.chat_message("assistant"):
-            with st.spinner("Thinking ..."):
-                model, info = load_model(), load_info()
-                entry = ss.chat.handle(text, graph_or_none(), load_client(), [ss.model_a, ss.model_b],
-                                       prefill_fn=lambda slots: prefill_from_slots(model, info, slots))
-        if entry["kind"] == "prediction" and entry.get("prefill") is not None:
-            load_form(from_prefill(entry["prefill"]))
-            ss.switch_to = "Prediction"
-        st.rerun()          # redraw the thread and the entity cache in the sidebar
+                with st.chat_message("assistant", avatar=ASSISTANT):
+                    render_assistant(m, idx)
+        if text:
+            with st.chat_message("user", avatar=USER):
+                st.markdown(md(text))
+            with st.chat_message("assistant", avatar=ASSISTANT):
+                with st.spinner("Thinking ..."):
+                    model, info = load_model(), load_info()
+                    entry = ss.chat.handle(text, graph_or_none(), load_client(), [ss.model_a, ss.model_b],
+                                           prefill_fn=lambda slots: prefill_from_slots(model, info, slots))
+            if entry["kind"] == "prediction" and entry.get("prefill") is not None:
+                load_form(from_prefill(entry["prefill"]))
+                ss.switch_to = "Prediction"
+            st.rerun()          # redraw the thread and the entity cache in the sidebar
 
 
 # ================================================================================ prediction view
@@ -252,112 +296,114 @@ def caption_for(form, f, value):
 
 
 def gray_css(keys):
+    """The brief: defaults "shown in gray". A darker gray on the light theme and a lighter one on the dark theme,
+    both readable and both clearly different from the normal text colour. The only CSS in the app."""
     if not keys:
         return
+    gray = "#8B93A1" if st.context.theme.type == "dark" else "#6B7280"
     rules = []
-    for k in keys:
-        cls = ".st-key-" + k
-        rules.append(f"{cls} input {{ color: #9aa0a6 !important; -webkit-text-fill-color: #9aa0a6 !important; }}")
-        rules.append(f"{cls} label p {{ color: #9aa0a6 !important; }}")
-    st.markdown("<style>" + "\n".join(rules) + "</style>", unsafe_allow_html=True)
+    for f in keys:
+        rules.append(f".st-key-{field_key(f)} input {{ color: {gray} !important; "
+                     f"-webkit-text-fill-color: {gray} !important; }}")
+        rules.append(f".st-key-lbl_{f} p {{ color: {gray} !important; }}")
+    st.html("<style>" + "\n".join(rules) + "</style>")
 
 
 def race_picker():
     info = load_info()
-    with st.expander("Start from a driver and race in the data, or from typical values", key="picker"):
+    with st.container(border=True, key="picker"):
+        st.markdown("**Driver and race**")
         years = sorted(info.races["year"].unique().tolist(), reverse=True)
         c1, c2, c3 = st.columns(3)
-        year = c1.selectbox("Season", years, key="pick_year")
+        year = c1.selectbox("Season", years, key="pick_year", filter_mode=None)
         races = info.races[info.races["year"] == year].sort_values("round")
         race_opts = dict(zip(races["raceId"].tolist(), races["name"].tolist()))
         if ss.get("pick_race") not in race_opts:          # a new season: start from its first race
             ss["pick_race"] = next(iter(race_opts), None)
-        c2.selectbox("Race", list(race_opts), format_func=lambda r: race_opts[r], key="pick_race")
+        c2.selectbox("Race", list(race_opts), format_func=lambda r: race_opts[r], key="pick_race", filter_mode=None)
         res = info.results[info.results["raceId"] == ss.get("pick_race")]
         drivers = {int(d): info.drivers.get(int(d), str(d)) for d in res["driverId"].tolist()}
         if ss.get("pick_driver") not in drivers:          # a new race: start from its first driver
             ss["pick_driver"] = next(iter(drivers), None)
-        c3.selectbox("Driver", list(drivers), format_func=lambda d: drivers[d], key="pick_driver")
+        c3.selectbox("Driver", list(drivers), format_func=lambda d: drivers[d], key="pick_driver", filter_mode=None)
         b1, b2 = st.columns(2)
         b1.button("Fill with this driver's pre-race values", on_click=load_from_data, width="stretch")
         b2.button("Fill every field with typical values", on_click=load_manual, width="stretch")
 
 
+def field_row(model, form, f, values, no_history, cols):
+    """One feature in three columns: label | input | "no history"."""
+    spec = widget_spec(model, f)
+    key = field_key(f)
+    c_label, c_input, c_nh = cols
+    if spec["derived"]:
+        v = current_record(form, {x: ss.get(field_key(x)) for x in model.features}, set()).get(f)
+        ss[key] = None if v is None else int(v)
+        c_input.number_input(spec["label"], value=None, step=1, format="%d", key=key, disabled=True,
+                             label_visibility="collapsed")
+        values[f] = ss[key]
+    elif spec["kind"] == "bool":
+        c_input.checkbox(spec["label"], key=key, label_visibility="collapsed")
+        values[f] = int(bool(ss[key]))
+    else:
+        nh = spec["nullable"] and ss.get(f"nh_{f}", False)
+        # No hard min/max on the widget: Streamlit would silently drop a value outside them, and the brief asks
+        # for a refusal with a clear message. The range is in the help, and PodiumModel.validate refuses anything
+        # outside it at Predict.
+        c_input.number_input(spec["label"], value=None, step=spec["step"], format=spec["format"], key=key,
+                             disabled=nh, placeholder="no history" if nh else "required",
+                             label_visibility="collapsed", on_change=on_grid_change if f == "grid_f" else None)
+        values[f] = ss[key]
+    if spec["nullable"]:
+        c_nh.checkbox("no history", key=f"nh_{f}")
+        if ss.get(f"nh_{f}"):
+            no_history.add(f)
+    source = ("no history: the model uses its missing-value branch" if f in no_history
+              else caption_for(form, f, values[f]))
+    with c_label.container(key=f"lbl_{f}"):
+        st.markdown(spec["label"], help=spec["help"] + f" Source: {source}.")
+    return f not in no_history and form.is_gray(f, values[f])
+
+
+@st.fragment
 def prediction_view():
     model = load_model()
-    st.header("Podium prediction")
     if ss.form is None:
         load_form(manual_form(model))
     form = ss.form
-    # Streamlit forgets a widget's value when the widget was not drawn (the chat view was shown), so the
-    # values are kept in the FormState and put back into the widgets here.
-    for f, v in form.record.items():
+    for f, v in form.record.items():          # put the kept values back into widgets that lost them
         if field_key(f) not in ss:
             ss[field_key(f)] = bool(v) if INFO[f]["kind"] == "bool" and v is not None else v
         if INFO[f].get("no_history") and f"nh_{f}" not in ss:
             ss[f"nh_{f}"] = f in form.no_history
-    race_picker()
 
     ctx = form.context
-    head = [f"**Driver:** {ctx.driver}"] if ctx.driver_id else ["**Driver:** not chosen (manual entry)"]
-    if ctx.race_label:
-        head.append(f"**Race:** {ctx.race_label}")
-    if ctx.constructor:
-        head.append(f"**Team:** {ctx.constructor}")
-    if ctx.circuit:
-        head.append(f"**Circuit:** {ctx.circuit}")
-    st.markdown(" · ".join(head))
-    st.caption(form.note + " Gray = a default you did not supply; black = your value. Every field can be "
-               "changed. Hover over ⓘ for the definition and the valid range.")
+    who = " · ".join(x for x in (ctx.driver if ctx.driver_id else None, ctx.race_label, ctx.constructor) if x)
+    st.markdown(f"**{who}**" if who else "**Manual entry**",
+                help="Gray values are defaults you did not supply; every value can be changed. Hover over a "
+                     "field's ⓘ for its definition, unit, valid range and source.")
+    race_picker()
 
     values, no_history, gray = {}, set(), []
     groups = {}
     for f in model.features:
         groups.setdefault(INFO[f]["group"], []).append(f)
     for g, feats in groups.items():
-        st.markdown(f"##### {GROUP_LABELS[g]}")
-        cols = st.columns(3)
-        for i, f in enumerate(feats):
-            spec = widget_spec(model, f)
-            key = field_key(f)
-            with cols[i % 3]:
-                if spec["derived"]:
-                    v = current_record(form, {x: ss.get(field_key(x)) for x in model.features}, set()).get(f)
-                    ss[key] = None if v is None else int(v)
-                    st.number_input(spec["label"], value=None, step=1, format="%d", key=key, help=spec["help"],
-                                    disabled=True)
-                    values[f] = ss[key]
-                elif spec["kind"] == "bool":
-                    st.checkbox(spec["label"], key=key, help=spec["help"])
-                    values[f] = int(bool(ss[key]))
-                else:
-                    nh = spec["nullable"] and ss.get(f"nh_{f}", False)
-                    # No hard min/max on the widget: Streamlit would silently drop a value outside them, and
-                    # the brief asks for a refusal with a clear message. The range is shown under the field and
-                    # in its help, and PodiumModel.validate refuses anything outside it at Predict.
-                    st.number_input(spec["label"], value=None,
-                                    step=spec["step"], format=spec["format"], key=key, help=spec["help"],
-                                    disabled=nh, placeholder="no history" if nh else "required",
-                                    on_change=on_grid_change if f == "grid_f" else None)
-                    values[f] = ss[key]
-                if spec["nullable"]:
-                    st.checkbox("no history", key=f"nh_{f}", help=INFO[f]["no_history"])
-                    if ss.get(f"nh_{f}"):
-                        no_history.add(f)
-                if f in no_history:
-                    st.caption("no history: the model uses its missing-value branch")
-                else:
-                    st.caption(caption_for(form, f, values[f]))
-                if spec["kind"] != "bool" and not spec["derived"]:
-                    st.caption(f"valid range {spec['min']:g} to {spec['max']:g}")
-                if f not in no_history and form.is_gray(f, values[f]):
-                    gray.append(key)
+        with st.container(border=True):
+            st.markdown(f"**{GROUP_LABELS[g]}**")
+            # Two fields per row, all six columns in one row, so both inputs sit on the same line even when one
+            # label wraps.
+            for i in range(0, len(feats), 2):
+                cols = st.columns(FIELD_COLS, vertical_alignment="center", gap="small")
+                for j, f in enumerate(feats[i:i + 2]):
+                    if field_row(model, form, f, values, no_history, cols[4 * j:4 * j + 3]):
+                        gray.append(f)
     gray_css(gray)
     form.record, form.no_history = dict(values), set(no_history)
 
     record = current_record(form, values, no_history)
     if st.button("Predict", type="primary", width="stretch"):
-        with st.spinner("Scoring the row, computing SHAP and LIME, and writing the explanation ..."):
+        with st.spinner("Scoring and explaining ..."):
             out = run_prediction(model, record, no_history, ctx, graph=graph_or_none(), client=load_client(),
                                  explain_model=EXPLANATION_MODEL)
         ss.pred = package_prediction(model, out, record, no_history, form)
@@ -412,54 +458,56 @@ def show_prediction(p, record, no_history):
     if p["record"] != record or p["no_history"] != no_history:
         st.info("The form has changed since this result. Press Predict again to score the new values.")
     if "errors" in p:
-        st.error("The values were refused, so no probability was computed:\n\n"
-                 + "\n".join(f"- {e}" for e in p["errors"]))
+        st.error("\n".join(f"- {e}" for e in p["errors"]), title="Refused, no probability computed")
         return
     pred, ctx = p["prediction"], p["context"]
+    rule = f"Podium when the probability is at least the Milestone 1 threshold {pred.threshold:.4f}."
     c1, c2, c3 = st.columns(3)
-    c1.metric("Podium probability", f"{pred.probability:.1%}")
-    c2.metric("Predicted class", "Podium" if pred.podium else "No podium",
-              help=f"Podium when the probability is at least the Milestone 1 threshold {pred.threshold:.4f}.")
-    if ctx.actual_finish:
-        c3.metric("Actual finish", ctx.actual_finish, help="The real result of this race in the data "
-                                                           "(it does not change when you edit the fields).")
-    else:
-        c3.metric("Actual finish", "unknown", help="This race is not in the data (1950-2024).")
+    c1.metric("Podium probability", f"{pred.probability:.1%}", border=True, help=rule)
+    c2.metric("Predicted class", "Podium" if pred.podium else "No podium", border=True, help=rule)
+    c3.metric("Actual finish", finish_label(ctx), border=True, help=finish_help(ctx))
     for w in pred.warnings:
         st.warning(w)
 
-    left, right = st.columns([1.15, 1])
+    left, right = st.columns(2, border=True)
     with left:
-        st.markdown("**Local explanation (SHAP): what moved the estimate for this row**")
-        st.image(p["shap_png"], width="stretch")
+        st.markdown("**Local explanation (SHAP)**")
+        top = ", ".join(INFO[f]["label"] if f in INFO else f for f, _, _ in p["contributions"][:3])
+        st.image(p["shap_png"], width="stretch",
+                 alt=f"SHAP contributions that move the podium estimate to {pred.probability:.1%}; "
+                     f"the largest come from {top}")
     with right:
         exp = p["explanation"]
-        st.markdown(f"**Explanation** · `{exp['model'] or EXPLANATION_MODEL}`")
+        st.markdown("**Explanation** &nbsp;" + badge(exp["model"] or EXPLANATION_MODEL))
         if exp["user_message"]:
             st.error(exp["user_message"])
         st.markdown(md(exp["text"]))
-        st.caption("A contribution shows what the model relies on, not a cause of the result.")
-    with st.expander("LIME explanation (second view, Milestone 1 setup)", key="lime_exp"):
+    with st.expander("Details: LIME, graph facts and the explanation prompt", key="details_exp"):
         if p["lime_png"]:
-            st.image(p["lime_png"], width="stretch")
-        st.dataframe(pd.DataFrame(p["lime"], columns=["rule", "weight"]), hide_index=True, key="lime_table")
-    with st.expander("Pre-race facts from the knowledge graph (races before this one only)", key="facts_exp"):
+            st.image(p["lime_png"], width="stretch",
+                     alt="LIME rules and their weights for this row, the second local explanation")
+        st.dataframe(pd.DataFrame(p["lime"], columns=["rule", "weight"]), hide_index=True, key="lime_table",
+                     alt="LIME rules and weights")
         if p["graph_error"]:
             st.caption("The knowledge graph could not be reached, so no graph facts were used.")
-        if not p["graph_facts"]:
-            st.caption("No graph facts for this row (no driver and race chosen, or a race not in the data).")
         for k, gf in enumerate(p["graph_facts"]):
-            st.markdown(f"**`{gf['template']}`**")
+            st.markdown(f"**`{gf['template']}`** (races before this one only)")
             st.code(gf["cypher"], language="cypher")
             st.json(gf["params"], expanded=False)
-            st.dataframe(pd.DataFrame(gf["rows"]), hide_index=True, key=f"fact_{k}")
-    with st.expander("Explanation prompt", key="prompt_exp"):
+            st.dataframe(pd.DataFrame(gf["rows"]), hide_index=True, key=f"fact_{k}",
+                         alt=f"Rows returned by {gf['template']}")
         st.code(p["prompt"]["system"], language=None, wrap_lines=True)
         st.code(p["prompt"]["user"], language="json", wrap_lines=True)
 
 
 # ================================================================================ main
-if ss.view == "Chat":
-    chat_view()
-else:
+# Both views are drawn on every run, so a switch in the sidebar shows the other view at once and neither loses its
+# content; the view not chosen is hidden.
+# The chat input sits at the bottom of the window (outside the views), and is hidden with the chat view.
+st.html("<style>.st-key-pane_" + ("pred" if ss.view == "Chat" else "chat") + " { display: none; }"
+        + ("" if ss.view == "Chat" else ' [data-testid="stBottom"] { display: none; }') + "</style>")
+text = st.chat_input("Ask a question", submit_mode="disable")
+with st.container(key="pane_chat"):
+    chat_view(text)
+with st.container(key="pane_pred"):
     prediction_view()
