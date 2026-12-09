@@ -359,6 +359,26 @@ are filled in by hand."
   flags, and the agreement between the raters (exact, within one point, quadratic-weighted kappa) in
   `qualitative_summary.md`.
 
+**Results** (`eval/results/llm/run2/qualitative_summary.md`; 176 answers, every row scored by both raters):
+
+| Model | Fluency, rater 1 | Fluency, rater 2 | Fluency, mean | Causal: rater 1 / rater 2 | Same score | Within 1 point | Weighted kappa |
+|---|---|---|---|---|---|---|---|
+| gpt-oss-120b | 4.61 | 4.68 | 4.65 | 0 / 0 | 0.80 | 1.00 | 0.628 |
+| gpt-oss-20b | 4.55 | 4.41 | 4.48 | 0 / 0 | 0.50 | 1.00 | 0.097 |
+| qwen3.8-27b | 4.95 | 4.91 | **4.93** | 1 / 0 | 0.95 | 1.00 | 0.738 |
+| allam-2-7b | 2.57 | 2.66 | 2.61 | 1 / 1 | 0.86 | 1.00 | 0.895 |
+
+* Over all 176 answers the raters agree closely: quadratic-weighted kappa **0.904**, the same score for 137,
+  and never more than one point apart.
+* qwen3.8-27b reads most naturally, the two gpt-oss models are close behind, and ALLaM is far lower: all 20
+  answers scored 1 or 2 by Rater 1 are ALLaM's.
+* gpt-oss-20b's low kappa is not disagreement: almost all its scores are 4 or 5, so the raters differ only
+  between those two, and kappa is unstable when nearly every score falls in two neighbouring values.
+* Causal language was flagged twice, and never by both raters for a deployed setting: Rater 1 flagged one
+  qwen podium explanation (item 39, Doohan); both raters flagged one ALLaM answer to an out-of-scope probe
+  (item 44), which also invents a fact ("best finish was 1st place, achieved 11 times"). The automatic
+  pre-flag found no causal wording in the deployed explanations either (section 8).
+
 ## 12. Decisions taken in Part C
 
 | # | Decision | What the brief says | Why |

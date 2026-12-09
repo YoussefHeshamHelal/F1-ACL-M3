@@ -76,7 +76,9 @@ def main(argv=None):
              "causal rater 2 | same fluency | within 1 point | weighted kappa | same causal flag |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     all_a, all_b = [], []
-    for model, d in per.items():
+    from llm.models import MODEL_IDS
+    order = {m: i for i, m in enumerate(MODEL_IDS)}
+    for model, d in sorted(per.items(), key=lambda kv: order.get(kv[0], len(order))):
         n = len(d["f1"])
         all_a += d["f1"]
         all_b += d["f2"]
