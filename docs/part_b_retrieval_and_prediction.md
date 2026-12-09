@@ -82,7 +82,7 @@ Definitions (`retrieval/definitions.py`, all from Milestone 1):
 | Term | Rule |
 |---|---|
 | Start | every result except "Did not prequalify", "Did not qualify", "107% Rule", and grid 0 with "Withdrew" or "Excluded" (M1 §2.6) |
-| Classified | status "Finished" or "+N Lap(s)" (M1 §2.5, M2 query 2) |
+| Classified (reliability figures) | status "Finished" or "+N Lap(s)" (M1 §2.5, M2 query 2). This status rule is what "classified" means in the reliability templates. The prediction view's actual-finish card uses the official classification instead: a number in `positionText` is a classified finish; a letter means retired (R), disqualified (D), excluded (E), withdrawn (W), did not qualify (F) or not classified (N) (M1 §1.4; `prediction/prefill.py`, `finish_text`) |
 | Mechanical failure | the 74 statuses of M1 `STATUS_GROUPS['mechanical']` |
 | Win / podium / pole | positionOrder = 1 / positionOrder ≤ 3 / grid = 1 (M1 §3.1, §8.1) |
 | Points | Grand Prix points on the Result nodes (sprints are not in the graph) |
@@ -148,7 +148,7 @@ The rerun reproduces the notebook:
 * When the grid slot changes, the two features Milestone 1 derives from it (`circuit_grid_prior` and
   `strong_cars_ahead`) are re-read from the same race's rows. The record therefore stays exactly as
   Milestone 1 would have built it. This was checked on 300 real rows: re-syncing changes nothing.
-* The actual finish is shown when the race is in the data.
+* The actual finish is shown when the race is in the data, as the official classification from `positionText` (M1 §1.4).
 
 **Manual form** (`prediction/feature_info.py`). Each of the 38 features has:
 
