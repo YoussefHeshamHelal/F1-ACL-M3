@@ -113,7 +113,7 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 2. **The form was reset after visiting the chat.** Streamlit discards the state of widgets that were not drawn.
    The values are now kept in the session's `FormState` and restored (decision 11).
 3. **Three predictions within a few seconds exceeded the free plan's per-minute token limit.** qwen3.8-27b allows
-   7,000 input tokens a minute on the free plan, and one explanation prompt is about 2,600 tokens. The app behaved
+   8,000 input tokens a minute on the free plan, and one explanation prompt is about 2,600 tokens. The app behaved
    as the brief requires (only "API connection error" and Part B's fallback text), but the scripted check now
    presses Predict a minute apart, as a person would. In normal use this does not happen; see limitations.
 4. **An organisation id appeared in a logged API error text.** The log now replaces it with `org_[redacted]`, and
@@ -139,8 +139,9 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
    classified. The card now follows §1.4 (`prediction/prefill.py`, `finish_text`). The podium flag (`positionOrder` ≤ 3,
    the Milestone 1 target) is unchanged, and so is the reliability template. The committed explanation cases
    (`eval/results/explanation_cases.json`) were recorded before the change: case E08 (Senna, 1988 Italian GP, 49 of 51
-   laps) reads "Not classified (Collision), ranked P10" there; it is now "P10". The actual finish is not part of the
-   explanation prompt, so the explanations and their scores are not affected.
+   laps) reads "Not classified (Collision), ranked P10" there; it is now "P10". Case E06 (Pérez, 2024 Monaco GP) reads
+   "Not classified (Collision), ranked P18"; it is now "Retired (Collision), ranked P18". The actual finish is not part
+   of the explanation prompt, so the explanations and their scores are not affected.
 11. **Long outcomes were cut off on narrow windows.** "Did not qualify" did not fit the result card below about 1,280
    px. The card values now scale with the card's width (full size on wider windows), so every outcome fits.
 

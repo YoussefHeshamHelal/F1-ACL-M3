@@ -40,7 +40,7 @@ sent = []
 
 def say(at, text):
     """Send a chat message. Messages are 7 s apart, as a person would type them: on the free plan qwen3.8-27b
-    takes 7,000 input tokens a minute and each answered question sends it about 650."""
+    takes 8,000 input tokens a minute and each answered question sends it about 650."""
     import time
     time.sleep(7)
     sent.append(text)
@@ -376,7 +376,7 @@ _last_scored = [0.0]
 
 def predict(at, paced=True):
     """Press Predict. Scored predictions are a minute apart, as a person would press them: the free plan
-    allows qwen3.8-27b 7,000 input tokens a minute and one explanation prompt is about 2,600 tokens."""
+    allows qwen3.8-27b 8,000 input tokens a minute and one explanation prompt is about 2,600 tokens."""
     import time
     if paced:
         wait = 60 - (time.time() - _last_scored[0])
