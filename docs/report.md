@@ -31,12 +31,12 @@
 *Every number in this report comes from the result files under `eval/results/`.* Milestone 1 figures are
 quoted from the Milestone 1 report. Detail for each part is in the four write-ups linked below.
 
-| Member | Part (brief's task allocation) | Write-up |
+| Part | Brief sections | Write-up |
 |---|---|---|
-| Member 1 | Intent classification and entity extraction (sections 1.a, 1.b) | [Part A](part_a_intent_and_entities.md) |
-| Member 2 | Graph retrieval, podium prediction and explanation, QA test set, error analysis (sections 2, 4) | [Part B](part_b_retrieval_and_prediction.md) |
-| Member 3 | LLM layer: prompt, model comparison, zero-shot vs few-shot, metrics, before-and-after (section 3) | [Part C](part_c_llm_layer.md) |
-| Member 4 | Session state and integration: cache, clarifications, log, trace, Streamlit app (section 5) | [Part D](part_d_app_and_integration.md) |
+| A · Intent classification and entity extraction | 1.a, 1.b | [Part A](part_a_intent_and_entities.md) |
+| B · Graph retrieval, podium prediction and explanation, QA test set, error analysis | 2, 4 | [Part B](part_b_retrieval_and_prediction.md) |
+| C · Language-model layer: prompt, model comparison, zero-shot vs few-shot, metrics, before-and-after | 3 | [Part C](part_c_llm_layer.md) |
+| D · Session state and integration: cache, clarifications, log, trace, Streamlit app | 5 | [Part D](part_d_app_and_integration.md) |
 
 *DMET904 / CSEN 903 Advanced Computer Lab · German University in Cairo · Winter 2026 · 10 December 2026*
 
@@ -124,7 +124,10 @@ of the brief's table is covered. The result is the first row returned by the tem
   and Driver-Result-Race-Result-Driver in `head_to_head`).
 * **More than one entity:** `head_to_head` (two drivers, team, seasons), `driver_performance` (driver,
   circuit, seasons), `race_result` (race, driver), `pit_stops` (race or season, driver or team).
-* **New relative to Milestone 2:** 7 of the 11 intents.
+* **New relative to Milestone 2:** 6 of the 9 knowledge-graph intents are new relative to the five Milestone 2
+  queries (7 of 11 with podium prediction); the brief requires 6. New: `constructor_season_stats`,
+  `race_result`, `circuit_facts`, `qualifying_grid`, `pit_stops`, `season_history`; generalised from a
+  Milestone 2 query: `driver_performance`, `constructor_reliability`, `head_to_head`.
 * **Four different questions per intent:** `eval/qa_test_set.csv` (62 items; categories: 36 standard,
   10 ambiguous, 5 out of scope, 4 follow-ups, 4 prediction, 3 empty results).
 
@@ -166,12 +169,175 @@ mix up who a statistic is about: a driver, a team or the whole season.*
 | **Deploy the rule-based classifier** | Higher test accuracy (0.986 vs 0.843), by the rule fixed in advance. It never asked to rephrase, needs no model in memory and every decision has a readable reason. |
 | Embedding classifier: minimum score and margin, out of scope never by similarity alone | Brief 1.a. Below the minimum or margin it asks to rephrase; "out of scope" also needs the domain check to find no F1 entity or word. |
 | MiniLM (all-MiniLM-L6-v2, ONNX) | Trained for sentence similarity, small, runs locally with no API call per message, deterministic. |
-| The test set was run twice; both runs are kept | The phrasing audit (section 8) rephrased three embedding examples; the embedding score fell from 0.857 to 0.843, the rule-based score did not change. Run 1 is in `eval/results/test_run1_before_phrasing_fix/`. |
+| Entities are masked before classification ([DRIVER], [TEAM], [YEAR] ...) | "Podiums for Leclerc" and "podiums for Ferrari" belong to different intents and differ only in the entity's type; masking gives both classifiers exactly that. |
+| The test set was run twice; both runs are kept | The phrasing audit (section 12) rephrased three embedding examples; the embedding score fell from 0.857 to 0.843, the rule-based score did not change. Run 1 is in `eval/results/test_run1_before_phrasing_fix/`. |
 
-* **Honest note:** the same person wrote the test questions and the rules, so 0.986 is likely optimistic
-  for phrasings nobody anticipated. The rule-based classifier was frozen in git after its first test run.
+* **Honest notes:** the same person wrote the test questions and the rules, so 0.986 is likely optimistic
+  for phrasings nobody anticipated. A dry run of the evaluation code printed the rule-based test score once
+  before the official run; the classifier was frozen in git immediately and never changed.
+* Detail: [Part A §4–6 and §9](part_a_intent_and_entities.md).
 
-## 4. Language-model comparison
+## 4. Entity extraction and the entity cache
+
+The lookup lists are built from the same CSVs as the knowledge graph, so every recognised name maps to a node
+id in the graph (`nlu/gazetteer.py`).
+
+| Entity | Accepted forms | When the assistant asks |
+|---|---|---|
+| Driver | full name, surname, accents optional ("Hulkenberg"), a few nicknames ("Checo") | a surname shared by several drivers, listing the candidates with their years (drivers of the asked season first) |
+| Constructor | name, short names and compact aliases ("redbull", "mercedes amg", "haas", "vcarb") | "Lotus" fits three teams |
+| Circuit | name, city or location, aliases ("COTA", "Interlagos", "Monza") | a location shared by two circuits ("Barcelona") |
+| Country | circuit country, aliases ("United States", "Britain"); Milestone 1's `COUNTRY_FIX` | |
+| Race | "2019 German Grand Prix", "German GP", "Germany GP", or circuit + year ("Monaco in 2021") | no year given; two races at one circuit in one year (Silverstone 2020) |
+| Season | "2019", "between 2014 and 2021", "2014–2021", "from 2016 to 2020", "before 2020", "since 2010", "the 1990s" | |
+
+**Entity cache rules** (the cache holds the entities of the last answered question):
+* **Follow-up** (no new intent named): keeps every cached slot and replaces only the ones the message names.
+* **New question:** takes only its *missing required* slots from the cache (never a race, if it names its own
+  Grand Prix or circuit); its slots then **replace** the cache.
+* **Out-of-scope question:** leaves the cache untouched.
+* **"he" / "his"** means the cached driver; after a question with no driver ("Who won the 2019 German Grand
+  Prix?") the assistant asks "Which driver do you mean?".
+
+| Brief example (1.b) | What the app does (`eval/check_app.py`) |
+|---|---|
+| "And in 2020?" keeps the driver or team and replaces the season | "How many points did Carlos Sainz score in 2019?" → "And in 2020?": the cache shows Carlos Sainz, 2020 (Figure 6) |
+| "What about Norris?" keeps the season and replaces the driver | the cache becomes Lando Norris, 2020 |
+| An out-of-domain question does not clear the cache | "What is the capital of France?" and a tyre question get the refusal; the cache is unchanged (Figure 7) |
+| "2021?" and "How many points did he score in 2019?" reuse the cached driver | after the refusals, "he" → Lando Norris, 2019; after "How many points did Lewis Hamilton score in 2019?", "2021?" → Lewis Hamilton, 2021 (and nothing else) |
+
+| Decision | Justification |
+|---|---|
+| **A shared surname always asks**, even "Hamilton" in the brief's own example | "If ... a name matches more than one driver (e.g. 'Schumacher'), ask the user instead of guessing." Duncan Hamilton (1951–1953) is in the data, so picking Lewis would be a guess. |
+| **Everyday-word surnames never match alone** ("Driver", "Speed", "May", "George", "Lewis"); "Hunt", "Hill", "Moss" only when capitalised mid-sentence | Otherwise "Who was the fastest driver in May?" finds Paddy Driver and Michael May. The full name still works ("Scott Speed"). The lists come from checking every surname against an English dictionary. |
+| **Team or driver with the same name** ("Prost", "Williams", "McLaren"): decided by the season, otherwise by what the intent needs | When the season shows only one of them raced then, that is evidence, not a guess ("Prost in 1988" = Alain Prost; the Prost team started in 1997). A team question has no driver slot. The decision is shown in the trace. |
+| **Renamed teams** are explained with Milestone 1's team lineage and asked: "Alpine in 2015" → "In 2015 the same team raced as Lotus F1. Use Lotus F1 instead?" | The graph keeps one node per team name (Milestone 2), so "Alpine 2015" has no data. Using the lineage (M1 §2.10) only to *ask* keeps both milestones' rules. |
+| **Follow-ups keep the cached intent**; switching to a team after a driver question ("What about Ferrari?") asks "(yes / no)" | "A follow-up that does not name a new intent keeps the cached intent." Asking keeps that rule and still gives the team answer on "yes". |
+| **A new question takes only its missing required slots** from the cache | Inheriting everything would add a stale driver to "Who won the 2021 Monaco GP?". Pronouns still use the cached driver. |
+| **Optional entities** are answered for all data instead of asking ("How many wins does Ferrari have?" = all seasons) | "If a required entity is missing ... ask"; which entities a template requires is the design's choice. The answer states the scope. Reliability needs a period: one figure across 75 years mixes eras. |
+| **Circuit + year** becomes that race; Silverstone 2020 (two races) asks; Brazilian → São Paulo and Mexican → Mexico City renames are followed with a note | Races are identified "by Grand Prix name and year"; "Monaco in 2021" names exactly one race in the data. |
+
+* Detail: [Part A §3 and §9 (decisions 2–7, 11, 12)](part_a_intent_and_entities.md).
+
+## 5. Cypher templates
+
+The 25 templates are in `retrieval/templates.py`; `retrieval/router.py` chooses which ones run (the intent picks
+the family, the extracted entities pick the member: a race gives `race_grid`, a driver `driver_qualifying`, a
+season only `pole_ranking`).
+
+| Decision | Justification |
+|---|---|
+| **Parameters only** (`$driver`, `$circuit`, `$season_start`, ...); no user text in a Cypher string | Brief section 2: each template "uses the extracted entities as parameters". A test checks that every `$parameter` is declared and that no template contains a write clause. |
+| **Milestone 2 directions**, for example `(Result)-[:FOR_RACE]->(Race)`, `(Race)-[:IN_SEASON]->(Season)` | The schema is unchanged (51,113 nodes, 163,510 relationships); a test rejects any reversed direction. |
+| **Named columns; every template ends with a LIMIT or an aggregation** | A small context for the model. An aggregation keeps a grouping key, so no match gives no rows rather than a row of zeros; `team_changes` returns one row with a count, because "nobody changed teams" (2023 to 2024) is a real answer. |
+| **No rows → "The knowledge graph has no data for that question."**, no model call; every template carries **scope notes** (for example "Pit-stop data exists from the 2011 season") | "If the query returns no rows, say that the knowledge graph has no data ... Do not ask the language model to fill the gap." The scope notes give the answer's scope sentence a source. |
+| **Subgraph queries for graphical results** (`driver_race`, `race_classification`, `race_grid`, `pit_race_stops`); aggregates are shown as values | The trace draws the nodes and relationships of the top rows with a node table, an edge table and statements such as `(Result)-[:BY_DRIVER]->(Driver)`; "If they are not graphical ... just return the value." |
+
+**Definitions** (`retrieval/definitions.py`, all from Milestone 1, so the chat and the model agree):
+
+| Term | Rule |
+|---|---|
+| Start | every result except "Did not prequalify", "Did not qualify", "107% Rule", and grid 0 with "Withdrew" or "Excluded" (M1 §2.6) |
+| Classified (reliability figures) | status "Finished" or "+N Lap(s)" (M1 §2.5, M2 query 2); the actual-finish card uses the official classification from `positionText` (M1 §1.4, section 12.1) |
+| Mechanical failure | the 74 statuses of M1 `STATUS_GROUPS['mechanical']` |
+| Win / podium / pole | positionOrder = 1 / positionOrder ≤ 3 / grid = 1 (M1 §3.1, §8.1) |
+| Points | Grand Prix points on the Result nodes (sprints are not in the graph) |
+| Team change | the team a driver drove for most often in each season; renames in the M1 lineage (Renault to Alpine) are not changes |
+
+* **Template checks:** `python -m eval.check_templates` runs 61 template calls from 44 cases on Neo4j and
+  compares every row with an independent pandas computation on the CSVs: **61/61 identical, all 25 templates
+  covered, graph unchanged**. The first run found 2 differences, both exact ties: Pérez and Verstappen each
+  had a 14.113 s stop at the 2022 Dutch GP, and the two systems ordered them differently. Every "fastest"
+  list now breaks ties by driver name and lap.
+* Detail: [Part B §2](part_b_retrieval_and_prediction.md).
+
+## 6. The prediction path
+
+**The saved Milestone 1 model.** The Milestone 1 notebook trained the model but did not save it, so an
+**export section** (section 10) was added to `milestone1/f1-acl.ipynb` and the notebook was run top to bottom
+with the Milestone 1 package versions (scikit-learn 1.9.1, shap 0.51.0, lime 0.2.0.1, pandas 2.3.3, numpy 2.1.3).
+* **The rerun reproduces the notebook:** the random forest, logistic regression and gradient boosting outputs,
+  the threshold and the model selection are identical; only the neural network's numbers moved (TensorFlow is
+  not bit-reproducible across machines). The app gives exactly the check values: Norris, 2024 Abu Dhabi
+  **0.7274**; Verstappen, 2024 British **0.5442**; Doohan, 2024 Abu Dhabi **0.0066**. The SHAP top three for
+  Norris match the notebook: grid +0.107, circuit grid prior +0.104, qualifying +0.102.
+* **Scoring** (`prediction/model.py`): `predict_proba` and the frozen threshold; SHAP is
+  `shap.TreeExplainer(rf)` with `explainer(X)[:, :, 1]`, computed live; LIME uses the Milestone 1 setup, with a
+  new explainer per row so the same row always gets the same explanation.
+
+| File in `models/podium/` | Content |
+|---|---|
+| `rf_model.joblib` | the selected random forest (300 trees, depth 6, min leaf 50, sqrt features, seed 42, recency weights) |
+| `meta.json` | feature order and groups, threshold **0.3366**, training medians, training and full-data ranges, SHAP and LIME settings, versions, check values |
+| `feature_table.parquet` | the 38 leakage-safe pre-race features of all 24,755 modelling rows 1950-2024 |
+| `lime_background.npy` | the LIME background: training rows 2015-19, NaN filled with the training medians |
+
+**The input form** (`prediction/feature_info.py`, `integration/prediction.py`):
+
+| Decision | Justification |
+|---|---|
+| Every one of the 38 features has a label, a unit, help text and an input type (whole number, decimal with a step, or yes/no) | "how the form guides the user (labels, units, help text, limits)". |
+| **Valid range** = the smallest to largest value of the feature in the 1950-2024 data (`meta.json`) | A data-justified limit. A missing value, a non-number, a decimal where a whole number is needed, or a value outside the range is **refused** with the field and its range, and **no probability** is returned. |
+| A **"no history" box** for the 18 features Milestone 1 leaves empty (standings at a season opener, form at a debut, circuit history on a first visit) | The model then uses the missing-value branch it learned. Any other empty field is refused. |
+| **Two computed fields:** `grid_penalty_d` = grid slot − qualifying position; `years_since_reg_change` from the season | A record cannot contradict itself. |
+| A value inside the range but outside the training seasons (1950-2019) is accepted **with a warning** | As Milestone 1's `predict_podium` did; Milestone 1 found the effect negligible for `season` and `team_starts`. |
+| **Pre-fill from the chat:** driver and race from Part A; a grid slot or qualifying position in the message is the user's value; every other field is gray: the driver's **real pre-race value** for a race in the data, otherwise the training median | "Features the user did not supply are filled with some default values and shown in gray." Real values make the case realistic and show the actual finish (`positionText`, M1 §1.4). |
+| **Grid re-sync:** when the grid slot changes, `circuit_grid_prior` and `strong_cars_ahead` are re-read from the same race's rows | The record stays exactly as Milestone 1 would have built it; checked on 300 real rows (re-syncing changes nothing). |
+
+**What the explanation prompt receives** (`prediction/explain.py`), facts only:
+* the feature values;
+* the 5 strongest positive and 5 strongest negative SHAP contributions, in probability points;
+* the LIME rules;
+* the Milestone 1 global SHAP shares: race context 29%, standings 19%, grid 13%, driver form 13%, qualifying 12%, ...;
+* three pre-race graph facts, from templates that keep only races with `date < $before_date`:
+  `pre_driver_circuit` (the driver at this circuit), `pre_driver_season` (earlier in this season),
+  `pre_team_season` (the team's reliability and podiums earlier in this season).
+
+The task: say what pushed the estimate up and down and by roughly how many points, write for fans, never call a
+contribution a cause, add no fact; prompt v2 first names the three largest contributions (section 11). SHAP drives
+the text because it is additive and in probability points; LIME is shown as well.
+
+**Explanation cases** (`eval/explanation_cases.csv`): **8** driver-and-race cases, **3** predicted podiums and **5**
+predicted non-podiums. Four are misses of the model: Norris at Miami 2024 (started P5 and won; 0.2306), Verstappen at
+São Paulo 2024 (P17 to P1; 0.3257), Alonso at Bahrain 2023 (P5 to P3; 0.0261) and Senna at Monza 1988 (pole, then a
+collision; 0.7554). `python -m eval.eval_explanations` checks the Milestone 1 check values, SHAP additivity and that
+every graph fact is from an earlier race; **LIME gives the same direction as SHAP for 63 of 65** shared top features.
+
+* Detail: [Part B §3](part_b_retrieval_and_prediction.md).
+
+## 7. The language-model layer
+
+The model only turns retrieved rows into sentences (`llm/answer.py`). The prompt has the brief's three parts:
+
+| Part | Content |
+|---|---|
+| **Persona** (system message) | "You are the statistics desk of a Formula 1 fan website. You answer fans' questions only from the race records you are given, like a careful sports statistician: friendly, short and exact." |
+| **Context** (compact JSON) | the question; for a follow-up, the previous question; for a clarification, the original question and the reply ("Lewis"); the intent; the entities; every template result with a one-line description, its columns and rows; the templates' scope notes. Rows are a column list plus value lists (about 40% fewer characters than one dictionary per row); decimals rounded to 3 places. |
+| **Task** (one line per rule of brief 3.a) | use only the facts in the results, not your own knowledge; quote every number exactly and calculate no new totals; if the results do not contain what is asked, say so and give only the related facts; finish with one sentence on the scope; add no count, name, race or season; 1 to 3 short sentences for a fan. |
+
+**Few-shot examples** (`llm/fewshot.py`), one per behaviour the task asks for:
+
+| # | Question | Shows |
+|---|---|---|
+| F1 | Who were the top three drivers in the 2016 standings? | a ranked list from two templates, the points scope |
+| F2 | What was Fernando Alonso's result at the 2012 European Grand Prix? | one row, numbers quoted exactly |
+| F3 | What was Kimi Räikkönen's fastest lap at the 2012 Abu Dhabi Grand Prix? | rows that do not answer the question: say it is **not in the results**, give only the related facts |
+
+* Their rows come from the real graph through the same pipeline (`tools/build_fewshot_rows.py`). None is an
+  evaluated question: after masking, the highest overlap with the QA, intent test and development sets is 0.64,
+  below Part A's 0.75. A test checks the example answers with the same faithfulness scorer.
+* **Styles:** `zero` (persona + context + task; the app), `few` (the 3 examples in the same message, before the
+  context), `few_chat` (the same examples as earlier chat turns; section 11).
+
+| Decision | Justification |
+|---|---|
+| **The failure path:** `GroqClient.chat` never raises. A missing key, no network, a timeout, a rate limit, a refused request (a prompt longer than ALLaM's 4K) or an empty answer returns `ok=False`; the user sees exactly "API connection error" and the **direct reading** of the rows ("column: value" lines, at most 10 rows, then the scope notes) | Brief 3.a: "If a call fails, the interface shows only 'API connection error'. The answer then falls back to a direct reading of the retrieved results." The explanation falls back to Part B's `fallback_text` the same way. |
+| 30-second timeout and no retries in the app; the evaluation retries rate limits | A failure shows quickly; the evaluation must finish. |
+| The key is read from `.env` (gitignored); further keys `GROQ_API_KEY_2`, ... take over a model at its daily limit; the log records only the key's slot number | "Keep the API key out of the repository." A test checks that a failed call's record does not contain the key. |
+
+* Detail: [Part C §3–5](part_c_llm_layer.md).
+
+## 8. Language-model comparison
 
 **Models** (Groq free plan; the four chat models the project key could use on 7 December 2026):
 
@@ -228,11 +394,13 @@ without calling a model.
 |---|---|
 | Statistics-desk persona, compact JSON context with scope notes, strict task | Brief 3.a: persona, context (question, intent, entities, results), task (only the context, exact numbers, insufficient context, scope, no added count or name). The scope notes give the scope sentence a source. |
 | A derived total counts as an added count | "Do not add a count ... that is not in the context." A sum is not in the context. |
-| The app uses **zero-shot**, models **gpt-oss-120b and qwen3.8-27b** by default | Zero-shot is as good as or better than few-shot for every model at about 40% of the input tokens; gpt-oss-120b is the best model, qwen the best of another family. The user can pick any two. |
-| Explanation: **qwen3.8-27b with prompt v2** | Top 3 named 1.000, faithful 1.000, no causal pre-flag (section 7). |
+| The app uses **zero-shot**, models **gpt-oss-120b and qwen3.8-27b** by default | Zero-shot is as good as or better than few-shot for three of the four models. For qwen3.8-27b, few-shot is one answer better (correct 0.932 → 0.955, faithful 0.961 → 0.980, the same in both few-shot layouts), at 2.6 times the input tokens (696 → 1,799). The app uses one style for every model: zero-shot is the best for both gpt-oss models, one answer behind for qwen, and far better than few-shot for ALLaM. gpt-oss-120b is the best model, qwen the best of another family; the user can pick any two. |
+| Explanation: **qwen3.8-27b with prompt v2** | Top 3 named 1.000, faithful 1.000, no causal pre-flag (section 11). |
 | If a call fails, only "API connection error" and the direct reading of the rows | Brief 3.a; tested with the keys removed (`eval/check_app.py`). |
 
-## 5. Qualitative sheet
+* Detail: [Part C §2, §6, §7 and §9](part_c_llm_layer.md).
+
+## 9. Qualitative sheet
 
 * **Method:** `python -m eval.eval_llm --run run2 --sheet zero --sheet-explain v2` printed **44 items**
   (4 different questions for each of the 11 intents) with all four models' answers in the deployed settings:
@@ -257,9 +425,11 @@ without calling a model.
 * qwen3.8-27b reads most naturally; all 20 answers Rater 1 scored 1 or 2 are ALLaM's.
 * gpt-oss-20b's low kappa is not disagreement: almost all its scores are 4 or 5, and kappa is unstable when
   nearly every score falls in two neighbouring values.
-* Causal language was flagged twice, never by both raters for a deployed setting.
+* Causal language was flagged on two of 176 answers: both raters flagged one ALLaM answer (P04), and Rater 1
+  alone flagged one qwen3.8-27b explanation (E03).
+* Detail: [Part C §11](part_c_llm_layer.md).
 
-## 6. Error analysis by stage
+## 10. Error analysis by stage
 
 Pipeline stages from the QA evaluation (62 items); language-model stages from the zero-shot run (51 answers
 per model). An answer that adds a number or name not in the context is a **hallucination**; one that uses
@@ -287,9 +457,9 @@ only context facts but answers wrongly **misread the rows**.
 
 * Detail: [Part B §4](part_b_retrieval_and_prediction.md), [Part C §10](part_c_llm_layer.md).
 
-## 7. Before and after
+## 11. Before and after
 
-**Step 1: zero-shot vs few-shot** on the same models and rows (section 4). **Step 2: the weakest metric of the
+**Step 1: zero-shot vs few-shot** on the same models and rows (section 8). **Step 2: the weakest metric of the
 first run** was *refusal without invention in the few-shot style* (mean 0.571). The cause: the examples sat in
 the same message as the real context.
 
@@ -305,7 +475,11 @@ zero-shot message). Rerun on the same 51 items × 4 models (`run2/summary.md`):
 | **mean** | **0.571 → 0.750** | 0.642 → 0.790 | 0.804 → 0.775 | 36 → 0 |
 
 * It fixes the failure it was aimed at (gpt-oss-20b), but not ALLaM, which still blends example facts into
-  its answers. Zero-shot remains as good or better for every model, so the app stays zero-shot.
+  its answers.
+* Zero-shot is as good as or better than few-shot for three of the four models. For qwen3.8-27b, few-shot is
+  one answer better (correct 0.932 → 0.955, faithful 0.961 → 0.980, the same in both few-shot layouts), at 2.6
+  times the input tokens (696 → 1,799). The app uses one style for every model: zero-shot is the best for both
+  gpt-oss models, one answer behind for qwen, and far better than few-shot for ALLaM.
 
 **Improvement 2: explanations name the three largest contributions first** (one changed instruction,
 `TASK_V2`; same context and rules):
@@ -318,10 +492,11 @@ zero-shot message). Rerun on the same 51 items × 4 models (`run2/summary.md`):
 | allam-2-7b | 0.167 → 0.250 | 0.950 → 0.688 | 0.375 → 0.250 | 465 → 461 |
 
 * Top 3 named improves for every model; the app uses prompt v2 with qwen3.8-27b.
+* Detail: [Part C §8](part_c_llm_layer.md).
 
-## 8. Improvements
+## 12. Improvements
 
-### 8.1 One issue in full: the "actual finish" used the wrong Milestone 1 definition
+### 12.1 One issue in full: the "actual finish" used the wrong Milestone 1 definition
 
 * **Issue.** The prediction view shows the driver's real result. It first said "Not classified" unless the
   status was "Finished" or "+n Laps". That is Milestone 1's *finished* group (§2.5), not its definition of a
@@ -338,7 +513,7 @@ zero-shot message). Rerun on the same 51 items × 4 models (`run2/summary.md`):
 * **Effect.** The explanation prompt never contained the actual finish, so no explanation or score changed.
   The committed `explanation_cases.json` still shows the older labels for E06 and E08 (Part D, problem 10).
 
-### 8.2 Other issues found and fixed
+### 12.2 Other issues found and fixed
 
 | Issue | Fix | Part |
 |---|---|---|
@@ -347,12 +522,12 @@ zero-shot message). Rerun on the same 51 items × 4 models (`run2/summary.md`):
 | **Entity cache collected every old entity.** In a long chat, "2021?" kept a team and a Grand Prix from older questions and answered something else. | The cache holds the last question's entities; a follow-up still keeps the slots it does not name ("Store the last identified entities"). Classification unchanged; QA still 60/62 with identical rows. | D (Part A files) |
 | **A second race question answered the first race.** "Who won the 2021 Monaco Grand Prix?" after the 2019 German GP returned the German GP. | A question that names its own race no longer takes the cached one. | D (Part A files) |
 | **Scorer too strict or too loose.** Possessives ("Ricciardo's") and "Red Bull Racing" counted as invented names; thin-space thousands read as two numbers; "Elo" matched inside "below"; QA29's gold rule included drivers who did not retire. | Fixed by reading every flagged answer; the whole cache rescored without new calls. | C |
-| **Few-shot non-answers.** gpt-oss-20b replied "I'm ready to help" 36 times. | Examples as chat turns (section 7). | C |
+| **Few-shot non-answers.** gpt-oss-20b replied "I'm ready to help" 36 times. | Examples as chat turns (section 11). | C |
 | **Out-of-range values were dropped, not refused** by Streamlit's widget limits. | Ranges moved to the help text; the app's own check refuses with the field and its range. | D |
 | **"Nobody changed teams" read as no data**; pole questions returned the whole grid. | `team_changes` returns a row with count 0; `race_grid` filters on grid slot 1. | B |
 | An organisation id appeared in a logged API error. | The log redacts it; `check_app` fails if one is written. | D |
 
-## 9. Remaining limitations
+## 13. Remaining limitations
 
 * **Rule-based coverage.** Questions phrased very differently from the patterns can be misrouted; bare shared
   surnames always ask ("Senna", "Schumacher"); forenames alone ("Max") are not recognised.
@@ -369,7 +544,7 @@ zero-shot message). Rerun on the same 51 items × 4 models (`run2/summary.md`):
 * Further work: count an ambiguous surname as a driver mention when classifying; add sprint results to the
   graph (a schema extension, not allowed here); a model-graded faithfulness check alongside the rules.
 
-## 10. The interface
+## 14. The interface
 
 A Streamlit application with two views (`app.py`), switched from the sidebar.
 
@@ -386,6 +561,24 @@ A Streamlit application with two views (`app.py`), switched from the sidebar.
 * `python -m eval.check_app` drives the real app (real graph, real models) through every row: **73/73**
   (`eval/results/app_logs/check_app.md`).
 * There is no screenshot upload, photo or voice input, and no generated-chart path.
+
+**Integration decisions** (`integration/`; the app only draws):
+
+| Decision | Justification |
+|---|---|
+| **Two views (Chat / Prediction) in the sidebar; the app switches automatically** for `podium_prediction` | "The app then switches to the prediction view." The active view is a session value, so the switch is one assignment; both views are drawn on every run and the other is hidden, so neither loses its content (about 0.15 s in the browser check). |
+| **No trace for refusals, clarifying questions and requests to rephrase; a "no data" reply keeps its trace** | "Receive an out-of-domain refusal with no retrieval trace": nothing was retrieved. For "no data" a query did run, so its intent, entities, Cypher and empty result are shown. |
+| **Both models are called at the same time** (two threads) on one context object | "compare their answers to the same question": same rows and same prompt; the wait is the slower call, not the sum. |
+| **The context of a clarified question** is the original question plus the reply; the "yes" to "Do you want the team results for Ferrari instead?" is passed as the follow-up it is | "Lewis" alone says nothing about what was asked; the router reads the original wording. |
+| **The turn log** `logs/turns.jsonl` (not committed; a sample is in `eval/results/app_logs/sample_turns.jsonl`): message, intent, entities, template, Cypher, retrieved results, prompt, answer, model, latency, token counts | Brief 3.b: "Log every turn". Clarifications, refusals, no-data replies and predictions (scored and refused) are logged too; only the key slot is logged, never a key, and organisation ids are redacted. |
+| **Gray defaults**, and each field's help (ⓘ) gives its definition, unit, valid range and source ("this driver's real pre-race value", "typical value (training median)", "from your message", "computed from other fields", "re-read for this grid slot"); an edited field turns to normal text, source "your value" | "shown in gray". Streamlit has no gray option for an input, so a small CSS rule draws it; the help says where the value comes from, so the meaning does not rest on the colour alone. |
+| **No hard min/max on the number widgets**; the range is in the help and `PodiumModel.validate` refuses at Predict | With min/max on the widget, Streamlit silently drops a value outside them, so the user saw "a value is required" instead of the range. Without them, the refusal is the clear message the brief asks for. |
+| **Shared objects loaded once** (`st.cache_resource`: Neo4j connection, Milestone 1 model, race tables, Groq client); **per-session state** in `st.session_state` (chat session with its cache and thread, the two models, the form, the last prediction) | The model and the connection are read-only and costly to load; the entity cache must belong to one conversation ("Keep an entity cache for the session"). |
+| **The explanation call runs only on Predict**; a result that no longer matches the form is marked "the form has changed since this result" | One model call per prediction, and a shown probability always belongs to the values it says. |
+| **Neo4j unreachable:** the chat says so for that question (no model call); a prediction is still scored, without graph facts | The chat cannot answer without the graph; the podium model does not need it. |
+| **Cache corrections** (Part D decisions 16, 17): the cache holds the last answered question's entities; a question that names its own race never takes the cached race | "Store the last identified entities." Found in long conversations; the classifier is untouched, and the intent test (0.986 / 0.843), the template checks (61/61) and the QA evaluation (60/62, identical rows) are unchanged. |
+
+* Detail: [Part D §2 and §7](part_d_app_and_integration.md).
 
 ![Clarification, then two labelled answers](images/01_clarification_and_two_answers.png)
 
@@ -432,8 +625,8 @@ British GP, started P4, p = 0.544 (`eval/results/explanation_plots/E02_shap.png`
 | Templates 61/61 | `python -m eval.check_templates` | `eval/results/template_checks.json` |
 | Intent accuracy, macro-F1, confusion matrices | `python -m eval.eval_intents --test` | `eval/results/intent_eval_results.json`, `confusion_*.png` |
 | QA 60/62, error stages | `python -m eval.eval_qa` | `eval/results/qa_results.json` |
-| Check values 0.7274 / 0.5442 / 0.0066, explanation cases | `python -m eval.eval_explanations` | `eval/results/explanation_cases.json`, `explanation_plots/` |
+| Check values 0.7274 / 0.5442 / 0.0066, explanation cases, LIME/SHAP 63 of 65 | `python -m eval.eval_explanations` | `eval/results/explanation_cases.json`, `explanation_plots/` |
 | LLM metrics, before-and-after | `python -m eval.eval_llm --run run1 --score-only --score-styles zero,few --score-explain v1`; `--run run2 --score-only` | `eval/results/llm/run1/summary.md`, `run2/summary.md` |
-| Qualitative sheet | `python -m eval.score_sheet --run run2` | `eval/results/llm/run2/qualitative_summary.md` |
+| Qualitative sheet, causal flags | `python -m eval.score_sheet --run run2` | `eval/results/llm/run2/qualitative_summary.md`, `qualitative_sheet.csv` and `qualitative_sheet_key.csv` |
 | App 73/73 | `python -m eval.check_app` | `eval/results/app_logs/check_app.md` |
 | Milestone 1 model: random forest, test PR-AUC 0.714, ROC-AUC 0.938, F1 0.686; threshold 0.34 (stored 0.3366) | Milestone 1 notebook | Milestone 1 report |

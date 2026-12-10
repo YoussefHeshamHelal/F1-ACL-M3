@@ -37,7 +37,7 @@ A Streamlit assistant with two capabilities, both grounded in the Milestone 2 Ne
 
 ## Requirements
 
-* Python 3.11 to 3.13. The project was built and tested on **Windows with Python 3.13.2 and Neo4j Desktop 2**.
+* Python 3.13 (tested with 3.13.2). The project was built and tested on **Windows with Python 3.13.2 and Neo4j Desktop 2**.
 * Neo4j with the Milestone 2 graph. **Start the database before loading the graph or running the app.**
 * A Groq API key. The free plan is enough. Without a key the app still works: each answer shows
   "API connection error" and the direct reading of the retrieved results.

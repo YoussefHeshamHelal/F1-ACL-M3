@@ -1,6 +1,6 @@
 # Part C: the language-model layer (brief section 3) and its evaluation (section 6)
 
-Owner: Member 3. This part covers the grounded-answer prompt, the model comparison, zero-shot vs
+This part covers the grounded-answer prompt, the model comparison, zero-shot vs
 few-shot, the evaluation metrics and the before-and-after improvement. It also adds the language-model
 call that writes Part B's podium explanation.
 
@@ -263,8 +263,10 @@ day, and the remaining 32 calls were answered on a second key (section 6). Resul
 * **it does not help ALLaM**, which still blends the example facts into its answers ("In the 2019 season,
   Lewis Hamilton finished 1st in the 2019 British Grand Prix" for a question about Silverstone wins before
   2020). A 7B model with a 4K context copies whatever facts are nearest; no layout of the examples stopped it.
-* **Zero-shot is still as good as or better than either few-shot layout** for every model, at about 40% of
-  the input tokens. Few-shot examples are therefore not used in the app (section 9).
+* Zero-shot is as good as or better than few-shot for three of the four models. For qwen3.8-27b, few-shot is
+  one answer better (correct 0.932 → 0.955, faithful 0.961 → 0.980, the same in both few-shot layouts), at
+  2.6 times the input tokens (696 → 1,799). The app uses one style for every model: zero-shot is the best for
+  both gpt-oss models, one answer behind for qwen, and far better than few-shot for ALLaM (section 9).
 
 ### Improvement 2: explanations name the three largest contributions first (prompt change)
 
@@ -292,7 +294,7 @@ Chosen by the rules agreed before the evaluation, from the numbers above:
 
 | Setting | Choice | Why |
 |---|---|---|
-| Grounded-answer prompt | **zero-shot** (`llm.answer.DEFAULT_STYLE`) | as good as or better than both few-shot layouts for every model, at about 40% of the input tokens |
+| Grounded-answer prompt | **zero-shot** (`llm.answer.DEFAULT_STYLE`) | Zero-shot is as good as or better than few-shot for three of the four models. For qwen3.8-27b, few-shot is one answer better (correct 0.932 → 0.955, faithful 0.961 → 0.980, the same in both few-shot layouts), at 2.6 times the input tokens (696 → 1,799). The app uses one style for every model: zero-shot is the best for both gpt-oss models, one answer behind for qwen, and far better than few-shot for ALLaM. |
 | The two models shown when the chat opens | **gpt-oss-120b** and **qwen3.8-27b** (`llm.models.DEFAULT_PAIR`) | the best model overall (every zero-shot answer correct and faithful) and the best model of another family; the user can pick any two of the four |
 | Explanation prompt | **version 2** (`prediction.explain.PROMPT_VERSION`) | names the three largest contributions more often for every model |
 | Explanation model | **qwen3.8-27b** (`llm.models.EXPLANATION_MODEL`) | the best explanation fidelity with nothing added and no causal wording (top 3 named 8/8, faithful 8/8). It is a Groq preview model; if it is withdrawn, the explanation falls back to Part B's text, and `EXPLANATION_MODEL` can be set to gpt-oss-120b (top 3 named 0.958 with version 2) |
@@ -374,10 +376,10 @@ are filled in by hand."
   answers scored 1 or 2 by Rater 1 are ALLaM's.
 * gpt-oss-20b's low kappa is not disagreement: almost all its scores are 4 or 5, so the raters differ only
   between those two, and kappa is unstable when nearly every score falls in two neighbouring values.
-* Causal language was flagged twice, and never by both raters for a deployed setting: Rater 1 flagged one
-  qwen podium explanation (item 39, Doohan); both raters flagged one ALLaM answer to an out-of-scope probe
-  (item 44), which also invents a fact ("best finish was 1st place, achieved 11 times"). The automatic
-  pre-flag found no causal wording in the deployed explanations either (section 8).
+* Causal language was flagged on two of 176 answers: both raters flagged one ALLaM answer (P04), and Rater 1
+  alone flagged one qwen3.8-27b explanation (E03). The ALLaM answer (sheet item 44) also invents a fact
+  ("best finish was 1st place, achieved 11 times"); the qwen explanation is sheet item 39 (Doohan). The
+  automatic pre-flag found no causal wording in the explanations (section 8).
 
 ## 12. Decisions taken in Part C
 
@@ -442,7 +444,7 @@ model was called again for it.
 * **Same author for the gold column choice and the prompt.** The gold rule says which column answers a
   question; it was written before the answers were read, except for the QA29 fix above.
 
-## 15. Walkthrough for the evaluation (Member 3)
+## 15. Walkthrough for the evaluation
 
 1. `llm/answer.py`: `build_context` (show the QA05 follow-up context) and `build_prompt` (persona, context,
    task, then the three styles).
@@ -454,7 +456,7 @@ model was called again for it.
    before-and-after numbers.
 5. `eval/results/llm/cache/*.jsonl`: any answer with its exact prompt.
 
-## 16. Requirement checklist (brief section 3 and the Member 3 parts of section 6)
+## 16. Requirement checklist (brief section 3 and the Part C parts of section 6)
 
 | Brief requirement | Where it is met | Evidence |
 |---|---|---|

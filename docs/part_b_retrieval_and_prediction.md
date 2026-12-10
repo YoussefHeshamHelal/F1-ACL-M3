@@ -1,6 +1,6 @@
 # Part B: graph retrieval (section 2) and the podium prediction explainer (section 4)
 
-Owner: Member 2. This part covers the question types, the Cypher templates and their empty-result
+This part covers the question types, the Cypher templates and their empty-result
 handling, the podium prediction and its explanation, the question-answering test set and the error
 analysis.
 
@@ -42,7 +42,9 @@ Requirements checked by `tests/test_router.py` and the template checks:
   with a driver. `pit_stops` takes a race or season with a driver or team.
 * **At least 6 of 10 are new relative to the Milestone 2 queries.**
   * New: `constructor_season_stats`, `race_result`, `circuit_facts`, `qualifying_grid`, `pit_stops`,
-    `podium_prediction`, and most of `season_history` (overview, standings). That makes 7 of the 11.
+    `podium_prediction`, and most of `season_history` (overview, standings). 6 of the 9 knowledge-graph
+    intents are new relative to the five Milestone 2 queries (7 of 11 with podium prediction); the brief
+    requires 6.
   * Generalised from a Milestone 2 query: `driver_performance` (queries 1 and 4), `constructor_reliability`
     (query 2), `head_to_head` (query 3) and `team_changes` (query 5).
 * **Out of scope and prediction.** `out_of_scope` gets the refusal message. `podium_prediction` goes to
@@ -198,10 +200,12 @@ name the three largest contributions first), which the app uses; version 1 is ke
 ### Explanation cases
 
 `eval/explanation_cases.csv` has 8 driver-and-race cases: 3 predicted podiums and 5 predicted
-non-podiums. They include two that the model gets wrong:
+non-podiums. Four of them are misses of the model:
 
-* Norris at Miami 2024: started P5 and won;
-* Senna at Monza 1988: pole, then a collision.
+* Norris at Miami 2024: started P5 and won (0.2306);
+* Verstappen at São Paulo 2024: started P17 and won (0.3257);
+* Alonso at Bahrain 2023: started P5, finished P3 (0.0261);
+* Senna at Monza 1988: pole, then a collision (0.7554).
 
 `python -m eval.eval_explanations` checks:
 
@@ -303,14 +307,14 @@ the saved rows.
 * **Equal-time ties.** "Fastest stop" lists show both stops of an equal time only if both fit within
   the limit.
 
-## 7. Requirement checklist (brief sections 2, 4 and 6, Member 2)
+## 7. Requirement checklist (brief sections 2, 4 and 6)
 
 | Brief requirement | Where it is met | Evidence |
 |---|---|---|
 | ≥ 10 intents, one in each table row, plus out-of-scope and prediction | 9 KG intents + `podium_prediction` + `out_of_scope` (section 1) | Part A label set |
 | ≥ 3 types cross two or more hops | 20 of 25 templates | `hops` field; `test_at_least_three_templates_cross_two_or_more_hops` |
 | ≥ 2 types take more than one entity | `head_to_head`, `driver_performance`, `race_result`, `pit_stops`, ... | QA items QA02, QA21, QA28 |
-| ≥ 6 of 10 new relative to Milestone 2 | 7 of 11 (section 1) | |
+| ≥ 6 of 10 new relative to Milestone 2 | 6 of the 9 knowledge-graph intents (7 of 11 with podium prediction; section 1) | |
 | Each intent handles 4 different questions | ≥ 4 distinct questions per intent | `eval/qa_test_set.csv` |
 | Parameterised templates, never user text in Cypher | `retrieval/templates.py`, `retrieval/router.py` | `test_parameters_are_ids_and_numbers_never_user_text` |
 | Milestone 2 directions and conventions | unchanged schema | `test_relationship_directions_follow_milestone2`; graph counts unchanged |

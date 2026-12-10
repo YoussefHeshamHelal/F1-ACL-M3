@@ -1,6 +1,6 @@
 # Part A – Intent classification and entity extraction (brief section 1)
 
-Owner: Member 1. Code: `nlu/`. Evaluation: `eval/eval_intents.py`, results in `eval/results/`.
+Code: `nlu/`. Evaluation: `eval/eval_intents.py`, results in `eval/results/`.
 Tests: `tests/test_entities.py`, `tests/test_pipeline.py`, `tests/test_brief_examples.py` (80 checks, all
 passing on Windows / Python 3.13.2; run with `python -m pytest tests -q`).
 
@@ -40,7 +40,8 @@ comparison isolates the classification method itself:
 | podium_prediction | (required extra) | driver / race, grid slot | "Predict Norris at the 2024 Miami Grand Prix" | – |
 | out_of_scope | (required extra) | – | "What tyres did Hamilton use at the 2021 British GP?" | – |
 
-Six retrieval intents are new relative to the five Milestone 2 queries. The intent definitions are in
+6 of the 9 knowledge-graph intents are new relative to the five Milestone 2 queries (7 of 11 with podium
+prediction); the brief requires 6. The intent definitions are in
 `nlu/intents.py` (the single source of truth used by the classifiers, the test set and later the LLM prompt).
 
 ## 3. Entity extraction
@@ -81,7 +82,7 @@ The cache holds the entities of the last answered question.
   with no driver (for example "Who won the 2019 German Grand Prix?") the cache has no driver, so the assistant
   asks "Which driver do you mean?": "he" could be the earlier driver or the winner just shown.
 
-*Corrected in Part D (Member 4):* two of these rules were not followed by the code; it only showed in conversations
+*Corrected in Part D:* two of these rules were not followed by the code; it only showed in conversations
 longer than the test conversations. The cache used to collect the entities of every earlier question, and a new
 question that named its own race took the cached race. Both are fixed (`docs/part_d_app_and_integration.md`,
 section 7). The classifier is unchanged, and the Part A test set and the QA evaluation give identical results.
@@ -198,7 +199,7 @@ directly from the entity types.
   (also "Senna", "Verstappen", "Rosberg", "Schumacher"). The full name avoids the question.
 * Forename-only references ("Max", "George") are not recognised, except a few common nicknames.
 
-## 8. Walkthrough for the evaluation (Member 1)
+## 8. Walkthrough for the evaluation
 1. Open `nlu/pipeline.py`: `NLUSession.process()` is the whole Part A in 30 lines.
 2. Show `extract()` on "How many wins did Hamilton have at Silverstone before 2020?": a driver
    mention with two candidates, a circuit, and a season "before 2020".
