@@ -66,7 +66,8 @@ flowchart LR
 ```
 
 *Figure 1. The pipeline: preprocessing, retrieval, language model, interface, and the separate prediction
-path. Both paths share one knowledge graph. Source: [Part D §1](part_d_app_and_integration.md).*
+path. Both paths share one knowledge graph. Source: [Part D §1](part_d_app_and_integration.md); the same diagram as an
+image: [images/architecture.png](images/architecture.png).*
 
 **One question through the pipeline: "Who won the 2019 German Grand Prix?"** (QA27 in `qa_results.json`)
 * **Preprocessing:** the rule-based classifier returns `race_result`; the extractor resolves the race
@@ -386,9 +387,41 @@ A Streamlit application with two views (`app.py`), switched from the sidebar.
   (`eval/results/app_logs/check_app.md`).
 * There is no screenshot upload, photo or voice input, and no generated-chart path.
 
+![Clarification, then two labelled answers](images/01_clarification_and_two_answers.png)
+
+*Figure 4. "Hamilton" matches two drivers, so the assistant asks; after "Lewis" both models answer side by side,
+each labelled with its model id. The sidebar shows the entity cache (`docs/images/01_clarification_and_two_answers.png`).*
+
+![Retrieval trace with the subgraph](images/02_retrieval_trace_subgraph.png)
+
+*Figure 5. The retrieval trace of "Who won the 2019 German Grand Prix?": intent, entities, the subgraph drawing, the
+node and edge tables and the relationship statements. The Cypher and parameters and the raw results are in the other
+two tabs (`docs/images/02_retrieval_trace_subgraph.png`).*
+
+![Entity cache after a follow-up](images/04_entity_cache_follow_up.png)
+
+*Figure 6. "And in 2020?" keeps the driver and replaces the season; the sidebar cache shows Carlos Sainz and 2020
+(`docs/images/04_entity_cache_follow_up.png`).*
+
+![Out-of-scope refusal](images/03_out_of_scope_refusal.png)
+
+*Figure 7. An out-of-domain question gets the refusal with no retrieval trace, and the cache is unchanged
+(`docs/images/03_out_of_scope_refusal.png`).*
+
+![Prediction view pre-filled from the chat](images/05_prediction_prefilled.png)
+
+*Figure 8. "Predict Max Verstappen at the 2024 São Paulo Grand Prix starting 17th" opens the prediction view: the grid
+slot from the message in normal colour, every other field a gray default (his real pre-race values)
+(`docs/images/05_prediction_prefilled.png`).*
+
+![Prediction result](images/06_prediction_result.png)
+
+*Figure 9. After Predict: probability 32.6%, class no podium, actual finish P1, and the SHAP plot beside the
+explanation by qwen3.8-27b; LIME and the graph facts are under "Details" (`docs/images/06_prediction_result.png`).*
+
 ![SHAP waterfall, Verstappen 2024 British GP](../eval/results/explanation_plots/E02_shap.png)
 
-*Figure 4. The SHAP plot the prediction view shows, for the Milestone 1 worked example: Verstappen, 2024
+*Figure 10. The SHAP plot the prediction view shows, for the Milestone 1 worked example: Verstappen, 2024
 British GP, started P4, p = 0.544 (`eval/results/explanation_plots/E02_shap.png`; LIME in `E02_lime.png`).*
 
 ## Appendix: where each number comes from

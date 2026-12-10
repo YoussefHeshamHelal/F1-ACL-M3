@@ -144,6 +144,9 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
    of the explanation prompt, so the explanations and their scores are not affected.
 11. **Long outcomes were cut off on narrow windows.** "Did not qualify" did not fit the result card below about 1,280
    px. The card values now scale with the card's width (full size on wider windows), so every outcome fits.
+12. **The driver and race picker did not follow the chat.** After "Predict Max Verstappen at the 2024 São Paulo
+   Grand Prix", the form was filled for São Paulo but the picker still showed the first race of the season. Filling
+   the form now also sets the picker to the same season, race and driver (`app.py`, `load_form`).
 
 ## 5. Limitations
 

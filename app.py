@@ -117,6 +117,11 @@ def load_form(form):
         ss[field_key(f)] = bool(v) if INFO[f]["kind"] == "bool" and v is not None else v
         if INFO[f].get("no_history"):
             ss[f"nh_{f}"] = f in form.no_history
+    ctx = form.context                  # the driver and race picker shows the race the form was filled for
+    if ctx is not None and ctx.race_id is not None:
+        ss["pick_year"], ss["pick_race"] = ctx.year, ctx.race_id
+        if ctx.driver_id is not None:
+            ss["pick_driver"] = ctx.driver_id
 
 
 def new_conversation():
