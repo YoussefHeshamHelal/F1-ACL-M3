@@ -29,14 +29,11 @@
 >   8 of 8 cases.
 
 *Every number in this report comes from the result files under `eval/results/`.* Milestone 1 figures are
-quoted from the Milestone 1 report. Detail for each part is in the four write-ups linked below.
+quoted from the Milestone 1 report.
 
-| Part | Brief sections | Write-up |
-|---|---|---|
-| A · Intent classification and entity extraction | 1.a, 1.b | [Part A](part_a_intent_and_entities.md) |
-| B · Graph retrieval, podium prediction and explanation, QA test set, error analysis | 2, 4 | [Part B](part_b_retrieval_and_prediction.md) |
-| C · Language-model layer: prompt, model comparison, zero-shot vs few-shot, metrics, before-and-after | 3 | [Part C](part_c_llm_layer.md) |
-| D · Session state and integration: cache, clarifications, log, trace, Streamlit app | 5 | [Part D](part_d_app_and_integration.md) |
+Detail for each part: [Part A](part_a_intent_and_entities.md) (intent and entities),
+[Part B](part_b_retrieval_and_prediction.md) (retrieval and prediction), [Part C](part_c_llm_layer.md)
+(language-model layer), [Part D](part_d_app_and_integration.md) (integration and app).
 
 *DMET904 / CSEN 903 Advanced Computer Lab · German University in Cairo · Winter 2026 · 10 December 2026*
 
@@ -546,7 +543,8 @@ zero-shot message). Rerun on the same 51 items × 4 models (`run2/summary.md`):
 
 ## 14. The interface
 
-A Streamlit application with two views (`app.py`), switched from the sidebar.
+A Streamlit application with two views (`app.py`), switched from the sidebar, in one dark theme that is always
+used, whatever the computer's setting.
 
 | View | What the user can do (brief section 5) | Checked by |
 |---|---|---|

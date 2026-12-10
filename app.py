@@ -7,7 +7,7 @@ The logic lives in integration/ (chat turn, prediction form, subgraph, turn log)
 Shared, read-only objects are loaded once for all sessions (st.cache_resource): the Neo4j connection, the
 saved Milestone 1 model, the race tables and the Groq client. Everything that belongs to one conversation
 is in st.session_state: the chat session (with its entity cache and thread), the two chosen models, the
-prediction form and the last prediction. Colours, fonts and the light/dark modes are in .streamlit/config.toml.
+prediction form and the last prediction. Colours, fonts and the one dark theme are in .streamlit/config.toml.
 
 The two views are two tabs that are both drawn on every run, so switching between them shows content that is
 already on the page. The prediction view is a fragment: editing a field reruns only that view.
@@ -301,11 +301,11 @@ def caption_for(form, f, value):
 
 
 def gray_css(keys):
-    """The brief: defaults "shown in gray". A darker gray on the light theme and a lighter one on the dark theme,
-    both readable and both clearly different from the normal text colour. The only CSS in the app."""
+    """The brief: defaults "shown in gray": a mid gray, readable on the dark theme and clearly different from the
+    normal text colour."""
     if not keys:
         return
-    gray = "#8B93A1" if st.context.theme.type == "dark" else "#6B7280"
+    gray = "#8B93A1"
     rules = []
     for f in keys:
         rules.append(f".st-key-{field_key(f)} input {{ color: {gray} !important; "

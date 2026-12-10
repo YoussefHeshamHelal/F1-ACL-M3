@@ -54,7 +54,7 @@ def to_dot(subgraph):
     ids = {n["id"]: f"n{i}" for i, n in enumerate(subgraph["nodes"])}
     lines = ["digraph G {", "  rankdir=LR;", "  bgcolor=\"transparent\";",
              "  node [shape=box, style=\"rounded,filled\", fontname=\"Helvetica\", fontsize=10];",
-             # mid-gray lines and labels stay readable on Streamlit's light and dark themes
+             # mid-gray lines and labels stay readable on the dark theme
              "  edge [fontname=\"Helvetica\", fontsize=9, color=\"#8a8f98\", fontcolor=\"#8a8f98\"];"]
     for n in subgraph["nodes"]:
         fill, border = COLOURS.get(n["labels"][0] if n["labels"] else "", DEFAULT_COLOUR)
