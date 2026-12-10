@@ -487,7 +487,7 @@ def show_prediction(p, record, no_history):
         if exp["user_message"]:
             st.error(exp["user_message"])
         st.markdown(md(exp["text"]))
-    with st.expander("Details: LIME, graph facts and the explanation prompt", key="details_exp"):
+    with st.expander("Details: LIME and graph facts", key="details_exp"):
         if p["lime_png"]:
             st.image(p["lime_png"], width="stretch",
                      alt="LIME rules and their weights for this row, the second local explanation")
@@ -497,12 +497,8 @@ def show_prediction(p, record, no_history):
             st.caption("The knowledge graph could not be reached, so no graph facts were used.")
         for k, gf in enumerate(p["graph_facts"]):
             st.markdown(f"**`{gf['template']}`** (races before this one only)")
-            st.code(gf["cypher"], language="cypher")
-            st.json(gf["params"], expanded=False)
             st.dataframe(pd.DataFrame(gf["rows"]), hide_index=True, key=f"fact_{k}",
                          alt=f"Rows returned by {gf['template']}")
-        st.code(p["prompt"]["system"], language=None, wrap_lines=True)
-        st.code(p["prompt"]["user"], language="json", wrap_lines=True)
 
 
 # ================================================================================ main

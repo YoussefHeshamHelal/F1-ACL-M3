@@ -152,6 +152,8 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
    dark values moved into `[theme]` and `[theme.sidebar]`, the light sections removed), and the gray defaults use one
    gray. With the browser set to light, the chat view and the pre-filled prediction view are pixel-identical to the
    earlier dark view (apart from the blinking text cursor).
+14. Details showed developer detail (the Cypher, its parameters and the full explanation prompt): it now shows only
+   the LIME plot and table and the graph-fact tables; the prompt is still written to the turn log.
 
 ## 5. Limitations
 
@@ -165,6 +167,9 @@ class, actual finish, SHAP plot beside the explanation, LIME and the facts below
 * **Range-only form checks** (Part B): the values are checked one by one, not for consistency with each other.
 * **The actual finish** is the real result of that race; it does not change when the user edits the inputs, and
   the interface says so.
+* Opening Details at the end of the prediction view moves the page down: Streamlit 1.68 keeps the page pinned to its
+  end while st.chat_input exists, and the prediction view relies on the same behaviour to bring the result into view
+  after Predict.
 
 ## 6. Walkthrough for the evaluation
 
