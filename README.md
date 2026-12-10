@@ -30,7 +30,7 @@ A Streamlit assistant with two capabilities, both grounded in the Milestone 2 Ne
   podium. SHAP and LIME are computed live, and a language model explains the result from them and from
   pre-race graph facts.
 
-**Report:** [docs/report.md](docs/report.md). Details per part: [Part A](docs/part_a_intent_and_entities.md)
+**Report:** [docs/report.md](docs/report.md) (also as a PDF: [docs/report.pdf](docs/report.pdf)). Details per part: [Part A](docs/part_a_intent_and_entities.md)
 (intent and entities), [Part B](docs/part_b_retrieval_and_prediction.md) (retrieval and prediction),
 [Part C](docs/part_c_llm_layer.md) (language-model layer), [Part D](docs/part_d_app_and_integration.md)
 (integration and app).
