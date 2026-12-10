@@ -404,6 +404,7 @@ without calling a model.
   **176 answers**. The brief counts 10 intents (40 items); this project has 11, so 4 × 11 = 44.
 * **Blind codes:** each item's answers appear shuffled as A-D; which model wrote which is in a separate key
   file (`qualitative_sheet_key.csv`).
+* **Files:** the scored sheet is `eval/results/llm/run2/qualitative_sheet.csv`; the key is `eval/results/llm/run2/qualitative_sheet_key.csv`.
 * **Two raters scored alone, by hand:** fluency 1-5 (1 hard to read, 3 understandable but awkward,
   5 natural and clear) and a yes/no flag for causal language.
 * `python -m eval.score_sheet --run run2` summarises the sheet.

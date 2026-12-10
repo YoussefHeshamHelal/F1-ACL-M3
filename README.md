@@ -35,6 +35,8 @@ A Streamlit assistant with two capabilities, both grounded in the Milestone 2 Ne
 [Part C](docs/part_c_llm_layer.md) (language-model layer), [Part D](docs/part_d_app_and_integration.md)
 (integration and app).
 
+**Qualitative sheet** (the two raters' scores): [eval/results/llm/run2/qualitative_sheet.csv](eval/results/llm/run2/qualitative_sheet.csv); which model wrote each answer: [eval/results/llm/run2/qualitative_sheet_key.csv](eval/results/llm/run2/qualitative_sheet_key.csv).
+
 ## Requirements
 
 * Python 3.13 (tested with 3.13.2). The project was built and tested on **Windows with Python 3.13.2 and Neo4j Desktop 2**.
